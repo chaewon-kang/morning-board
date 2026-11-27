@@ -2,7 +2,7 @@
 
 ## Current task
 
-Task 6 (the Greenhouse adapter) is done. Next is a first seed of verified employers (Task 9, seed pass).
+The first seed of the employer directory (Task 9, seed pass) is done: 24 fetchable Greenhouse employers and 55 link-only ones. Task 11 (pipeline, export, command line) is next. The rest of Task 9 (Lever and Ashby adapters, more research, the link-only pages that could not be confirmed) follows the first upload.
 
 ## Decisions
 

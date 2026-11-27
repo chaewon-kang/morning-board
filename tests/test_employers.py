@@ -1,0 +1,10 @@
+from morning_board.config import load_employers, load_fields
+
+
+def test_directory_is_valid_and_verified(repo_root):
+    employers = load_employers(repo_root, load_fields(repo_root))
+    assert len({(e.system, e.slug) for e in employers}) == len(employers)
+    assert all(e.careers_url.startswith("https://") and e.why for e in employers)
+    assert all(e.verified and e.verified_result.startswith("ok") for e in employers if e.system != "link_only")
+    assert all(e.type in ("university", "research_institute") for e in employers if e.h1b_lottery_exempt)
+    assert {"KR", "US"} <= {e.region for e in employers}

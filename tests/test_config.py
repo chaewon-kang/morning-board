@@ -94,4 +94,4 @@ def test_bad_employer_entry_names_file(tmp_path):
 
 
 def test_repo_employers_file_loads(repo_root):
-    assert load_employers(repo_root, load_fields(repo_root)) == []
+    assert load_employers(repo_root, load_fields(repo_root))  # the seeded directory loads and is not empty

@@ -1,1 +1,1040 @@
-[]
+- name: Arc Institute
+  type: research_institute
+  system: greenhouse
+  slug: arcinstitute
+  careers_url: https://job-boards.greenhouse.io/arcinstitute
+  region: US
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: true
+  why: Nonprofit research institute in Palo Alto; technician, computational and neuroscience roles.
+  verified: '2026-11-27'
+  verified_result: 'ok: 21 postings'
+- name: Chan Zuckerberg Biohub
+  type: research_institute
+  system: greenhouse
+  slug: biohub
+  careers_url: https://job-boards.greenhouse.io/biohub
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: true
+  why: Nonprofit biomedical research organization; AI research and lab roles.
+  verified: '2026-11-27'
+  verified_result: 'ok: 17 postings'
+- name: Sage Bionetworks
+  type: research_institute
+  system: greenhouse
+  slug: sagebionetworks
+  careers_url: https://job-boards.greenhouse.io/sagebionetworks
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: true
+  why: Nonprofit for open health data and Alzheimer's research; a thin board.
+  verified: '2026-11-27'
+  verified_result: 'ok: 1 postings'
+- name: Chan Zuckerberg Initiative
+  type: company
+  system: greenhouse
+  slug: chanzuckerberginitiative
+  careers_url: https://job-boards.greenhouse.io/chanzuckerberginitiative
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Philanthropy running science, neuro-imaging and AI programs; mostly corporate roles.
+  verified: '2026-11-27'
+  verified_result: 'ok: 4 postings'
+- name: Altos Labs
+  type: company
+  system: greenhouse
+  slug: altoslabs
+  careers_url: https://job-boards.greenhouse.io/altoslabs
+  region: US
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: Privately funded biology research institute; lab and computational roles.
+  verified: '2026-11-27'
+  verified_result: 'ok: 17 postings'
+- name: Neuralink
+  type: company
+  system: greenhouse
+  slug: neuralink
+  careers_url: https://job-boards.greenhouse.io/neuralink
+  region: US
+  fields:
+  - neurotech
+  - medical-ai
+  h1b_lottery_exempt: false
+  why: Brain-computer interface company; neural data, software and design roles.
+  verified: '2026-11-27'
+  verified_result: 'ok: 75 postings'
+- name: Beacon Biosignals
+  type: company
+  system: greenhouse
+  slug: beaconbiosignals
+  careers_url: https://job-boards.greenhouse.io/beaconbiosignals
+  region: US
+  fields:
+  - neurotech
+  - medical-ai
+  - health-product-planning
+  h1b_lottery_exempt: false
+  why: EEG and sleep biosignal AI in Boston.
+  verified: '2026-11-27'
+  verified_result: 'ok: 19 postings'
+- name: Ceribell
+  type: company
+  system: greenhouse
+  slug: ceribell
+  careers_url: https://job-boards.greenhouse.io/ceribell
+  region: US
+  fields:
+  - neurotech
+  - medical-ai
+  h1b_lottery_exempt: false
+  why: Point-of-care EEG with AI seizure detection.
+  verified: '2026-11-27'
+  verified_result: 'ok: 35 postings'
+- name: NeuroPace
+  type: company
+  system: greenhouse
+  slug: neuropace
+  careers_url: https://job-boards.greenhouse.io/neuropace
+  region: US
+  fields:
+  - neurotech
+  - medical-ai
+  h1b_lottery_exempt: false
+  why: Responsive neurostimulation for epilepsy; neural data science.
+  verified: '2026-11-27'
+  verified_result: 'ok: 17 postings'
+- name: Oura
+  type: company
+  system: greenhouse
+  slug: oura
+  careers_url: https://job-boards.greenhouse.io/oura
+  region: US
+  fields:
+  - neurotech
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Sleep and biosignal wearable; data science, product and design.
+  verified: '2026-11-27'
+  verified_result: 'ok: 100 postings'
+- name: Butterfly Network
+  type: company
+  system: greenhouse
+  slug: butterflynetwork
+  careers_url: https://job-boards.greenhouse.io/butterflynetwork
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Handheld ultrasound with AI imaging.
+  verified: '2026-11-27'
+  verified_result: 'ok: 20 postings'
+- name: PathAI
+  type: company
+  system: greenhouse
+  slug: pathai
+  careers_url: https://job-boards.greenhouse.io/pathai
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  h1b_lottery_exempt: false
+  why: Pathology AI.
+  verified: '2026-11-27'
+  verified_result: 'ok: 19 postings'
+- name: Flatiron Health
+  type: company
+  system: greenhouse
+  slug: flatironhealth
+  careers_url: https://job-boards.greenhouse.io/flatironhealth
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Oncology real-world data platform.
+  verified: '2026-11-27'
+  verified_result: 'ok: 22 postings'
+- name: Truveta
+  type: company
+  system: greenhouse
+  slug: truveta
+  careers_url: https://job-boards.greenhouse.io/truveta
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  h1b_lottery_exempt: false
+  why: Health data platform; some roles are outside the US.
+  verified: '2026-11-27'
+  verified_result: 'ok: 34 postings'
+- name: Qventus
+  type: company
+  system: greenhouse
+  slug: qventus
+  careers_url: https://job-boards.greenhouse.io/qventus
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Hospital operations AI.
+  verified: '2026-11-27'
+  verified_result: 'ok: 15 postings'
+- name: Suki
+  type: company
+  system: greenhouse
+  slug: suki
+  careers_url: https://job-boards.greenhouse.io/suki
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  h1b_lottery_exempt: false
+  why: Clinical voice AI; some roles are outside the US.
+  verified: '2026-11-27'
+  verified_result: 'ok: 9 postings'
+- name: Omada Health
+  type: company
+  system: greenhouse
+  slug: omadahealth
+  careers_url: https://job-boards.greenhouse.io/omadahealth
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: 'Digital health: data, product and design.'
+  verified: '2026-11-27'
+  verified_result: 'ok: 27 postings'
+- name: Komodo Health
+  type: company
+  system: greenhouse
+  slug: komodohealth
+  careers_url: https://job-boards.greenhouse.io/komodohealth
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  h1b_lottery_exempt: false
+  why: Healthcare data platform.
+  verified: '2026-11-27'
+  verified_result: 'ok: 22 postings'
+- name: HealthVerity
+  type: company
+  system: greenhouse
+  slug: healthverity
+  careers_url: https://job-boards.greenhouse.io/healthverity
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  h1b_lottery_exempt: false
+  why: Health data exchange.
+  verified: '2026-11-27'
+  verified_result: 'ok: 18 postings'
+- name: Elation Health
+  type: company
+  system: greenhouse
+  slug: elationhealth
+  careers_url: https://job-boards.greenhouse.io/elationhealth
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: EHR company; product and design roles.
+  verified: '2026-11-27'
+  verified_result: 'ok: 17 postings'
+- name: Healthie
+  type: company
+  system: greenhouse
+  slug: healthie
+  careers_url: https://job-boards.greenhouse.io/healthie
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: EHR and practice platform.
+  verified: '2026-11-27'
+  verified_result: 'ok: 12 postings'
+- name: Doximity
+  type: company
+  system: greenhouse
+  slug: doximity
+  careers_url: https://job-boards.greenhouse.io/doximity
+  region: US
+  fields:
+  - health-product-planning
+  - ux-design
+  - medical-ai
+  h1b_lottery_exempt: false
+  why: Clinician network; product and design roles.
+  verified: '2026-11-27'
+  verified_result: 'ok: 11 postings'
+- name: Click Therapeutics
+  type: company
+  system: greenhouse
+  slug: clicktherapeutics
+  careers_url: https://job-boards.greenhouse.io/clicktherapeutics
+  region: US
+  fields:
+  - health-product-planning
+  - ux-design
+  - medical-ai
+  h1b_lottery_exempt: false
+  why: Prescription digital therapeutics, including neurology and psychiatry.
+  verified: '2026-11-27'
+  verified_result: 'ok: 7 postings'
+- name: Dotmatics
+  type: company
+  system: greenhouse
+  slug: dotmatics
+  careers_url: https://job-boards.greenhouse.io/dotmatics
+  region: UK
+  fields:
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Science software company; UK and US roles.
+  verified: '2026-11-27'
+  verified_result: 'ok: 42 postings'
+- name: Astera Institute
+  type: research_institute
+  system: link_only
+  slug: astera
+  careers_url: https://jobs.ashbyhq.com/astera
+  region: US
+  fields:
+  - academic-neuroscience
+  - neurotech
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Nonprofit science and engineering incubator in Emeryville; has design roles.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Kernel
+  type: company
+  system: link_only
+  slug: kernel
+  careers_url: https://jobs.ashbyhq.com/kernel
+  region: US
+  fields:
+  - neurotech
+  h1b_lottery_exempt: false
+  why: Non-invasive brain measurement; US and UK roles.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: BrainCo
+  type: company
+  system: link_only
+  slug: brainco
+  careers_url: https://jobs.ashbyhq.com/brainco
+  region: US
+  fields:
+  - neurotech
+  h1b_lottery_exempt: false
+  why: Brain-computer interface wearables; some roles may be outside the US.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Cognito Therapeutics
+  type: company
+  system: link_only
+  slug: cognito-therapeutics
+  careers_url: https://jobs.ashbyhq.com/cognito-therapeutics
+  region: US
+  fields:
+  - neurotech
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: Neuromodulation for Alzheimer's; clinical and data roles.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Eight Sleep
+  type: company
+  system: link_only
+  slug: eightsleep
+  careers_url: https://jobs.ashbyhq.com/eightsleep
+  region: US
+  fields:
+  - neurotech
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Sleep technology; product, design and data.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: WHOOP
+  type: company
+  system: link_only
+  slug: whoop
+  careers_url: https://jobs.ashbyhq.com/whoop
+  region: US
+  fields:
+  - neurotech
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Biosignal wearable; data science, product and design.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Big Health
+  type: company
+  system: link_only
+  slug: bighealth
+  careers_url: https://jobs.lever.co/bighealth
+  region: UK
+  fields:
+  - neurotech
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Digital CBT for sleep (Sleepio); UK and US.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (lever)'
+- name: Viz.ai
+  type: company
+  system: link_only
+  slug: Viz.ai
+  careers_url: https://jobs.ashbyhq.com/Viz.ai
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Clinical AI for stroke and neurovascular care.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Abridge
+  type: company
+  system: link_only
+  slug: abridge
+  careers_url: https://jobs.ashbyhq.com/Abridge
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Clinical documentation AI with EHR integration.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: OpenEvidence
+  type: company
+  system: link_only
+  slug: openevidence
+  careers_url: https://jobs.ashbyhq.com/openevidence
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Medical AI search for clinicians.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Nabla
+  type: company
+  system: link_only
+  slug: nabla
+  careers_url: https://jobs.ashbyhq.com/nabla
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Clinical AI scribe; Paris-based, so check locations.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Ellipsis Health
+  type: company
+  system: link_only
+  slug: ellipsis-health
+  careers_url: https://jobs.ashbyhq.com/ellipsis-health
+  region: US
+  fields:
+  - medical-ai
+  - neurotech
+  - health-product-planning
+  h1b_lottery_exempt: false
+  why: Voice-biomarker clinical AI.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Limbic
+  type: company
+  system: link_only
+  slug: limbic
+  careers_url: https://jobs.ashbyhq.com/limbic
+  region: UK
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Clinical AI for mental health access, London.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Commure
+  type: company
+  system: link_only
+  slug: commure
+  careers_url: https://jobs.ashbyhq.com/Commure
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Healthcare AI and EHR integration.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Metriport
+  type: company
+  system: link_only
+  slug: metriport
+  careers_url: https://jobs.ashbyhq.com/metriport
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Open-source health-data interoperability; has a product design role.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Health Gorilla
+  type: company
+  system: link_only
+  slug: healthgorilla
+  careers_url: https://jobs.ashbyhq.com/healthgorilla
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  h1b_lottery_exempt: false
+  why: Clinical data network and interoperability.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: 1upHealth
+  type: company
+  system: link_only
+  slug: 1uphealth
+  careers_url: https://jobs.ashbyhq.com/1uphealth
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  h1b_lottery_exempt: false
+  why: FHIR interoperability platform.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Notable
+  type: company
+  system: link_only
+  slug: notable
+  careers_url: https://jobs.ashbyhq.com/notable
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Healthcare workflow AI with EHR integration.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Arcadia
+  type: company
+  system: link_only
+  slug: arcadia
+  careers_url: https://jobs.lever.co/arcadia
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Health data platform.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (lever)'
+- name: Aledade
+  type: company
+  system: link_only
+  slug: aledade
+  careers_url: https://jobs.lever.co/aledade
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Primary-care data and technology.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (lever)'
+- name: Eko Health
+  type: company
+  system: link_only
+  slug: ekohealth
+  careers_url: https://jobs.lever.co/ekohealth
+  region: US
+  fields:
+  - medical-ai
+  - neurotech
+  - health-product-planning
+  h1b_lottery_exempt: false
+  why: Cardiac signal AI stethoscope.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (lever)'
+- name: Cardiosense
+  type: company
+  system: link_only
+  slug: cardiosense
+  careers_url: https://jobs.lever.co/cardiosense
+  region: US
+  fields:
+  - neurotech
+  - medical-ai
+  h1b_lottery_exempt: false
+  why: Wearable cardiac biosignal and machine learning.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (lever)'
+- name: Hinge Health
+  type: company
+  system: link_only
+  slug: hinge-health
+  careers_url: https://jobs.ashbyhq.com/hinge-health
+  region: US
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Digital musculoskeletal care; sensors, ML, product and design.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Headway
+  type: company
+  system: link_only
+  slug: headway
+  careers_url: https://jobs.ashbyhq.com/headway
+  region: US
+  fields:
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Health-tech product and design roles.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Benchling
+  type: company
+  system: link_only
+  slug: benchling
+  careers_url: https://jobs.ashbyhq.com/benchling
+  region: US
+  fields:
+  - health-product-planning
+  - ux-design
+  - medical-ai
+  h1b_lottery_exempt: false
+  why: R&D science software, design-forward.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Insitro
+  type: company
+  system: link_only
+  slug: insitro
+  careers_url: https://jobs.ashbyhq.com/insitro
+  region: US
+  fields:
+  - medical-ai
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Machine-learning drug discovery.
+  verified: '2026-11-27'
+  verified_result: 'link-only: readable board, adapter pending (ashby)'
+- name: Allen Institute
+  type: research_institute
+  system: link_only
+  slug: allen-institute
+  careers_url: https://alleninstitute.org/careers/jobs
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: true
+  why: Nonprofit brain science institute; research associate, ML and software roles.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page answered 200'
+- name: HHMI Janelia Research Campus
+  type: research_institute
+  system: link_only
+  slug: hhmi-janelia-research-campus
+  careers_url: https://www.janelia.org/careers
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: true
+  why: Neuroscience, imaging and research software.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: HHMI
+  type: research_institute
+  system: link_only
+  slug: hhmi
+  careers_url: https://hhmi.org/careers
+  region: US
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: true
+  why: Lab technician roles in HHMI labs.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Salk Institute
+  type: research_institute
+  system: link_only
+  slug: salk-institute
+  careers_url: https://salk.edu/careers
+  region: US
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: true
+  why: Neuroscience institute; its careers page mentions immigration services.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Broad Institute
+  type: research_institute
+  system: link_only
+  slug: broad-institute
+  careers_url: https://www.broadinstitute.org/careers
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: true
+  why: Research associate and data roles.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Cold Spring Harbor Laboratory
+  type: research_institute
+  system: link_only
+  slug: cold-spring-harbor-laboratory
+  careers_url: https://www.cshl.edu/careers
+  region: US
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: true
+  why: Neuroscience fellows and staff.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Stowers Institute
+  type: research_institute
+  system: link_only
+  slug: stowers-institute
+  careers_url: https://www.stowers.org/careers
+  region: US
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: true
+  why: Basic research and imaging.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (403)'
+- name: The Jackson Laboratory
+  type: research_institute
+  system: link_only
+  slug: the-jackson-laboratory
+  careers_url: https://www.jax.org/careers
+  region: US
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: true
+  why: Mouse neuro models and data science.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page answered 200'
+- name: Simons Foundation and Flatiron Institute
+  type: research_institute
+  system: link_only
+  slug: simons-foundation-and-flatiron-institute
+  careers_url: https://www.simonsfoundation.org/careers/
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: true
+  why: Computational neuroscience and research software.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: NYU Langone Neuroscience Institute
+  type: university
+  system: link_only
+  slug: nyu-langone-neuroscience-institute
+  careers_url: https://med.nyu.edu/neuroscience/contact-us/job-openings
+  region: US
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: true
+  why: Research associates program; EEG and imaging labs.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Carnegie Mellon Neuroscience Institute
+  type: university
+  system: link_only
+  slug: carnegie-mellon-neuroscience-institute
+  careers_url: https://www.cmu.edu/ni/jobs
+  region: US
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: true
+  why: Lab technician postings.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Harvard University and Harvard Medical School
+  type: university
+  system: link_only
+  slug: harvard-university-and-harvard-medical-school
+  careers_url: https://careers.harvard.edu
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: true
+  why: Lab manager and research roles.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Mass General Brigham
+  type: hospital_research
+  system: link_only
+  slug: mass-general-brigham
+  careers_url: https://www.massgeneralbrigham.org/en/about/careers
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: false
+  why: Sleep, epilepsy and imaging labs.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page answered 200'
+- name: MIT
+  type: university
+  system: link_only
+  slug: mit
+  careers_url: https://careers.mit.edu
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: true
+  why: Neuroscience and imaging, including the McGovern Institute.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Washington University in St. Louis
+  type: university
+  system: link_only
+  slug: washington-university-in-st-louis
+  careers_url: https://neuroscienceresearch.wustl.edu/places/type/job-openings-candidates
+  region: US
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: true
+  why: Neuroscience job-openings page.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Stanford University
+  type: university
+  system: link_only
+  slug: stanford-university
+  careers_url: https://careersearch.stanford.edu
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: true
+  why: Neuroscience and imaging.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: UCSF
+  type: university
+  system: link_only
+  slug: ucsf
+  careers_url: https://ucsfcareers.ucsf.edu
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: true
+  why: Neuroscience, sleep and epilepsy.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Johns Hopkins University
+  type: university
+  system: link_only
+  slug: johns-hopkins-university
+  careers_url: https://jobs.jhu.edu
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: true
+  why: Neuroscience and imaging.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Mayo Clinic
+  type: hospital_research
+  system: link_only
+  slug: mayo-clinic
+  careers_url: https://jobs.mayoclinic.org
+  region: US
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: false
+  why: Sleep and epilepsy research.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page answered 200'
+- name: Mindspan Institute
+  type: research_institute
+  system: link_only
+  slug: mindspan-institute
+  careers_url: https://ats.rippling.com/mindspan-institute/jobs
+  region: US
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: New brain-tools institute in Cambridge, Massachusetts; nonprofit status not confirmed.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: E11 Bio
+  type: research_institute
+  system: link_only
+  slug: e11-bio
+  careers_url: https://e11bio.com
+  region: US
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: Brain-mapping lab roles; nonprofit status not confirmed.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: SickKids
+  type: hospital_research
+  system: link_only
+  slug: sickkids
+  careers_url: https://www.sickkids.ca/en/careers/
+  region: CA
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: false
+  why: Neuroimaging and research data roles.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page answered 200'
+- name: Francis Crick Institute
+  type: research_institute
+  system: link_only
+  slug: francis-crick-institute
+  careers_url: https://www.crick.ac.uk/jobs
+  region: UK
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: Research technician and data roles in London.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Sainsbury Wellcome Centre
+  type: research_institute
+  system: link_only
+  slug: sainsbury-wellcome-centre
+  careers_url: https://www.sainsburywellcome.org/web/careers
+  region: UK
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: Neural circuits research in London.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: UK Dementia Research Institute
+  type: research_institute
+  system: link_only
+  slug: uk-dementia-research-institute
+  careers_url: https://www.ukdri.ac.uk/vacancies
+  region: UK
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: Dementia research; lab manager roles.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Seoul National University and SNU Hospital
+  type: university
+  system: link_only
+  slug: seoul-national-university-and-snu-hospital
+  careers_url: https://www.snu.ac.kr
+  region: KR
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: false
+  why: Neuroscience and medical AI in Seoul.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: KAIST
+  type: university
+  system: link_only
+  slug: kaist
+  careers_url: https://www.kaist.ac.kr
+  region: KR
+  fields:
+  - academic-neuroscience
+  - neurotech
+  h1b_lottery_exempt: false
+  why: Neuroscience and brain-computer interface research.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+- name: Samsung Medical Center
+  type: hospital_research
+  system: link_only
+  slug: samsung-medical-center
+  careers_url: https://www.samsunghospital.com
+  region: KR
+  fields:
+  - academic-neuroscience
+  - medical-ai
+  h1b_lottery_exempt: false
+  why: Epilepsy and sleep clinics in Seoul.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page answered 200'
+- name: Lunit
+  type: company
+  system: link_only
+  slug: lunit
+  careers_url: https://www.lunit.io/en/careers
+  region: KR
+  fields:
+  - medical-ai
+  h1b_lottery_exempt: false
+  why: Medical imaging AI in Seoul.
+  verified: '2026-11-27'
+  verified_result: 'link-only: page answered 200'
