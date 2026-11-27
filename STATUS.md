@@ -2,7 +2,7 @@
 
 ## Current task
 
-Task 4 (matching and scoring of an item against a field) is done. Task 5 is next.
+Task 5 (the polite HTTP client and the source protocol) is done. Task 6 (the Greenhouse adapter) is next.
 
 ## Decisions
 
