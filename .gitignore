@@ -1,0 +1,22 @@
+# Personal files: never commit, never publish
+*.docx
+*.doc
+*.pdf
+*.hwp
+private/
+.env
+feedback-export*.json
+
+# Generated or local-only
+cache/
+state/
+prev/
+public/data/
+.superpowers/
+.worktrees/
+
+# Tooling
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,18 @@
+[project]
+name = "morning-board"
+version = "0.1.0"
+description = "A personal job board: a daily pipeline that publishes a static page."
+requires-python = ">=3.12"
+dependencies = [
+    "httpx",
+    "pyyaml",
+    "selectolax",
+    "python-dateutil",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

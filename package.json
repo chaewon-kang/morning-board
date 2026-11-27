@@ -1,0 +1,7 @@
+{
+  "name": "morning-board",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/test.mjs"
+  }
+}
