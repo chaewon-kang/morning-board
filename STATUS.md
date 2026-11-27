@@ -2,7 +2,7 @@
 
 ## Current task
 
-Task 3 (the classifiers for place, remote, visa wording and pay) is done. Task 4 is next.
+Task 4 (matching and scoring of an item against a field) is done. Task 5 is next.
 
 ## Decisions
 
