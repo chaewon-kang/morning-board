@@ -2,7 +2,7 @@
 
 ## Current task
 
-The first seed of the employer directory (Task 9, seed pass) is done: 24 fetchable Greenhouse employers and 55 link-only ones. Task 11 (pipeline, export, command line) is next. The rest of Task 9 (Lever and Ashby adapters, more research, the link-only pages that could not be confirmed) follows the first upload.
+The daily round is built and has run for real (Task 11): fetch, label, score, export, validate, publish only if valid; 24 Greenhouse employers gave 581 postings and 178 matches. Task 12 (the page that reads `public/data/`) is next. The rest of Task 9 (Lever and Ashby adapters, more research, the link-only pages that could not be confirmed) follows the first upload.
 
 ## Decisions
 
