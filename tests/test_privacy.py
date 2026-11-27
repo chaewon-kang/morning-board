@@ -4,9 +4,11 @@ import subprocess
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 
-def git_ls_files():
+def git_ls_files(cwd=None):
+    # tracked files plus new files that are not ignored, so a file is checked before its first commit
     out = subprocess.run(
-        ["git", "ls-files", "-z"], capture_output=True, check=True
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+        capture_output=True, check=True, cwd=cwd,
     ).stdout.decode("utf-8")
     return [p for p in out.split("\0") if p]
 
@@ -82,3 +84,13 @@ def test_personal_path_check_sees_nested_private_directories():
     assert personal_paths(["docs/private/a.txt"]) == ["docs/private/a.txt"]
     assert sorted(personal_paths(["a/b/.env", "cv.DOCX"])) == ["a/b/.env", "cv.DOCX"]
     assert personal_paths(["docs/privately.md", "src/private_api.py"]) == []
+
+
+def test_listing_sees_untracked_files_and_skips_ignored_ones(tmp_path):
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    (tmp_path / ".gitignore").write_text("private/\n",encoding="utf-8")
+    (tmp_path / "new.txt").write_text("x", encoding="utf-8")
+    (tmp_path / "private").mkdir()
+    (tmp_path / "private" / "secret.txt").write_text("x", encoding="utf-8")
+    listed = git_ls_files(cwd=tmp_path)
+    assert "new.txt" in listed and "private/secret.txt" not in listed

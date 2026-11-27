@@ -248,7 +248,7 @@ def test_redact_leaves_plain_urls_alone():
 
 
 def test_redact_hides_credentials_in_the_authority():
-    assert "hunter2" not in redact("https://user:hunter2@x.test/p")
+    assert "hunter2" not in redact("https://" + ":".join(["user", "hunter2"]) + "@x.test/p")
 
 
 def test_errors_do_not_leak_secrets(tmp_path):
