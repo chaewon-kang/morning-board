@@ -1,0 +1,285 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/arcinstitute/jobs/6240070004",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 5234448004,
+   "location": {
+    "name": "Palo Alto, CA"
+   },
+   "metadata": [
+    {
+     "id": 26963157004,
+     "name": "Tags",
+     "value": [],
+     "value_type": "multi_select"
+    }
+   ],
+   "id": 6240070004,
+   "updated_at": "2026-11-02T15:56:04-05:00",
+   "requisition_id": "223",
+   "title": "Building Engineer",
+   "company_name": "Arc Institute",
+   "first_published": "2026-10-30T20:00:41-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;strong&gt;About Arc Institute&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Arc Institute is an independent nonprofit research organization at the interface of artificial intelligence and biology, working to accelerate scientific progress and understand the root causes of complex diseases. Founded in 2021 and based in Palo Alto, Arc partners with Stanford University, UC Berkeley, and UC San Francisco.&lt;/p&gt;\n&lt;p&gt;Unlike academia, our scientists have long-term funding and industry-like resources. Unlike industry, they&#39;re free to pursue high-risk, long-term research without commercial pressures. Arc&#39;s Technology Centers and Core Investigator labs work side by side, integrating experimental and computational biology under one roof to tackle problems neither could solve alone.&lt;/p&gt;\n&lt;p&gt;Our two Institute Initiatives reflect this model in action:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;a href=&quot;https://arcinstitute.org/virtual-cell-initiative&quot;&gt;&lt;strong&gt;Virtual Cell Initiative&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;:&lt;/strong&gt; Building a full-stack virtual cell model to identify disease mechanisms and nominate drug targets,&amp;nbsp; accelerating the path from biological insight to clinical trials.&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://arcinstitute.org/alzheimers-disease-initiative&quot;&gt;&lt;strong&gt;Alzheimer&#39;s Disease Initiative&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;:&lt;/strong&gt; Mapping the genes, pathways, and environmental factors behind Alzheimer&#39;s disease to develop drug candidates that address root causes.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;More than 300 Arconauts work together at our Palo Alto headquarters, backed by substantial long-term philanthropic funding.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;About the position&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Arc Institute operates advanced wet-lab and research facilities where uptime directly protects irreplaceable science: cell lines, samples, and instruments representing years of work. We&#39;re hiring a hands-on Facilities Building Engineer to own the reliability of our building systems and lab-critical environments.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;This is a working engineer role. You will diagnose and fix problems yourself, and you’ll know when a job calls for a specialist. You will direct our vendor and contract-support partners to get it done right, on time, and on budget. You&#39;ll also run facility projects end-to-end and serve as the calm, service-oriented point of contact for the researchers who depend on the building.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;About you&lt;br&gt;&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;You catch problems early, before they turn into a researcher’s bad day. You’re just as comfortable running a diagnostic yourself as you are getting a vendor on the phone to handle something that’s not yours to touch. You want to know why a system works the way it does, not just how to patch it.&lt;/li&gt;\n&lt;li&gt;You like being around science, even though you’re not a scientist. You get that a freezer failure here isn’t an inconvenience; it’s years of someone’s work. That weight doesn’t stress you out. It’s part of what makes the job worth doing well.&lt;/li&gt;\n&lt;li&gt;You don’t need a lot of ramp-up time or close supervision to take ownership. You’re comfortable being the primary engineer onsite, you set your own priorities, and you integrate with the team from day one.&lt;/li&gt;\n&lt;li&gt;You’re straightforward and easy to track down. You build trust through consistent follow-through.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;In this position you will&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Serve as the primary onsite contact for facilities service requests; deliver responsive, professional service to researchers and staff.&lt;/li&gt;\n&lt;li&gt;Operate and maintain lab HVAC systems serving wet labs — air-change rates, pressure cascades/room differentials, VAV/reheat, fume-hood and BSC exhaust — and respond to alarms before they threaten research.&lt;/li&gt;\n&lt;li&gt;Support lab utilities: RO/DI and lab-water loops, lab gases (CO₂, N₂, compressed air, vacuum), acid-neutralization systems, eyewash/safety-shower testing.&lt;/li&gt;\n&lt;li&gt;Coordinate biosafety-adjacent equipment maintenance (fume-hood face-velocity checks, BSC recertification) with EH&amp;amp;S (Environmental Health &amp;amp; Safety).&lt;/li&gt;\n&lt;li&gt;Self-perform routine multi-trade work (HVAC/mechanical troubleshooting, plumbing, electrical, and general building repairs) within your qualifications and licensing&lt;/li&gt;\n&lt;li&gt;Interpret and adjust the building automation system (e.g., Alerton, Automated Logic, Johnson Controls, Siemens)&lt;/li&gt;\n&lt;li&gt;Exercise sound judgment on when to self-perform vs. engage a specialist&lt;/li&gt;\n&lt;li&gt;Maintain standby-power readiness: generator, ATS, and UPS testing supporting freezers and critical loads.&lt;/li&gt;\n&lt;li&gt;Run small-to-mid facility projects (renovations, equipment installs, system upgrades): scope, budget, contractor coordination, and closeout.&lt;/li&gt;\n&lt;li&gt;Support compliance with Cal/OSHA requirements (IIPP, LOTO, confined space, hot work), NFPA 70E, fire and life-safety codes and testing, California building, mechanical, plumbing, and electrical codes, and Title 24&lt;/li&gt;\n&lt;li&gt;Support compliance with Bay Area Air Quality Management District (BAAQMD) permits for generators and boilers, and with CUPA, hazardous materials, and wastewater-discharge requirements&lt;/li&gt;\n&lt;li&gt;Align building operations with CDC/NIH BMBL biosafety guidance in coordination with EH&amp;amp;S.&lt;/li&gt;\n&lt;li&gt;Drive energy efficiency and monitoring across high-load systems (compute/cooling, freezer farm), identifying sustainability and cost-reduction opportunities.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Requirements&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;5+ years operating and maintaining building mechanical systems in a life-sciences, commercial, or institutional facility, including direct HVAC troubleshooting experience&lt;/li&gt;\n&lt;li&gt;Demonstrated ability to self-perform routine work across mechanical/HVAC (deep expertise), plumbing, electrical, and general construction, with sound judgment on when to escalate specialized work to vendors&lt;/li&gt;\n&lt;li&gt;Proven ability to direct and manage the quality of vendors and contract support&lt;/li&gt;\n&lt;li&gt;Ability to read mechanical, electrical, and plumbing (MEP) drawings; proficiency with BMS/BAS and CMMS software&lt;/li&gt;\n&lt;li&gt;EPA 608 Universal refrigerant certification&lt;/li&gt;\n&lt;li&gt;Valid California driver&#39;s license&lt;/li&gt;\n&lt;li&gt;Willingness to participate in a shared after-hours on-call rotation for lab-critical systems, including responding onsite when needed&lt;/li&gt;\n&lt;li&gt;Ability to lift up to 50 lbs&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Preferred Qualifications&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Degree in Mechanical or Electrical Engineering preferred; equivalent hands-on experience may be substituted&lt;/li&gt;\n&lt;li&gt;Experience in a BSL-2 research or vivarium environment&lt;/li&gt;\n&lt;li&gt;Journey-level trade credential or Stationary Engineer certification (e.g., IUOE/Stationary Engineers Local 39)&lt;/li&gt;\n&lt;li&gt;OSHA 30, boiler operator, or backflow tester certification&lt;/li&gt;\n&lt;li&gt;Experience with -80°C freezer farms and cryogenic systems&lt;/li&gt;\n&lt;li&gt;Experience supporting asset-replacement and capital-planning processes&lt;/li&gt;\n&lt;li&gt;Bilingual in English and Spanish, to support coordination with trades and vendor teams&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;The base salary range for this position is &lt;span data-sheets-root=&quot;1&quot;&gt;$107,000 to $132,000.&lt;/span&gt; These amounts reflect the range of base salary that the Institute reasonably would expect to pay a new hire or internal candidate for this position. The actual base compensation paid to any individual for this position may vary depending on factors such as experience, market conditions, education/training, skill level, and whether the compensation is internally equitable, and does not include bonuses, commissions, differential pay, other forms of compensation, or benefits. This position is also eligible to receive an annual discretionary bonus, with the amount dependent on individual and institute performance factors.&lt;/p&gt;\n&lt;p&gt;In addition to the Base Salary and Annual Bonus above, you will be eligible to participate in the Institute’s Compound Cash Grant Program (the “CCGP”). The CCGP is a program designed to offer multi-year cash grants providing for a fixed dollar amount paid out in semi-annual installments to reward employees for staying and contributing to the Institute. As soon&amp;nbsp;as reasonably practical after your start date, you will receive a grant letter describing the terms of your award under the CCGP.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 4069702004,
+     "name": "Core Facilities",
+     "child_ids": [],
+     "parent_id": 4030713004
+    }
+   ],
+   "offices": [
+    {
+     "id": 4022439004,
+     "name": "Headquarters - 3181 Porter Drive, Palo Alto, CA",
+     "location": "Palo Alto, California, United States",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": "http://app4.greenhouse.io/ai_opt_out_request/job_post/6240070004/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/arcinstitute/jobs/5982590004",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 5147509004,
+   "location": {
+    "name": "Palo Alto, CA"
+   },
+   "metadata": [
+    {
+     "id": 26963157004,
+     "name": "Tags",
+     "value": [
+      "VIRTUAL_CELL_INITIATIVE"
+     ],
+     "value_type": "multi_select"
+    }
+   ],
+   "id": 5982590004,
+   "updated_at": "2026-09-29T13:42:24-04:00",
+   "requisition_id": "314",
+   "title": "Director, Machine Learning, Virtual Cell Initiative",
+   "company_name": "Arc Institute",
+   "first_published": "2026-04-27T12:23:57-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;strong&gt;About Arc Institute&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Arc Institute is an independent nonprofit research organization at the interface of artificial intelligence and biology, working to accelerate scientific progress and understand the root causes of complex diseases. Founded in 2021 and based in Palo Alto, Arc partners with Stanford University, UC Berkeley, and UC San Francisco.&lt;/p&gt;\n&lt;p&gt;Unlike academia, our scientists have long-term funding and industry-like resources. Unlike industry, they&#39;re free to pursue high-risk, long-term research without commercial pressures. Arc&#39;s Technology Centers and Core Investigator labs work side by side, integrating experimental and computational biology under one roof to tackle problems neither could solve alone.&lt;/p&gt;\n&lt;p&gt;Our two Institute Initiatives reflect this model in action:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;a href=&quot;https://arcinstitute.org/virtual-cell-initiative&quot;&gt;&lt;strong&gt;Virtual Cell Initiative&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;:&lt;/strong&gt; Building a full-stack virtual cell model to identify disease mechanisms and nominate drug targets,&amp;nbsp; accelerating the path from biological insight to clinical trials.&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://arcinstitute.org/alzheimers-disease-initiative&quot;&gt;&lt;strong&gt;Alzheimer&#39;s Disease Initiative&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;:&lt;/strong&gt; Mapping the genes, pathways, and environmental factors behind Alzheimer&#39;s disease to develop drug candidates that address root causes.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;More than 300 Arconauts work together at our Palo Alto headquarters, backed by substantial long-term philanthropic funding.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Why this position could be the best job you’ve ever had?&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Work at the center of AIxBio with the potential to revolutionize drug discovery for the world.&lt;/li&gt;\n&lt;li&gt;Work in a unique environment that incorporates both wet lab data generation and frontier AI modelling in an active learning loop.&lt;/li&gt;\n&lt;li&gt;Join a new type of research org that fuses high-velocity execution of a startup with the intellectual rigor of a world-class academic institute, with a long runway to tackle some of the hardest - and highest potential -&amp;nbsp; challenges in science today.&lt;/li&gt;\n&lt;li&gt;Collaborate with some of the most accomplished scientists and entrepreneurs in the world.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;About the position&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;We are searching for an innovative scientific leader experienced in building predictive models based on single-cell genomic data. The chosen candidate will spearhead the development and application of advanced machine learning models tailored for perturbative gene expression modeling, in the context of Arc’s virtual cell initiative.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;About you&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;You are passionate about machine learning, ideally with experience or strong interest in biology and single-cell genomics.&lt;/li&gt;\n&lt;li&gt;You want to develop highly innovative and accurate biology-inspired multimodal machine learning models.&lt;/li&gt;\n&lt;li&gt;You are excited about collaborating with a multidisciplinary team of computational and experimental biologists at Arc.&lt;/li&gt;\n&lt;li&gt;You are a strong communicator, capable of translating complex technical concepts at the intersection of machine learning and biology.&lt;/li&gt;\n&lt;li&gt;You are a continuous learner.&lt;/li&gt;\n&lt;li&gt;You are interested in recruiting and managing your own group of scientists and engineers as well as mentoring and training for other scientists.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;In this position you will&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Lead/build a team of 6 ML research scientists and engineers augmented with undergrad/masters/PhD students to contribute to the development of a state-of-the-art foundation model and agentic framework for understanding how cells respond to perturbations.&lt;/li&gt;\n&lt;li&gt;Work in an active learning loop with Arc’s wet lab scientists to shape the world&#39;s largest and most diverse set of single cell training data across many cell contexts.&lt;/li&gt;\n&lt;li&gt;Collaborate closely with other research groups to integrate genomics, functional track,and omics data more broadly beyond scRNA-seq data and Perturb-seq&lt;/li&gt;\n&lt;li&gt;Stay up to date on the latest in frontier ML research and pioneer new architectures and approaches.&lt;/li&gt;\n&lt;li&gt;The ultimate goal is to build a high utility virtual cell model for use by biologists worldwide.&amp;nbsp;We publish our breakthroughs to widely accelerate scientific progress and partner with some of the biggest names in AI.&lt;/li&gt;\n&lt;li&gt;Commit to a collaborative and inclusive team environment, sharing expertise and mentoring others.&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Attract the very best talent in the world to support VCI initiative goals&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Requirements&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;PhD in Computational Biology, Bioinformatics, Machine Learning, or a related field.&lt;/li&gt;\n&lt;li&gt;Minimum of 5 years of experience working in/with machine learning, well versed in frameworks such as Pytorch, TensorFlow, JAX, etc.&lt;/li&gt;\n&lt;li&gt;Proven experience leading research teams in a fast paced, multi-disciplinary environment.&lt;/li&gt;\n&lt;li&gt;Experience with or strong interest in biology with ability to communicate and collaborate successfully with biologists and pure ML engineers.&lt;/li&gt;\n&lt;li&gt;Excellent communication skills, both written and verbal, with a strong track record of presentations and publications.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;The base salary range for this position is $380,000-$420,000. These amounts reflect the range of base salary that the Institute reasonably would expect to pay a new hire or internal candidate for this position. The actual base compensation paid to any individual for this position may vary depending on factors such as experience, market conditions, education/training, skill level, and whether the compensation is internally equitable, and does not include bonuses, commissions, differential pay, other forms of compensation, or benefits. This position is also eligible to receive an annual discretionary bonus, with the amount dependent on individual and institute performance factors.&lt;/p&gt;\n&lt;p&gt;In addition to the Base Salary and Annual Bonus above, you will be eligible to participate in the Institute’s Compound Cash Grant Program (the “CCGP”). The CCGP is a program designed to offer multi-year cash grants providing for a fixed dollar amount paid out in semi-annual installments to reward employees for staying and contributing to the Institute. As soon&amp;nbsp;as reasonably practical after your start date, you will receive a grant letter describing the terms of your award under the CCGP.&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 4035785004,
+     "name": "Technology Centers",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4022439004,
+     "name": "Headquarters - 3181 Porter Drive, Palo Alto, CA",
+     "location": "Palo Alto, California, United States",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": "http://app4.greenhouse.io/ai_opt_out_request/job_post/5982590004/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/arcinstitute/jobs/6252141004",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 5237841004,
+   "location": {
+    "name": "Palo Alto, CA"
+   },
+   "metadata": [
+    {
+     "id": 26963157004,
+     "name": "Tags",
+     "value": [],
+     "value_type": "multi_select"
+    }
+   ],
+   "id": 6252141004,
+   "updated_at": "2026-11-12T12:57:56-05:00",
+   "requisition_id": "360",
+   "title": "EH&S Lead",
+   "company_name": "Arc Institute",
+   "first_published": "2026-11-06T23:45:19-05:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;strong&gt;About Arc Institute&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Arc Institute is an independent nonprofit research organization at the interface of artificial intelligence and biology, working to accelerate scientific progress and understand the root causes of complex diseases. Founded in 2021 and based in Palo Alto, Arc partners with Stanford University, UC Berkeley, and UC San Francisco.&lt;/p&gt;\n&lt;p&gt;Unlike academia, our scientists have long-term funding and industry-like resources. Unlike industry, they&#39;re free to pursue high-risk, long-term research without commercial pressures. Arc&#39;s Technology Centers and Core Investigator labs work side by side, integrating experimental and computational biology under one roof to tackle problems neither could solve alone.&lt;/p&gt;\n&lt;p&gt;Our two Institute Initiatives reflect this model in action:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;a href=&quot;https://arcinstitute.org/virtual-cell-initiative&quot;&gt;&lt;strong&gt;Virtual Cell Initiative&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;:&lt;/strong&gt; Building a full-stack virtual cell model to identify disease mechanisms and nominate drug targets,&amp;nbsp; accelerating the path from biological insight to clinical trials.&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://arcinstitute.org/alzheimers-disease-initiative&quot;&gt;&lt;strong&gt;Alzheimer&#39;s Disease Initiative&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;:&lt;/strong&gt; Mapping the genes, pathways, and environmental factors behind Alzheimer&#39;s disease to develop drug candidates that address root causes.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;More than 300 Arconauts work together at our Palo Alto headquarters, backed by substantial long-term philanthropic funding.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;About the position&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;As EH&amp;amp;S Lead, you will own the development, implementation, and the management of Arc’s Environmental, Health, and Safety programs and culture. You will design solutions that satisfy overlapping local, state, and federal requirements, and serve as Arc’s primary point of contact for regulatory and certifying agencies.&lt;/p&gt;\n&lt;p&gt;Your remit covers chemical hygiene, biosafety, OSHA compliance, medical and hazardous waste, and Arc’s safety permits and sustainability programs. You will hire and manage a biosafety manager and direct the work of outside vendors and consultants.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;About you&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;You are deeply committed to the health and safety of your colleagues, and you achieve it through partnership with the labs rather than around them.&lt;/li&gt;\n&lt;li&gt;You are genuinely curious about the science here and want to understand the research at a real level of depth.&lt;/li&gt;\n&lt;li&gt;You thrive in a diverse environment and enjoy working with scientists and students from many backgrounds.&lt;/li&gt;\n&lt;li&gt;You are energized by building programs and forging cross-functional partnerships that strengthen the community and the mission.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;In this position you will&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Provide safety leadership and EH&amp;amp;S subject matter expertise aligned with Arc’s operating principles.&lt;/li&gt;\n&lt;li&gt;Develop, implement, and maintain EH&amp;amp;S programs, procedures, and systems in compliance with federal, state, and local regulations, driving continuous improvement.&lt;/li&gt;\n&lt;li&gt;Develop Arc’s safety strategy and carry out safety policies and procedures in accordance with all applicable regulatory and organizational requirements.&lt;/li&gt;\n&lt;li&gt;Hire, manage, and develop a biosafety manager, setting clear priorities and standards for their work.&lt;/li&gt;\n&lt;li&gt;Advise Arc’s administrative team on safety and compliance for specific projects and operations.&lt;/li&gt;\n&lt;li&gt;Define Arc’s approach to&amp;nbsp; EH&amp;amp;S employee safety and onboarding training, with a focus on efficiency and engagement.&lt;/li&gt;\n&lt;li&gt;Own and evolve Arc’s compliance programs including, but not limited to, the Cal/OSHA bloodborne pathogens standard and biosafety program, chemical safety, radiation safety, and controlled substances.&lt;/li&gt;\n&lt;li&gt;Own Arc’s environmental compliance strategy, including the industrial wastewater discharge permit, hazardous waste requirements, and regulatory permitting.&lt;/li&gt;\n&lt;li&gt;Own risk assessment program and conduct regular risk assessments and safety audits to identify workplace hazards — chemical, physical, biological, industrial, and radiological among them — and remediate hazards or recommend improvements to reduce them.&lt;/li&gt;\n&lt;li&gt;Lead investigations of accidents, incidents, injuries, and complaints concerning potential hazards or unsafe conditions to determine root causes and preventive measures.&lt;/li&gt;\n&lt;li&gt;Conduct safety inspections and walkthroughs that deliver meaningful insight and surface continuous improvement opportunities across Arc’s labs.&lt;/li&gt;\n&lt;li&gt;Develop and manage EH&amp;amp;S management systems covering chemical inventories, SDS, near-miss reporting, permitting compliance, and incident investigations.&lt;/li&gt;\n&lt;li&gt;Oversee regulated medical and hazardous waste programs, including vendor contracting.&lt;/li&gt;\n&lt;li&gt;Act as primary point of contact for regulatory and certifying agencies and government authorities.&lt;/li&gt;\n&lt;li&gt;Own procurement and maintenance of safety equipment and supply inventory, ensuring onsite personnel are adequately protected from workplace hazards.&lt;/li&gt;\n&lt;li&gt;Respond to emergency situations involving hazardous materials.&lt;/li&gt;\n&lt;li&gt;Develop, own and maintain Arc’s EH&amp;amp;S wiki.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Requirements&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Bachelor’s degree in industrial hygiene, biology, chemistry, environmental science, occupational safety and health, or a related field, or equivalent experience. Master’s degree preferred.&lt;/li&gt;\n&lt;li&gt;8+ years of laboratory experience, including 5 years in EH&amp;amp;S, with a minimum of 2 years leading and developing EH&amp;amp;S programs.&lt;/li&gt;\n&lt;li&gt;Highly organized and detail-oriented, with a track record of managing multiple projects accurately and on time.&lt;/li&gt;\n&lt;li&gt;Working knowledge of the scientific and technical aspects of applicable regulations — including Cal/OSHA, CalEPA, the Medical Waste Management Act, EPA, DEA, OSHA, NRC, and NFPA — and how they bear on laboratory operations.&lt;/li&gt;\n&lt;li&gt;Strong interpersonal skills, with a demonstrated ability to prioritize resources, influence group behavior, and build consensus around safety practice.&lt;/li&gt;\n&lt;li&gt;Able to work independently and as part of a dynamic team, with a positive attitude, a strong sense of urgency, and a bias toward action.&lt;/li&gt;\n&lt;li&gt;Interest in learning new techniques, keeping accurate records, and working within established policies.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Preferred Qualifications&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Experience managing people, including hiring, coaching, and developing direct reports.&lt;/li&gt;\n&lt;li&gt;Demonstrated success leading change management in a research or lab environment.&lt;/li&gt;\n&lt;li&gt;Experience with Animal Research Occupational Health and Safety programs.&lt;/li&gt;\n&lt;li&gt;Experience supporting laboratory animal research involving biohazardous or hazardous materials.&lt;/li&gt;\n&lt;li&gt;Associate Safety Professional (ASP), Certified Safety Professional (CSP), or Certified Industrial Hygienist (CIH) certification.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;The base salary range for this position is &lt;span data-sheets-root=&quot;1&quot;&gt;$127,000 to $157,000.&lt;/span&gt; These amounts reflect the range of base salary that the Institute reasonably would expect to pay a new hire or internal candidate for this position. The actual base compensation paid to any individual for this position may vary depending on factors such as experience, market conditions, education/training, skill level, and whether the compensation is internally equitable, and does not include bonuses, commissions, differential pay, other forms of compensation, or benefits. This position is also eligible to receive an annual discretionary bonus, with the amount dependent on individual and institute performance factors.&lt;/p&gt;\n&lt;p&gt;In addition to the Base Salary and Annual Bonus above, you will be eligible to participate in the Institute’s Compound Cash Grant Program (the “CCGP”). The CCGP is a program designed to offer multi-year cash grants providing for a fixed dollar amount paid out in semi-annual installments to reward employees for staying and contributing to the Institute. As soon&amp;nbsp;as reasonably practical after your start date, you will receive a grant letter describing the terms of your award under the CCGP.&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 4030713004,
+     "name": "Operations",
+     "child_ids": [
+      4069702004
+     ],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4022439004,
+     "name": "Headquarters - 3181 Porter Drive, Palo Alto, CA",
+     "location": "Palo Alto, California, United States",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": "http://app4.greenhouse.io/ai_opt_out_request/job_post/6252141004/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/arcinstitute/jobs/6148999004",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 5202792004,
+   "location": {
+    "name": "Palo Alto, CA"
+   },
+   "metadata": [
+    {
+     "id": 26963157004,
+     "name": "Tags",
+     "value": [],
+     "value_type": "multi_select"
+    }
+   ],
+   "id": 6148999004,
+   "updated_at": "2026-09-29T14:29:41-04:00",
+   "requisition_id": "337",
+   "title": "General Counsel",
+   "company_name": "Arc Institute",
+   "first_published": "2026-08-20T17:50:13-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;strong&gt;About Arc Institute&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Arc Institute is an independent nonprofit research organization at the interface of artificial intelligence and biology, working to accelerate scientific progress and understand the root causes of complex diseases. Founded in 2021 and based in Palo Alto, Arc partners with Stanford University, UC Berkeley, and UC San Francisco.&lt;/p&gt;\n&lt;p&gt;Unlike academia, our scientists have long-term funding and industry-like resources. Unlike industry, they&#39;re free to pursue high-risk, long-term research without commercial pressures. Arc&#39;s Technology Centers and Core Investigator labs work side by side, integrating experimental and computational biology under one roof to tackle problems neither could solve alone.&lt;/p&gt;\n&lt;p&gt;Our two Institute Initiatives reflect this model in action:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;a href=&quot;https://arcinstitute.org/virtual-cell-initiative&quot;&gt;&lt;strong&gt;Virtual Cell Initiative&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;:&lt;/strong&gt; Building a full-stack virtual cell model to identify disease mechanisms and nominate drug targets,&amp;nbsp; accelerating the path from biological insight to clinical trials.&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://arcinstitute.org/alzheimers-disease-initiative&quot;&gt;&lt;strong&gt;Alzheimer&#39;s Disease Initiative&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;:&lt;/strong&gt; Mapping the genes, pathways, and environmental factors behind Alzheimer&#39;s disease to develop drug candidates that address root causes.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;More than 300 Arconauts work together at our Palo Alto headquarters, backed by substantial long-term philanthropic funding.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;About the position&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Arc Institute is seeking a General Counsel to serve as a strategic legal advisor and trusted peer to leadership. Reporting to Co-Founder and Executive Director, Silvana Konermann, the General Counsel will help identify and execute the legal pathways that enable Arc to pursue ambitious scientific and institutional goals. This role requires a commercially sharp, highly proactive lawyer with strong judgment, excellent instincts, and the ability to move complex matters forward with urgency and rigor.&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;About you&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;A strategic, solutions-oriented lawyer who thrives on solving difficult problems and moving complex matters forward.&lt;/li&gt;\n&lt;li&gt;Highly proactive, resourceful, and comfortable taking ownership in ambiguous environments.&lt;/li&gt;\n&lt;li&gt;A fast learner who can quickly develop fluency in new scientific, operational, and institutional domains.&lt;/li&gt;\n&lt;li&gt;A strong communicator who translates legal risk into practical advice and decisive next steps.&lt;/li&gt;\n&lt;li&gt;Able to balance rigorous legal analysis with a strong bias toward action and outcomes.&lt;/li&gt;\n&lt;li&gt;A collegial, trusted leader and peer who earns confidence quickly, contributes constructively, and helps teams make sound decisions.&lt;/li&gt;\n&lt;li&gt;Confident engaging with senior leaders and external counterparties in high-stakes settings while maintaining professionalism, discretion, and good judgment.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;In this position you will&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Lead legal strategy for complex collaborations, partnerships, and institutional arrangements that advance Arc’s mission.&lt;/li&gt;\n&lt;li&gt;Advise leadership on governance, compliance, conflicts, regulatory, and risk matters.&lt;/li&gt;\n&lt;li&gt;Oversee legal agreements with academic, industry, nonprofit, and other strategic partners.&lt;/li&gt;\n&lt;li&gt;Identify legal pathways that enable new initiatives while protecting the Institute’s interests.&lt;/li&gt;\n&lt;li&gt;Support business development and strategic growth initiatives.&lt;/li&gt;\n&lt;li&gt;Build and improve legal processes, policies, and frameworks that support speed, clarity, and responsible execution.&lt;/li&gt;\n&lt;li&gt;Manage and develop a small legal team, which includes an existing IP &amp;amp; Licensing function, and supervise outside counsel as needed.&lt;/li&gt;\n&lt;li&gt;Provide clear, practical, and independent counsel to senior operational and scientific leadership.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Requirements&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;JD and Active membership in the State Bar of California, or eligibility to practice immediately as Registered In-House Counsel in California.&lt;/li&gt;\n&lt;li&gt;Experienced leader and member of an executive team&lt;/li&gt;\n&lt;li&gt;Experienced people manager with track record of mentorship and skill development&lt;/li&gt;\n&lt;li&gt;15+ years of relevant legal experience including significant experience in corporate, transactional, technology transfer, engineering, life sciences, or related legal work.&lt;/li&gt;\n&lt;li&gt;Demonstrated ability to advise senior stakeholders on complex legal and strategic matters.&lt;/li&gt;\n&lt;li&gt;Experience leading or materially supporting high-stakes negotiations and transactions.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Preferred Qualifications&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Experience structuring novel or complex legal arrangements in innovation-driven environments.&lt;/li&gt;\n&lt;li&gt;Experience managing a team of IP professionals or supervising external IP counsel.&lt;/li&gt;\n&lt;li&gt;Experience in biotech, life sciences, technology, or similarly fast-moving sectors.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;The base salary range for this position is $330,000 to $400,000. These amounts reflect the range of base salary that the Institute reasonably would expect to pay a new hire or internal candidate for this position. The actual base compensation paid to any individual for this position may vary depending on factors such as experience, market conditions, education/training, skill level, and whether the compensation is internally equitable, and does not include bonuses, commissions, differential pay, other forms of compensation, or benefits. This position is also eligible to receive an annual discretionary bonus, with the amount dependent on individual and institute performance factors.&lt;/p&gt;\n&lt;p&gt;In addition to the Base Salary and Annual Bonus above, you will be eligible to participate in the Institute’s Compound Cash Grant Program (the “CCGP”). The CCGP is a program designed to offer multi-year cash grants providing for a fixed dollar amount paid out in semi-annual installments to reward employees for staying and contributing to the Institute. As soon as reasonably practical after your start date, you will receive a grant letter describing the terms of your award under the CCGP.&lt;/p&gt;\n&lt;p&gt;&lt;br&gt;&lt;br&gt;&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 4030713004,
+     "name": "Operations",
+     "child_ids": [
+      4069702004
+     ],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4022439004,
+     "name": "Headquarters - 3181 Porter Drive, Palo Alto, CA",
+     "location": "Palo Alto, California, United States",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": "http://app4.greenhouse.io/ai_opt_out_request/job_post/6148999004/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/arcinstitute/jobs/6231513004",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "internal_job_id": 5231264004,
+   "location": {
+    "name": "Palo Alto, CA"
+   },
+   "metadata": [
+    {
+     "id": 26963157004,
+     "name": "Tags",
+     "value": [],
+     "value_type": "multi_select"
+    }
+   ],
+   "id": 6231513004,
+   "updated_at": "2026-10-21T16:57:44-04:00",
+   "requisition_id": "357",
+   "title": "Head of Brand and Editorial",
+   "company_name": "Arc Institute",
+   "first_published": "2026-10-21T16:57:44-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;strong&gt;About Arc Institute&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Arc Institute is an independent nonprofit research organization at the interface of artificial intelligence and biology, working to accelerate scientific progress and understand the root causes of complex diseases. Founded in 2021 and based in Palo Alto, Arc partners with Stanford University, UC Berkeley, and UC San Francisco.&lt;/p&gt;\n&lt;p&gt;Unlike academia, our scientists have long-term funding and industry-like resources. Unlike industry, they&#39;re free to pursue high-risk, long-term research without commercial pressures. Arc&#39;s Technology Centers and Core Investigator labs work side by side, integrating experimental and computational biology under one roof to tackle problems neither could solve alone.&lt;/p&gt;\n&lt;p&gt;Our two Institute Initiatives reflect this model in action:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;a href=&quot;https://arcinstitute.org/virtual-cell-initiative&quot;&gt;&lt;strong&gt;Virtual Cell Initiative&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;:&lt;/strong&gt; Building a full-stack virtual cell model to identify disease mechanisms and nominate drug targets,&amp;nbsp; accelerating the path from biological insight to clinical trials.&lt;/li&gt;\n&lt;li&gt;&lt;a href=&quot;https://arcinstitute.org/alzheimers-disease-initiative&quot;&gt;&lt;strong&gt;Alzheimer&#39;s Disease Initiative&lt;/strong&gt;&lt;/a&gt;&lt;strong&gt;:&lt;/strong&gt; Mapping the genes, pathways, and environmental factors behind Alzheimer&#39;s disease to develop drug candidates that address root causes.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;More than 300 Arconauts work together at our Palo Alto headquarters, backed by substantial long-term philanthropic funding.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;About the position&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Arc Institute is seeking a leader to own our storytelling for our next stage. The Head of Brand and Editorial will unify our brand, communications, and editorial work. You will set the creative and strategic vision for how Arc speaks to the world, partner directly with our founders and other leaders to shape our communications strategy, and lead the teams that bring it to life every day. This is a player-coach role for someone who operates comfortably on both strategy and execution.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;About you&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;You are a storyteller with exceptional taste&lt;/strong&gt;. You have strong, well-developed opinions about what great looks like in writing, design, and brand, and you can articulate why. People seek out your judgment.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;You have spent your career in deeply technical work&lt;/strong&gt;. You have partnered with experts to help them share their knowledge with the world. A background in science is not required, but you must have engaged with complex technical topics.&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;You are skilled at working with brilliant, opinionated people&lt;/strong&gt;. You can extract a clear creative brief from ambiguous or reactive feedback, earn trust quickly, and push back with credibility when needed.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;In this position you will&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Own and articulate the vision for Arc&#39;s story as a new model for scientific institutions and as a producer of meaningful research,&amp;nbsp; and ensure that vision is expressed consistently across every surface: media, web, brand, publications, and internal communications.&lt;/li&gt;\n&lt;li&gt;Serve as a trusted partner to Arc&#39;s founders and scientific leaders, translating their expertise into clear creative direction and actionable plans for the team.&lt;/li&gt;\n&lt;li&gt;Lead, integrate, and develop Arc&#39;s Communications and Scientific Publications teams into a unified storytelling and editorial function, setting priorities, raising the bar on craft, and helping team members and their leaders grow and succeed.&lt;/li&gt;\n&lt;li&gt;Tell the world about Arc&#39;s scientific discoveries, leading the team that works closely with researchers to communicate their work with accuracy, clarity, and impact.&lt;/li&gt;\n&lt;li&gt;Set a high standard of taste and sophistication across all of Arc&#39;s output, from major scientific announcements to the smallest touchpoints, and build the systems and review practices that sustain that standard as Arc scales.&lt;/li&gt;\n&lt;li&gt;Develop Arc&#39;s brand in the scientific and AI talent markets, partnering with People, University Relations, and other colleagues on integrated internal and external communications.&lt;/li&gt;\n&lt;li&gt;Foster productive relationships with reporters to drive a proactive media strategy and react to coverage as needed.&lt;/li&gt;\n&lt;li&gt;Define the framework to measure the effectiveness of Arc&#39;s brand, communications, and editorial efforts.&lt;/li&gt;\n&lt;li&gt;Collaborate with multiple Arc teams on internal communications.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Requirements&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Bachelor&#39;s degree or advanced degree in a field you have applied to marketing and communications.&lt;/li&gt;\n&lt;li&gt;15+ years of experience in communications, brand, marketing, and/or editorial roles, including significant experience leading and developing teams and managing other managers.&lt;/li&gt;\n&lt;li&gt;A track record of setting communications or brand strategy for a technically sophisticated organization in fields such as AI, computing, biotechnology, life sciences, or other deep technical domains, and translating that complex work for various audiences.&lt;/li&gt;\n&lt;li&gt;Demonstrated success partnering with founders, executives, and/or researchers&lt;/li&gt;\n&lt;li&gt;Exceptional writing and editorial judgment, with the ability to elevate the writing of others.&lt;/li&gt;\n&lt;li&gt;Proven ability to operate strategically while remaining hands-on in the work; comfort in a fast-paced, rapidly scaling organization.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Preferred Qualifications&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Previous work at frontier AI labs, technology startups, biotech, life sciences, or academic/research institutions.&lt;/li&gt;\n&lt;li&gt;Experience managing relationships with media at the national and trade level.&lt;/li&gt;\n&lt;li&gt;Familiarity with scientific publishing and the norms of academic communication.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;The base salary range for this position is $215,000 to $265,000. These amounts reflect the range of base salary that the Institute reasonably would expect to pay a new hire or internal candidate for this position. The actual base compensation paid to any individual for this position may vary depending on factors such as experience, market conditions, education/training, skill level, and whether the compensation is internally equitable, and does not include bonuses, commissions, differential pay, other forms of compensation, or benefits. This position is also eligible to receive an annual discretionary bonus, with the amount dependent on individual and institute performance factors.&lt;/p&gt;\n&lt;p&gt;In addition to the Base Salary and Annual Bonus above, you will be eligible to participate in the Institute’s Compound Cash Grant Program (the “CCGP”). The CCGP is a program designed to offer multi-year cash grants providing for a fixed dollar amount paid out in semi-annual installments to reward employees for staying and contributing to the Institute. As soon&amp;nbsp;as reasonably practical after your start date, you will receive a grant letter describing the terms of your award under the CCGP.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;",
+   "departments": [
+    {
+     "id": 4030713004,
+     "name": "Operations",
+     "child_ids": [
+      4069702004
+     ],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4022439004,
+     "name": "Headquarters - 3181 Porter Drive, Palo Alto, CA",
+     "location": "Palo Alto, California, United States",
+     "child_ids": [],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": null,
+   "ai_opt_out_request_url": "http://app4.greenhouse.io/ai_opt_out_request/job_post/6231513004/ai_opt_out"
+  }
+ ],
+ "meta": {
+  "total": 21
+ }
+}

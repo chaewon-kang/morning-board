@@ -2,7 +2,7 @@
 
 ## Current task
 
-Task 5 (the polite HTTP client and the source protocol) is done. Task 6 (the Greenhouse adapter) is next.
+Task 6 (the Greenhouse adapter) is done. Next is a first seed of verified employers (Task 9, seed pass).
 
 ## Decisions
 
