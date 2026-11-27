@@ -2,7 +2,7 @@
 
 ## Current task
 
-Task 2 (models, text, configuration and the five field files) is done. Task 3 is next.
+Task 3 (the classifiers for place, remote, visa wording and pay) is done. Task 4 is next.
 
 ## Decisions
 

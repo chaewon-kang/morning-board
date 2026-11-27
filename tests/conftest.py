@@ -30,3 +30,10 @@ def make_item():
         return Item(**values)
 
     return factory
+
+
+@pytest.fixture(scope="session")
+def rules():
+    from morning_board.classify import load_rules
+
+    return load_rules(Path(__file__).resolve().parent.parent)

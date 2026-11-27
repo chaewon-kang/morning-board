@@ -1,0 +1,402 @@
+# Place vocabulary for the region classifier. Matched against the casefolded
+# location text; Korean entries are plain substrings, Latin ones whole words.
+#
+# names:         countries, states, provinces, nations. An explicit name beats a city.
+# abbreviations: matched case-sensitively, and only after a comma, dash,
+#                bracket or "Remote" (so "ON" or "OR" in running text is ignored).
+#                A bare "CA" is California; Canada is the word, or a province.
+# cities:        used only when no name or abbreviation is present.
+# A term may appear under one region only (the loader refuses duplicates).
+
+regions:
+  KR:
+    names: [korea, south korea, republic of korea, 대한민국, 한국]
+    abbreviations: []
+    cities:
+      - seoul
+      - 서울
+      - pangyo
+      - 판교
+      - busan
+      - 부산
+      - incheon
+      - 인천
+      - daejeon
+      - 대전
+      - daegu
+      - 대구
+      - suwon
+      - 수원
+      - seongnam
+      - 성남
+      - gangnam
+      - 강남
+      - songdo
+      - 송도
+      - ulsan
+      - 울산
+      - sejong
+      - 세종
+      - jeju
+      - 제주
+      - 경기
+
+  US:
+    names:
+      - united states
+      - united states of america
+      - alabama
+      - alaska
+      - arizona
+      - arkansas
+      - california
+      - colorado
+      - connecticut
+      - delaware
+      - florida
+      - hawaii
+      - idaho
+      - illinois
+      - indiana
+      - iowa
+      - kansas
+      - kentucky
+      - louisiana
+      - maine
+      - maryland
+      - massachusetts
+      - michigan
+      - minnesota
+      - mississippi
+      - missouri
+      - montana
+      - nebraska
+      - nevada
+      - new hampshire
+      - new jersey
+      - new mexico
+      - new york
+      - north carolina
+      - north dakota
+      - ohio
+      - oklahoma
+      - oregon
+      - pennsylvania
+      - rhode island
+      - south carolina
+      - south dakota
+      - tennessee
+      - texas
+      - utah
+      - vermont
+      - virginia
+      - west virginia
+      - washington
+      - wisconsin
+      - wyoming
+      - district of columbia
+      - puerto rico
+    abbreviations:
+      [US, USA, "U.S.", "U.S.A.", AL, AK, AZ, AR, CA, CO, CT, DE, FL, GA, HI, ID, IL, IN, IA, KS, KY, LA, ME, MD, MA,
+       MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VT, VA, WA, WV,
+       WI, WY, DC, "D.C.", PR]
+    cities:
+      - new york city
+      - boston
+      - san francisco
+      - san jose
+      - oakland
+      - berkeley
+      - palo alto
+      - menlo park
+      - mountain view
+      - south san francisco
+      - seattle
+      - chicago
+      - los angeles
+      - san diego
+      - austin
+      - houston
+      - dallas
+      - pittsburgh
+      - philadelphia
+      - baltimore
+      - bethesda
+      - atlanta
+      - denver
+      - boulder
+      - raleigh
+      - chapel hill
+      - ann arbor
+      - new haven
+      - princeton
+      - nashville
+      - minneapolis
+      - madison
+      - salt lake city
+      - st. louis
+      - saint louis
+      - cleveland
+      - columbus
+      - cincinnati
+      - miami
+      - brooklyn
+      - manhattan
+      - cupertino
+      - redwood city
+      - sunnyvale
+
+  CA:
+    names:
+      - canada
+      - alberta
+      - british columbia
+      - manitoba
+      - new brunswick
+      - newfoundland and labrador
+      - newfoundland
+      - nova scotia
+      - northwest territories
+      - nunavut
+      - ontario
+      - prince edward island
+      - quebec
+      - québec
+      - saskatchewan
+      - yukon
+    abbreviations: [CAN, AB, BC, MB, NB, NL, NS, NT, NU, "ON", PE, PEI, QC, SK, YT]  # "ON" quoted: bare, YAML reads it as true
+    cities:
+      - toronto
+      - montreal
+      - montréal
+      - vancouver
+      - ottawa
+      - calgary
+      - edmonton
+      - kitchener
+      - quebec city
+      - winnipeg
+      - halifax
+      - saskatoon
+      - mississauga
+      - burnaby
+      - markham
+
+  UK:
+    names:
+      - united kingdom
+      - great britain
+      - britain
+      - england
+      - scotland
+      - wales
+      - northern ireland
+    abbreviations: [UK, "U.K."]
+    cities:
+      - edinburgh
+      - glasgow
+      - cardiff
+      - belfast
+      - leeds
+      - sheffield
+      - nottingham
+      - liverpool
+      - southampton
+      - exeter
+      - brighton
+      - aberdeen
+      - dundee
+      - swansea
+      - canary wharf
+
+  OTHER:
+    names:
+      - north korea
+      - ireland
+      - france
+      - germany
+      - italy
+      - spain
+      - portugal
+      - netherlands
+      - the netherlands
+      - holland
+      - belgium
+      - luxembourg
+      - switzerland
+      - austria
+      - sweden
+      - norway
+      - denmark
+      - finland
+      - iceland
+      - poland
+      - czech republic
+      - czechia
+      - slovakia
+      - hungary
+      - romania
+      - bulgaria
+      - greece
+      - croatia
+      - serbia
+      - slovenia
+      - estonia
+      - latvia
+      - lithuania
+      - ukraine
+      - russia
+      - turkey
+      - türkiye
+      - india
+      - pakistan
+      - bangladesh
+      - sri lanka
+      - nepal
+      - singapore
+      - malaysia
+      - indonesia
+      - thailand
+      - vietnam
+      - philippines
+      - australia
+      - new zealand
+      - japan
+      - china
+      - taiwan
+      - hong kong
+      - israel
+      - united arab emirates
+      - uae
+      - saudi arabia
+      - qatar
+      - egypt
+      - nigeria
+      - kenya
+      - south africa
+      - ghana
+      - brazil
+      - argentina
+      - chile
+      - colombia
+      - mexico
+      - peru
+      - uruguay
+      - ecuador
+      - costa rica
+      - panama
+      - 일본
+      - 중국
+    abbreviations: []
+    cities:
+      - paris
+      - lyon
+      - berlin
+      - munich
+      - hamburg
+      - frankfurt
+      - cologne
+      - rome
+      - milan
+      - madrid
+      - barcelona
+      - lisbon
+      - porto
+      - amsterdam
+      - rotterdam
+      - eindhoven
+      - brussels
+      - zurich
+      - geneva
+      - lausanne
+      - vienna
+      - stockholm
+      - gothenburg
+      - copenhagen
+      - oslo
+      - helsinki
+      - warsaw
+      - krakow
+      - prague
+      - budapest
+      - bucharest
+      - athens
+      - tel aviv
+      - jerusalem
+      - haifa
+      - bangalore
+      - bengaluru
+      - mumbai
+      - delhi
+      - new delhi
+      - hyderabad
+      - chennai
+      - pune
+      - tokyo
+      - osaka
+      - kyoto
+      - beijing
+      - shanghai
+      - shenzhen
+      - guangzhou
+      - taipei
+      - sydney
+      - brisbane
+      - auckland
+      - sao paulo
+      - são paulo
+      - rio de janeiro
+      - mexico city
+      - buenos aires
+      - bogota
+      - bogotá
+      - lima
+      - dubai
+      - abu dhabi
+      - cairo
+      - nairobi
+      - lagos
+      - johannesburg
+      - cape town
+      - tbilisi
+      - 도쿄
+      - 베이징
+      - 상하이
+
+# Names that mean different places in different listed countries, or that are
+# both a US state and a country. They resolve only through the employer's
+# region (the prior); otherwise the place stays unknown.
+ambiguous:
+  - london
+  - cambridge
+  - birmingham
+  - manchester
+  - oxford
+  - durham
+  - bristol
+  - newcastle
+  - reading
+  - rochester
+  - georgia
+  - dublin
+  - melbourne
+  - perth
+  - victoria
+  - hamilton
+  - kingston
+  - richmond
+  - columbia
+  - waterloo
+  - santiago
+  - valencia
+
+# Wording that means "anywhere in the world". Regular expressions on casefolded
+# text. Applies only when no place at all is named, so "anywhere in the US" is
+# the US.
+worldwide:
+  - worldwide
+  - world-wide
+  - global
+  - anywhere(?! in)
+  - work from anywhere
+  - fully distributed

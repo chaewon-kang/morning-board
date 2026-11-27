@@ -1,0 +1,56 @@
+# Visa and pay vocabulary. Regular expressions, matched on casefolded text with
+# straight apostrophes, one sentence at a time.
+#
+# Rule of the board: never label on a guess. "yes" needs an explicit statement
+# that visas are sponsored; wording that only suggests it counts for nothing.
+
+# Explicit statements that sponsorship is offered. A sentence that also holds a
+# negator (below) is ignored, so a hedged sentence cannot make a "yes".
+positive:
+  - visa sponsorship (?:is |are )?(?:available|provided|offered)
+  - sponsorship (?:is |are )?(?:available|provided|offered)
+  - (?:h-?1b|work|employment) visa sponsorship (?:is |are )?(?:available|provided|offered)
+  - \bwe (?:do |will |can |are able to |are happy to |are willing to )?sponsor\b
+  - \bwill sponsor\b
+  - \b(?:provide|provides|offer|offers) (?:h-?1b |work |employment )?visa sponsorship
+
+negators:
+  - \bnot\b
+  - \bno\b
+  - n't
+  - \bnever\b
+  - \bunable\b
+  - \bcannot\b
+  - \bunless\b
+  - \bexcept\b
+  - \bwithout\b
+  - \bonly\b
+
+# Explicit statements that sponsorship is not offered or work authorization
+# is required without it.
+negative:
+  - \b(?:unable|not able|cannot|can ?not|can't|will not|won't|do not|does not|don't|doesn't|are not able|is not able)\s+(?:to\s+)?(?:\w+\s+){0,2}?sponsor
+  - \bnot\s+(?:eligible|available|offered|provided|possible)\s+for\s+(?:[\w-]+\s+){0,3}?sponsorship
+  - \bsponsorship\s+(?:is|are)\s+not\s+(?:available|offered|provided|possible)
+  - \bno\s+(?:[\w-]+\s+){0,2}?sponsorship
+  - \b(?:authorized|eligible|permitted|legally entitled) to work\b.{0,80}?\bwithout\b.{0,40}?\bsponsorship
+  - \bwithout\s+(?:the need for\s+|needing\s+|requiring\s+)?(?:visa\s+|employer\s+|current or future\s+)*sponsorship
+  - \b(?:u\.?s\.?|us) citizens? (?:or|and) (?:u\.?s\.? )?(?:lawful )?permanent residents? only
+  - \bmust be an? (?:u\.?s\.? )?citizen\b
+
+# Visa types. Names are what the board shows. Patterns run on the original
+# text; set case_sensitive for words that are also ordinary words or a
+# state abbreviation. TN counts only with visa wording, OPT only in capitals.
+visa_types:
+  - name: H-1B
+    pattern: \bh[- ]?1-?b\b
+    case_sensitive: false
+  - name: J-1
+    pattern: \bj-?1\b
+    case_sensitive: false
+  - name: TN
+    pattern: \bTN-?1\b|\bTN[ -](?i:visas?|status|nonimmigrant|professional|classification)\b
+    case_sensitive: true
+  - name: OPT
+    pattern: \bOPT\b(?![- ]?(?:OUT|IN)\b)
+    case_sensitive: true
