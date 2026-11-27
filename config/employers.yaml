@@ -19,7 +19,7 @@
   fields:
   - academic-neuroscience
   - medical-ai
-  h1b_lottery_exempt: true
+  h1b_lottery_exempt: false
   why: Nonprofit biomedical research organization; AI research and lab roles.
   verified: '2026-11-27'
   verified_result: 'ok: 17 postings'
@@ -417,7 +417,7 @@
 - name: Viz.ai
   type: company
   system: link_only
-  slug: Viz.ai
+  slug: viz-ai
   careers_url: https://jobs.ashbyhq.com/Viz.ai
   region: US
   fields:
@@ -454,20 +454,6 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Medical AI search for clinicians.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
-- name: Nabla
-  type: company
-  system: link_only
-  slug: nabla
-  careers_url: https://jobs.ashbyhq.com/nabla
-  region: US
-  fields:
-  - medical-ai
-  - health-product-planning
-  - ux-design
-  h1b_lottery_exempt: false
-  why: Clinical AI scribe; Paris-based, so check locations.
   verified: '2026-11-27'
   verified_result: 'link-only: readable board, adapter pending (ashby)'
 - name: Ellipsis Health
@@ -737,7 +723,7 @@
   h1b_lottery_exempt: true
   why: Research associate and data roles.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: Cold Spring Harbor Laboratory
   type: research_institute
   system: link_only
@@ -749,7 +735,7 @@
   h1b_lottery_exempt: true
   why: Neuroscience fellows and staff.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: Stowers Institute
   type: research_institute
   system: link_only
@@ -786,7 +772,7 @@
   h1b_lottery_exempt: true
   why: Computational neuroscience and research software.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: NYU Langone Neuroscience Institute
   type: university
   system: link_only
@@ -798,7 +784,7 @@
   h1b_lottery_exempt: true
   why: Research associates program; EEG and imaging labs.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: Carnegie Mellon Neuroscience Institute
   type: university
   system: link_only
@@ -810,7 +796,7 @@
   h1b_lottery_exempt: true
   why: Lab technician postings.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: Harvard University and Harvard Medical School
   type: university
   system: link_only
@@ -823,7 +809,7 @@
   h1b_lottery_exempt: true
   why: Lab manager and research roles.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: Mass General Brigham
   type: hospital_research
   system: link_only
@@ -861,7 +847,7 @@
   h1b_lottery_exempt: true
   why: Neuroscience job-openings page.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: Stanford University
   type: university
   system: link_only
@@ -874,7 +860,7 @@
   h1b_lottery_exempt: true
   why: Neuroscience and imaging.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: UCSF
   type: university
   system: link_only
@@ -887,7 +873,7 @@
   h1b_lottery_exempt: true
   why: Neuroscience, sleep and epilepsy.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: Johns Hopkins University
   type: university
   system: link_only
@@ -900,7 +886,7 @@
   h1b_lottery_exempt: true
   why: Neuroscience and imaging.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: Mayo Clinic
   type: hospital_research
   system: link_only
@@ -925,7 +911,7 @@
   h1b_lottery_exempt: false
   why: New brain-tools institute in Cambridge, Massachusetts; nonprofit status not confirmed.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: E11 Bio
   type: research_institute
   system: link_only
@@ -937,7 +923,7 @@
   h1b_lottery_exempt: false
   why: Brain-mapping lab roles; nonprofit status not confirmed.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: homepage only, page not confirmed (connection failed)'
 - name: SickKids
   type: hospital_research
   system: link_only
@@ -974,7 +960,7 @@
   h1b_lottery_exempt: false
   why: Neural circuits research in London.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: UK Dementia Research Institute
   type: research_institute
   system: link_only
@@ -986,7 +972,7 @@
   h1b_lottery_exempt: false
   why: Dementia research; lab manager roles.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: Seoul National University and SNU Hospital
   type: university
   system: link_only
@@ -999,7 +985,7 @@
   h1b_lottery_exempt: false
   why: Neuroscience and medical AI in Seoul.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: homepage only, page not confirmed (connection failed, certificate not verifiable from this machine)'
 - name: KAIST
   type: university
   system: link_only
@@ -1012,7 +998,7 @@
   h1b_lottery_exempt: false
   why: Neuroscience and brain-computer interface research.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: homepage only, page not confirmed (connection failed)'
 - name: Samsung Medical Center
   type: hospital_research
   system: link_only
@@ -1025,7 +1011,7 @@
   h1b_lottery_exempt: false
   why: Epilepsy and sleep clinics in Seoul.
   verified: '2026-11-27'
-  verified_result: 'link-only: page answered 200'
+  verified_result: 'link-only: homepage answered 200, careers page not located'
 - name: Lunit
   type: company
   system: link_only

@@ -8,3 +8,14 @@ def test_directory_is_valid_and_verified(repo_root):
     assert all(e.verified and e.verified_result.startswith("ok") for e in employers if e.system != "link_only")
     assert all(e.type in ("university", "research_institute") for e in employers if e.h1b_lottery_exempt)
     assert {"KR", "US"} <= {e.region for e in employers}
+
+
+def test_link_only_slugs_are_stable_lowercase_and_unique(repo_root):
+    import re
+
+    employers = load_employers(repo_root, load_fields(repo_root))
+    slugs = [e.slug for e in employers if e.system == "link_only"]
+    assert all(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", s) for s in slugs)
+    assert len(set(slugs)) == len(slugs)
+    every = [e.slug for e in employers]
+    assert len(set(every)) == len(every)

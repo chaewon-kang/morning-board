@@ -7,6 +7,7 @@ as `link-only` and never requested. With --write, `verified` and `verified_resul
 of the fetchable entries are updated in config/employers.yaml.
 """
 
+import os
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -54,10 +55,11 @@ def main(argv: list[str]) -> int:
             result = results.get((entry["system"], entry["slug"]))
             if result is not None:
                 entry["verified"], entry["verified_result"] = today, result
-        DIRECTORY.write_text(
-            yaml.safe_dump(entries, sort_keys=False, allow_unicode=True, width=1000), encoding="utf-8"
-        )
-    return 0
+        text = yaml.safe_dump(entries, sort_keys=False, allow_unicode=True, width=1000)
+        tmp = DIRECTORY.with_name(DIRECTORY.name + ".tmp")
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, DIRECTORY)
+    return 1 if any(not r.startswith("ok") for r in results.values()) else 0
 
 
 if __name__ == "__main__":
