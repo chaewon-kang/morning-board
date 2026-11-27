@@ -1,0 +1,34 @@
+name: Neurotech
+include:
+  - biosignal
+  - 're:biosignals?'
+  - EEG
+  - BCI
+  - brain-computer interface
+  - neural data
+  - sleep technology
+  - signal processing
+  - data scientist
+  - 뇌파
+  - 생체신호
+exclude:
+  - 're:\b1[0-9]\+ years'
+  - director
+  - VP
+  - vice president
+require_any:
+  - - EEG
+    - 're:biosignal\w*'
+    - BCI
+    - brain-computer interface
+    - 're:neuro\w*'
+    - brain
+    - sleep
+    - ECG
+    - EMG
+    - 뇌
+    - 신경
+    - 수면
+    - 생체신호
+weight: {job: 3, opp: 2, news: 1}
+sources: all

@@ -9,3 +9,9 @@ I made the repository first, and wrote the ignore list before staging anything, 
 One more observation: `pytest.exe` is blocked on this machine by a Windows policy, though Python itself runs. So the harness calls pytest as a module, which works the same on the runners.
 
 The harness runs the Python tests and the Node tests one after the other and runs both even when the first fails, so one failure never hides another. Personal notes now sit in an ignored folder, and the tracked files say "the user".
+
+## 2026-11-27, later
+
+Laid the first specimens on the bench: the record types, two small text helpers, the loader for field files and the five fields themselves. An item now refuses to exist with a region, kind or remote value the board does not know, and refuses a date with no time zone; better a loud failure at the door than a quiet wrong answer in the page.
+
+Two things worth noting. The HTML parser I had listed refuses its old engine and asks for the newer one, a one-line change. And a stem such as "neuro" will not match "Neuroscience" once matching is by whole words, so the fields write stems as regular expressions and keep plain words for everything else. I checked the five fields by hand against the titles they must catch and the ones they must pass over; the real matcher comes later and will repeat that check.

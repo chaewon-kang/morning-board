@@ -1,0 +1,48 @@
+name: Medical AI
+include:
+  - machine learning engineer
+  - ML engineer
+  - AI engineer
+  - clinical AI
+  - medical imaging
+  - healthcare integration
+  - interoperability
+  - FHIR
+  - EMR
+  - EHR
+  - solutions engineer
+  - implementation engineer
+  - 의료 AI
+  - 의료영상
+  - 인공지능
+exclude:
+  - 're:\b1[0-9]\+ years'
+  - director
+  - VP
+  - vice president
+require_any:
+  - - machine learning
+    - ML engineer
+    - AI engineer
+    - AI
+    - solutions engineer
+    - implementation engineer
+    - integration engineer
+    - data scientist
+    - 인공지능
+    - 머신러닝
+    - 딥러닝
+  - - radiology
+    - 're:hospital\w*'
+    - clinical
+    - medical
+    - healthcare
+    - health care
+    - FHIR
+    - EMR
+    - EHR
+    - 의료
+    - 병원
+    - 헬스케어
+weight: {job: 3, opp: 2, news: 1}
+sources: all

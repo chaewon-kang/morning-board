@@ -2,7 +2,7 @@
 
 ## Current task
 
-Task 1 (repository, privacy guard, test harness) is done. Task 2 is next: models, text, configuration and the five field files.
+Task 2 (models, text, configuration and the five field files) is done. Task 3 is next.
 
 ## Decisions
 
