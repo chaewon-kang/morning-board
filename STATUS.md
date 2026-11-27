@@ -2,7 +2,7 @@
 
 ## Current task
 
-The daily round is built and has run for real (Task 11): fetch, label, score, export, validate, publish only if valid; 24 Greenhouse employers (of 78 in the directory, 54 link-only) gave 581 postings and 178 matches. The page that reads `public/data/` is built (Task 12): field, place and job filters, ranked cards with plain-word badges, a sources footer and the employer list, under a strict content policy with no outside requests. It awaits a look in a real browser. Task 13 (workflows and first deployment) is next. The rest of Task 9 (Lever and Ashby adapters, more research, the link-only pages that could not be confirmed) follows the first upload.
+The daily round is built and has run for real (Task 11), and the page that reads `public/data/` is built (Task 12; it awaits a look in a real browser). Task 13 steps 1 to 3 are done: `.github/workflows/checks.yml` runs the tests on every push, and `.github/workflows/daily.yml` fetches each morning at 21:00 UTC and deploys only `public/` to Pages, tested as data in `tests/test_workflows.py`. The first upload is next and waits on the owner: create the repository, answer what may be public, turn on Pages. The rest of Task 9 (Lever and Ashby adapters, more research, the link-only pages that could not be confirmed) follows the first upload.
 
 ## Decisions
 
@@ -27,3 +27,18 @@ The daily round is built and has run for real (Task 11): fetch, label, score, ex
 2. Answer Q25 in QUESTIONS.md about what may be public.
 3. Turn on Pages with GitHub Actions as the source.
 4. Optionally apply for a 사람인 API key.
+
+## Action versions
+
+Looked up on 2026-11-27 from each action's latest release; the workflows use the major version.
+
+- `actions/checkout` v7 (v7.0.1)
+- `astral-sh/setup-uv` v10 (v10.4.0)
+- `actions/setup-node` v7 (v7.1.0)
+- `actions/configure-pages` v6 (v6.0.0)
+- `actions/upload-pages-artifact` v5 (v5.0.0)
+- `actions/deploy-pages` v5 (v5.0.1)
+
+## Known limits
+
+GitHub disables scheduled workflows in a public repository after 60 days with no repository activity; they can be enabled again from the Actions page. No keepalive is built; that decision is deferred. Source: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows

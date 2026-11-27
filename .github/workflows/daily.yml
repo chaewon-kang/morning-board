@@ -1,0 +1,59 @@
+name: Daily board
+
+# 21:00 UTC is 06:00 in Korea. A push to main also rebuilds the page.
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a running deploy is never cancelled halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10
+
+      - run: uv sync --frozen --no-dev
+
+      - name: Fetch yesterday's published board
+        # Failure is tolerated: on the first run, or before Pages is on,
+        # there is no published board yet, and fetch.py starts from nothing.
+        run: |
+          mkdir -p prev
+          site="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
+          for f in jobs.json meta.json; do
+            curl -fsSL "$site/data/$f" -o "prev/$f" || rm -f "prev/$f"
+          done
+
+      - name: Fetch today's board
+        # If this exits non-zero the job stops here, nothing is uploaded or
+        # deployed, and the previous page stays up.
+        run: uv run --no-dev python fetch.py --previous prev --out public/data
+        env:
+          SARAMIN_KEY: ${{ secrets.SARAMIN_KEY }}
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
