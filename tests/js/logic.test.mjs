@@ -1,0 +1,376 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+import {
+  DEFAULT_PREFS,
+  selectCards,
+  rankCards,
+  hiddenCount,
+  ageLabel,
+  safeUrl,
+  loadPrefs,
+  savePrefs,
+  badges,
+  regionTag,
+  kstStamp,
+  sourceState,
+  employerNote,
+} from "../../public/js/logic.js";
+
+const read = (name) =>
+  JSON.parse(readFileSync(new URL(`./fixtures/sample/${name}`, import.meta.url), "utf8"));
+const meta = read("meta.json");
+const items = read("jobs.json").items;
+const ALL_FIELDS = meta.fields.map((f) => f.slug);
+
+const prefs = (over = {}) => ({ ...DEFAULT_PREFS, fields: ALL_FIELDS, ...over });
+const ids = (cards) => cards.map((c) => c.id);
+const byId = (id) => items.find((i) => i.id === id);
+
+function memoryStorage(initial = {}) {
+  const data = { ...initial };
+  return {
+    getItem: (k) => (k in data ? data[k] : null),
+    setItem: (k, v) => { data[k] = String(v); },
+    data,
+  };
+}
+
+const throwingStorage = {
+  getItem() { throw new Error("denied"); },
+  setItem() { throw new Error("denied"); },
+};
+
+// ---------------------------------------------------------------- selectCards
+
+test("an item matching two selected fields appears once with both tags", () => {
+  const cards = selectCards(items, prefs());
+  const hits = cards.filter((c) => c.id === "greenhouse:example-01:1");
+  assert.equal(hits.length, 1);
+  assert.deepEqual(hits[0].fieldTags, ["medical-ai", "health-product-planning"]);
+  assert.equal(hits[0].score, 4.812);
+  assert.deepEqual(hits[0].why, ["medical imaging", "machine learning", "clinical"]);
+});
+
+test("a card's score, tags and why come only from the selected fields", () => {
+  const cards = selectCards(items, prefs({ fields: ["health-product-planning"] }));
+  assert.deepEqual(ids(cards), ["greenhouse:example-01:1"]);
+  assert.equal(cards[0].score, 2.104);
+  assert.deepEqual(cards[0].fieldTags, ["health-product-planning"]);
+  assert.deepEqual(cards[0].why, ["clinical"]);
+});
+
+test("why has no duplicates across matches", () => {
+  const item = {
+    ...byId("greenhouse:example-01:1"),
+    matches: [
+      { field: "medical-ai", score: 2, why: ["eeg", "sleep"] },
+      { field: "neurotech", score: 3, why: ["sleep", "bci"] },
+    ],
+  };
+  const [card] = selectCards([item], prefs());
+  assert.deepEqual(card.fieldTags, ["neurotech", "medical-ai"]);
+  assert.deepEqual(card.why, ["sleep", "bci", "eeg"]);
+  assert.equal(card.score, 3);
+});
+
+test("cards are sorted by score, then by id", () => {
+  const cards = selectCards(items, prefs());
+  for (let i = 1; i < cards.length; i++) {
+    const a = cards[i - 1], b = cards[i];
+    assert.ok(a.score > b.score || (a.score === b.score && a.id < b.id));
+  }
+});
+
+test("US-only remote is absent when only Remote is selected", () => {
+  const cards = selectCards(items, prefs({ regions: ["GLOBAL"] }));
+  assert.ok(!ids(cards).includes("greenhouse:example-02:2"));
+  assert.deepEqual(ids(cards), ["greenhouse:example-06:6"]);
+});
+
+test("a US+CA item shows when only Canada is selected", () => {
+  const cards = selectCards(items, prefs({ regions: ["CA"] }));
+  assert.ok(ids(cards).includes("greenhouse:example-03:3"));
+  assert.ok(ids(cards).includes("greenhouse:example-10:10"));
+  assert.ok(!ids(cards).includes("greenhouse:example-01:1"));
+});
+
+test("OTHER is hidden by default and counted by hiddenCount", () => {
+  const other = "greenhouse:example-04:4";
+  assert.ok(!ids(selectCards(items, prefs())).includes(other));
+  assert.equal(hiddenCount(items, prefs()), 1);
+  const shown = prefs({ showOther: true });
+  assert.ok(ids(selectCards(items, shown)).includes(other));
+  assert.equal(hiddenCount(items, shown), 0);
+});
+
+test("UNKNOWN shows only with all five places on", () => {
+  const unknown = "greenhouse:example-05:5";
+  assert.ok(ids(selectCards(items, prefs())).includes(unknown));
+  const four = prefs({ regions: ["US", "CA", "UK", "GLOBAL"] });
+  assert.ok(!ids(selectCards(items, four)).includes(unknown));
+  // OTHER and UNKNOWN are both hidden by place rules now.
+  assert.equal(hiddenCount(items, four), 2);
+  // "show" turns on showOther, which also brings unknown places back.
+  assert.ok(ids(selectCards(items, { ...four, showOther: true })).includes(unknown));
+  assert.equal(hiddenCount(items, { ...four, showOther: true }), 0);
+});
+
+test("hiddenCount ignores items hidden by fields or by deselected places", () => {
+  assert.equal(hiddenCount(items, prefs({ fields: ["ux-design"] })), 0);
+  // The Korean item is hidden by the user's own choice, not by place rules.
+  const noKorea = prefs({ regions: ["US", "CA", "UK", "GLOBAL"] });
+  assert.ok(!ids(selectCards(items, noKorea)).includes("greenhouse:example-12:12"));
+  assert.equal(hiddenCount(items, noKorea), 2);
+});
+
+test("an item stated as unpaid is never shown or counted", () => {
+  const unpaid = { ...byId("greenhouse:example-04:4"), id: "x:unpaid", paid: "no" };
+  const unpaidUs = { ...byId("greenhouse:example-01:1"), id: "x:unpaid-us", paid: "no" };
+  const all = [...items, unpaid, unpaidUs];
+  for (const p of [prefs(), prefs({ showOther: true })]) {
+    assert.ok(!selectCards(all, p).some((c) => c.paid === "no"));
+  }
+  assert.equal(hiddenCount(all, prefs()), 1);
+});
+
+test("job filters: direct only, hide no sponsorship, remote only", () => {
+  const direct = ids(selectCards(items, prefs({ directOnly: true })));
+  assert.ok(!direct.includes("greenhouse:example-09:9"));
+  const noSponsor = ids(selectCards(items, prefs({ hideNoSponsor: true })));
+  assert.ok(!noSponsor.includes("greenhouse:example-08:8"));
+  const remote = selectCards(items, prefs({ remoteOnly: true }));
+  assert.deepEqual(ids(remote).sort(), [
+    "greenhouse:example-02:2", "greenhouse:example-03:3", "greenhouse:example-06:6",
+  ]);
+});
+
+test("hide no sponsorship leaves Korean items alone", () => {
+  const kr = { ...byId("greenhouse:example-12:12"), sponsorship: "no" };
+  assert.equal(selectCards([kr], prefs({ hideNoSponsor: true })).length, 1);
+});
+
+test("a malformed item is skipped and the rest still come through", () => {
+  const bad = [
+    null,
+    "text",
+    { id: "x:1" },
+    { ...byId("greenhouse:example-01:1"), id: "x:2", matches: "lots" },
+    { ...byId("greenhouse:example-01:1"), id: "x:3", title: 42 },
+    { ...byId("greenhouse:example-01:1"), id: "x:4", eligible_regions: "US" },
+  ];
+  const cards = selectCards([...bad, ...items], prefs());
+  assert.equal(cards.length, selectCards(items, prefs()).length);
+  assert.equal(hiddenCount([...bad, ...items], prefs()), 1);
+  assert.deepEqual(selectCards("nope", prefs()), []);
+});
+
+// ---------------------------------------------------------------- rankCards
+
+function card(id, score, field, source) {
+  return { id, score, fieldTags: [field], source_id: source };
+}
+
+test("rankCards gives two of ten places to a field missing from the top eight", () => {
+  const cards = [];
+  for (let i = 0; i < 12; i++) cards.push(card(`a:${String(i).padStart(2, "0")}`, 20 - i, "medical-ai", "s:a"));
+  cards.push(card("b:1", 1.5, "ux-design", "s:a"));
+  cards.push(card("b:2", 1.2, "ux-design", "s:a"));
+  const top = rankCards(cards, 10);
+  assert.equal(top.length, 10);
+  assert.deepEqual(ids(top.slice(0, 8)), ids(cards.slice(0, 8)));
+  assert.deepEqual(ids(top.filter((c) => c.fieldTags[0] === "ux-design")), ["b:1", "b:2"]);
+});
+
+test("rankCards also makes room for a source missing from the top eight", () => {
+  const cards = [];
+  for (let i = 0; i < 12; i++) cards.push(card(`a:${String(i).padStart(2, "0")}`, 20 - i, "medical-ai", "s:a"));
+  cards.push(card("c:1", 0.5, "medical-ai", "s:c"));
+  const top = ids(rankCards(cards, 10));
+  assert.ok(top.includes("c:1"));
+  assert.ok(top.includes("a:08"));
+  assert.ok(!top.includes("a:09"));
+});
+
+test("rankCards fills by score when nothing is missing, and handles short lists", () => {
+  const cards = [card("a", 3, "f", "s"), card("b", 2, "f", "s"), card("c", 1, "f", "s")];
+  assert.deepEqual(ids(rankCards(cards)), ["a", "b", "c"]);
+  assert.deepEqual(rankCards([]), []);
+});
+
+test("rankCards order is stable for equal scores (by id)", () => {
+  const cards = ["d", "b", "a", "c"].map((id) => card(id, 1, "f", "s"));
+  assert.deepEqual(ids(rankCards(cards)), ["a", "b", "c", "d"]);
+  assert.deepEqual(ids(rankCards([...cards].reverse())), ["a", "b", "c", "d"]);
+});
+
+// ---------------------------------------------------------------- safeUrl
+
+test("safeUrl('javascript:alert(1)') === null", () => {
+  assert.equal(safeUrl("javascript:alert(1)"), null);
+  assert.equal(safeUrl("data:text/html,hi"), null);
+  assert.equal(safeUrl("/relative"), null);
+  assert.equal(safeUrl(""), null);
+  assert.equal(safeUrl(null), null);
+  assert.equal(safeUrl("https://example.org/jobs/1"), "https://example.org/jobs/1");
+  assert.equal(safeUrl("http://example.org/"), "http://example.org/");
+});
+
+// ---------------------------------------------------------------- prefs
+
+test("loadPrefs returns defaults when storage throws or holds corrupt JSON", () => {
+  const defaults = { ...DEFAULT_PREFS, fields: ALL_FIELDS };
+  assert.deepEqual(loadPrefs(throwingStorage, meta), defaults);
+  assert.deepEqual(loadPrefs(memoryStorage({ "morning-board:prefs": "{not json" }), meta), defaults);
+  assert.deepEqual(loadPrefs(memoryStorage({ "morning-board:prefs": "[1,2]" }), meta), defaults);
+  assert.deepEqual(loadPrefs(memoryStorage({ "morning-board:prefs": "null" }), meta), defaults);
+  assert.deepEqual(loadPrefs(memoryStorage(), meta), defaults);
+  assert.deepEqual(loadPrefs(null, meta), defaults);
+  assert.deepEqual(loadPrefs(memoryStorage(), null), { ...DEFAULT_PREFS, fields: [] });
+});
+
+test("DEFAULT_PREFS: all fields, five places, every filter off", () => {
+  assert.equal(DEFAULT_PREFS.fields, null);
+  assert.deepEqual(DEFAULT_PREFS.regions, ["KR", "US", "CA", "UK", "GLOBAL"]);
+  assert.equal(DEFAULT_PREFS.directOnly, false);
+  assert.equal(DEFAULT_PREFS.hideNoSponsor, false);
+  assert.equal(DEFAULT_PREFS.remoteOnly, false);
+  assert.equal(DEFAULT_PREFS.showOther, false);
+});
+
+test("prefs round-trip, dropping fields and places that no longer exist", () => {
+  const storage = memoryStorage();
+  savePrefs(storage, prefs({ fields: ["ux-design", "gone"], regions: ["CA", "MARS"], remoteOnly: true }));
+  const back = loadPrefs(storage, meta);
+  assert.deepEqual(back.fields, ["ux-design"]);
+  assert.deepEqual(back.regions, ["CA"]);
+  assert.equal(back.remoteOnly, true);
+  assert.equal(back.directOnly, false);
+});
+
+test("loadPrefs falls back per value when stored values are the wrong shape", () => {
+  const storage = memoryStorage({
+    "morning-board:prefs": JSON.stringify({ fields: ["gone"], regions: "US", directOnly: "yes", showOther: true }),
+  });
+  const back = loadPrefs(storage, meta);
+  assert.deepEqual(back.fields, ALL_FIELDS);
+  assert.deepEqual(back.regions, DEFAULT_PREFS.regions);
+  assert.equal(back.directOnly, false);
+  assert.equal(back.showOther, true);
+});
+
+test("savePrefs never throws", () => {
+  assert.doesNotThrow(() => savePrefs(throwingStorage, prefs()));
+  assert.doesNotThrow(() => savePrefs(null, prefs()));
+});
+
+// ---------------------------------------------------------------- ageLabel
+
+test("ageLabel: same day 'today', 2 days '2d', 21 days '3w'", () => {
+  const now = "2026-11-27T06:00:00+00:00";
+  assert.equal(ageLabel("2026-11-27T01:00:00+00:00", now), "today");
+  assert.equal(ageLabel("2026-11-25T06:00:00+00:00", now), "2d");
+  assert.equal(ageLabel("2026-11-06T06:00:00+00:00", now), "3w");
+});
+
+test("ageLabel: edges, future dates, plain dates and nonsense", () => {
+  const now = "2026-11-27T06:00:00+00:00";
+  assert.equal(ageLabel("2026-11-30T00:00:00+00:00", now), "today");
+  assert.equal(ageLabel("2026-11-14T06:00:00+00:00", now), "13d");
+  assert.equal(ageLabel("2026-11-13T06:00:00+00:00", now), "2w");
+  assert.equal(ageLabel("2026-11-26", now), "1d");
+  assert.equal(ageLabel(null, now), "");
+  assert.equal(ageLabel("soon", now), "");
+  assert.equal(ageLabel("2026-11-26", "garbage"), "");
+});
+
+test("ageLabel counts calendar days in Seoul", () => {
+  // 23:30 UTC on the 26th is already the 27th in Seoul.
+  assert.equal(ageLabel("2026-11-26T23:30:00+00:00", "2026-11-27T01:00:00+00:00"), "today");
+  // 14:00 UTC on the 26th is 23:00 on the 26th in Seoul; 15:30 UTC is the 27th.
+  assert.equal(ageLabel("2026-11-26T14:00:00+00:00", "2026-11-26T15:30:00+00:00"), "1d");
+});
+
+// ---------------------------------------------------------------- labels
+
+test("badges say only what the data says, in a fixed order", () => {
+  const texts = (item) => badges(item).map((b) => b.text);
+  assert.deepEqual(texts(byId("greenhouse:example-01:1")), [
+    "direct from employer", "on-site", "pay not stated", "visa not stated",
+  ]);
+  assert.deepEqual(texts(byId("greenhouse:example-09:9")), [
+    "via job board · not verified", "on-site", "paid", "visa not stated",
+  ]);
+  assert.deepEqual(texts(byId("greenhouse:example-11:11")), [
+    "direct from employer", "on-site", "pay not stated", "sponsorship stated",
+    "mentions visa sponsorship available", "no H-1B lottery",
+  ]);
+  assert.deepEqual(texts(byId("greenhouse:example-07:7")), [
+    "direct from employer", "on-site", "pay not stated", "visa not stated", "from an earlier run",
+  ]);
+  assert.deepEqual(texts({ ...byId("greenhouse:example-02:2"), visa_mentions: ["H-1B", "J-1"] }), [
+    "direct from employer", "remote", "pay not stated", "visa not stated", "mentions H-1B, J-1",
+  ]);
+  assert.deepEqual(texts(byId("greenhouse:example-06:6")).slice(0, 2), ["direct from employer", "remote · global"]);
+  assert.deepEqual(texts({ ...byId("greenhouse:example-06:6"), remote: "hybrid" })[1], "hybrid");
+  assert.deepEqual(texts({ ...byId("greenhouse:example-06:6"), remote: "unknown" })[1], "pay not stated");
+});
+
+test("only the no-sponsorship badge carries a tone", () => {
+  const no = badges(byId("greenhouse:example-08:8"));
+  assert.deepEqual(no.filter((b) => b.tone).map((b) => b.text), ["no sponsorship"]);
+  for (const item of items) {
+    for (const b of badges(item)) {
+      if (b.text !== "no sponsorship") assert.equal(b.tone, undefined);
+      assert.ok(!/\bsafe\b|\btrusted\b/i.test(b.text));
+      assert.ok(!/verified/i.test(b.text.replace("not verified", "")));
+    }
+  }
+});
+
+test("a Korean posting carries no visa badge", () => {
+  const kr = { ...byId("greenhouse:example-12:12"), sponsorship: "no", visa_mentions: ["E-7"] };
+  const texts = badges(kr).map((b) => b.text);
+  assert.deepEqual(texts, ["direct from employer", "on-site", "pay not stated"]);
+});
+
+test("regionTag names the known places, never a bare UNKNOWN", () => {
+  assert.equal(regionTag(byId("greenhouse:example-01:1")), "US");
+  assert.equal(regionTag(byId("greenhouse:example-03:3")), "US · CA");
+  assert.equal(regionTag(byId("greenhouse:example-06:6")), "remote · global");
+  assert.equal(regionTag(byId("greenhouse:example-04:4")), "elsewhere");
+  assert.equal(regionTag(byId("greenhouse:example-05:5")), "place unclear");
+  assert.equal(regionTag(byId("greenhouse:example-12:12")), "Korea");
+});
+
+test("kstStamp shows Seoul time, with the date when it is not today", () => {
+  assert.equal(kstStamp("2026-11-27T06:00:00+00:00", "2026-11-27T07:00:00+00:00"), "15:00");
+  assert.equal(kstStamp("2026-11-26T06:04:00+00:00", "2026-11-27T07:00:00+00:00"), "26 Nov 15:04");
+  assert.equal(kstStamp("nope", "2026-11-27T07:00:00+00:00"), "");
+});
+
+test("sourceState puts each state into words", () => {
+  const [gh, saramin] = meta.sources;
+  assert.deepEqual(sourceState(gh), { level: "amber", text: "partial: 2 failed" });
+  assert.deepEqual(sourceState(saramin), { level: "off", text: "disabled: no key" });
+  assert.deepEqual(sourceState({ status: "ok" }), { level: "green", text: "ok" });
+  assert.deepEqual(sourceState({ status: "empty" }), { level: "amber", text: "empty" });
+  assert.deepEqual(sourceState({ status: "failed" }), { level: "red", text: "failed" });
+  assert.deepEqual(sourceState({ status: "weird" }), { level: "amber", text: "unknown" });
+});
+
+test("employerNote is short and honest", () => {
+  const note = (status, reason, count = 0) => employerNote({ status, reason, count });
+  assert.equal(note("link-only", "link-only: page not confirmed (connection failed)"), "page not confirmed");
+  assert.equal(note("link-only", "link-only: homepage only, page not confirmed (403)"), "page not confirmed");
+  assert.equal(note("link-only", "link-only: homepage answered 200, careers page not located"), "careers page not located");
+  assert.equal(note("link-only", "link-only: readable board, adapter pending (ashby)"), "not read yet");
+  assert.equal(note("link-only", "link-only: page answered 200"), "link only");
+  assert.equal(note("link-only", "ok: 200 careers page"), "link only");
+  assert.equal(note("ok", "", 3), "3 on the board");
+  assert.equal(note("ok", "", 1), "1 on the board");
+  assert.equal(note("empty", ""), "no postings listed");
+  assert.equal(note("failed", "timeout"), "could not be read today");
+  assert.equal(note("stale", "server error", 1), "could not be read today · 1 from an earlier run");
+});

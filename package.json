@@ -1,6 +1,7 @@
 {
   "name": "morning-board",
   "private": true,
+  "type": "module",
   "engines": {
     "node": ">=22"
   },
