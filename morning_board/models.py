@@ -49,7 +49,7 @@ class Item:
         _check("remote", self.remote, REMOTE)
         _check("sponsorship", self.sponsorship, YES_NO_UNKNOWN)
         _check("paid", self.paid, YES_NO_UNKNOWN)
-        if self.posted_at is not None and self.posted_at.tzinfo is None:
+        if self.posted_at is not None and self.posted_at.utcoffset() is None:
             raise ValueError("posted_at must be timezone-aware")
 
 

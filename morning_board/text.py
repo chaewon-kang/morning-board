@@ -17,11 +17,24 @@ def norm(s: str) -> str:
     return _SPACES.sub(" ", unicodedata.normalize("NFC", s).casefold()).strip()
 
 
-def html_to_text(html: str) -> str:
-    """Plain text from HTML: entities unescaped, scripts and styles dropped,
-    one space between blocks. Markup that arrives entity-escaped stays text."""
+_LEFTOVER = re.compile(r"<[a-zA-Z/!]|&(?:#\d+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);")
+
+
+def _strip_once(html: str) -> str:
     tree = HTMLParser(_BLOCK_TAG.sub(" ", html))
     for node in tree.css("script, style"):
         node.decompose()
     text = tree.body.text(separator="") if tree.body else ""
     return _SPACES.sub(" ", unicodedata.normalize("NFC", text)).strip()
+
+
+def html_to_text(html: str) -> str:
+    """Plain text from HTML: entities unescaped, tags and script/style content
+    dropped, one space between blocks. Some APIs (Greenhouse) send their HTML
+    entity-escaped; if markup or entities survive the first pass the text is
+    run through once more (never more than twice). Plain text with a lone
+    '<' or '&' comes through unchanged."""
+    text = _strip_once(html)
+    if _LEFTOVER.search(text):
+        text = _strip_once(text)
+    return text

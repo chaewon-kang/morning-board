@@ -58,7 +58,7 @@ def _parse_field(path: Path) -> Field:
     weight = data["weight"]
     if (
         not isinstance(weight, dict)
-        or not set(weight) <= _WEIGHT_KEYS
+        or set(weight) != _WEIGHT_KEYS
         or not all(_is_number(v) for v in weight.values())
     ):
         raise ConfigError(f"{where}: 'weight' must map job/opp/news to numbers")

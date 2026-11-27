@@ -14,12 +14,22 @@ def test_norm_casefolds_and_collapses_whitespace():
 
 
 def test_html_to_text_neutralizes_markup():
-    html = "<p>EEG &amp; fMRI</p><script>alert(1)</script>"
+    html = "&lt;p&gt;EEG &amp;amp; fMRI&lt;/p&gt;&lt;script&gt;alert(1)&lt;/script&gt;"
     assert html_to_text(html) == "EEG & fMRI"
 
 
-def test_html_to_text_unescapes_and_separates_blocks():
-    assert html_to_text("&lt;b&gt;x&lt;/b&gt;<p>one</p><p>two</p><style>p{}</style>") == "<b>x</b> one two"
+def test_html_to_text_plain_html():
+    html = "<p>EEG &amp; fMRI</p><script>alert(1)</script><style>p{}</style><p>two</p>"
+    assert html_to_text(html) == "EEG & fMRI two"
+
+
+def test_html_to_text_escaped_script_block_is_dropped():
+    html = "&lt;div&gt;keep&lt;/div&gt;&lt;script&gt;steal()&lt;/script&gt;&lt;style&gt;p{}&lt;/style&gt;"
+    assert html_to_text(html) == "keep"
+
+
+def test_html_to_text_leaves_plain_text_alone():
+    assert html_to_text("a < b & c") == "a < b & c"
 
 
 def test_item_rejects_unknown_region(make_item):

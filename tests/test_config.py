@@ -41,6 +41,7 @@ def test_adding_a_field_needs_no_code(repo_root, tmp_path):
     "text",
     [
         GOOD.replace("{job: 3, opp: 2, news: 1}", "heavy"),
+        GOOD.replace("{job: 3, opp: 2, news: 1}", "{job: 3}"),
         GOOD + "colour: red\n",
         GOOD.replace("name: Sixth\n", ""),
         GOOD.replace("include: [alpha]", "include: alpha"),
