@@ -27,6 +27,7 @@ class Rules:
     abbreviation_re: re.Pattern
     worldwide: tuple
     positive: tuple
+    positive_context: tuple
     negators: tuple
     negative: tuple
     visa_types: tuple  # (name, compiled pattern)
@@ -125,7 +126,8 @@ def _load_visa(path: Path):
         except re.error as e:
             raise ConfigError(f"{where}: bad pattern for {entry['name']}: {e}") from e
     return (
-        _patterns(data, "positive", where), _patterns(data, "negators", where),
+        _patterns(data, "positive", where), _patterns(data, "positive_context", where),
+        _patterns(data, "negators", where),
         _patterns(data, "negative", where), tuple(visa_types),
     )
 
@@ -242,6 +244,7 @@ def classify_sponsorship(text: str, rules: Rules) -> tuple[str, tuple[str, ...]]
     denied = any(p.search(body) for p in rules.negative)
     offered = any(
         any(p.search(sentence) for p in rules.positive)
+        and any(c.search(sentence) for c in rules.positive_context)
         and not any(n.search(sentence) for n in rules.negators)
         for sentence in _SENTENCE.split(body)
     )
@@ -271,11 +274,20 @@ _AMOUNT = re.compile(
 )
 
 
+# Pay wording that must share a sentence with the amount, so a registration fee
+# or a relocation bonus is not mistaken for pay.
+_PAY_WORD = re.compile(
+    r"\bsalary\b|\bpay\b|\bwages?\b|\bcompensation\b|\bstipend\b|\bhourly\b|\bper hour\b"
+    r"|\bper year\b|\bper annum\b|\bannual(?:ly)?\b|연봉|급여|시급|월급"
+)
+
+
 def classify_paid(title: str, text: str) -> str:
     """"no" only for wording about the role itself; "yes" only when a currency
-    amount is stated; both, or neither, give "unknown"."""
+    amount shares a sentence with pay wording; both, or neither, give "unknown"."""
     body = norm(f"{title}. {text}")
-    unpaid, amount = _UNPAID.search(body), _AMOUNT.search(body)
+    unpaid = _UNPAID.search(body)
+    amount = any(_AMOUNT.search(s) and _PAY_WORD.search(s) for s in _SENTENCE.split(body))
     if amount and not unpaid:
         return "yes"
     if unpaid and not amount:

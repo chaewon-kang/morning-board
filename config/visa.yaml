@@ -14,6 +14,18 @@ positive:
   - \bwill sponsor\b
   - \b(?:provide|provides|offer|offers) (?:h-?1b |work |employment )?visa sponsorship
 
+# A positive sentence counts only if it also names visas or work authorization,
+# so "we sponsor a seminar series" or "sponsorship available for conference
+# attendees" never makes a "yes".
+positive_context:
+  - \bvisas?\b
+  - \bh-?1-?b\b
+  - \bj-?1\b
+  - \bwork authori[sz]ation\b
+  - \bwork permits?\b
+  - \bimmigration\b
+  - \bemployment (?:visa|sponsorship|authori[sz]ation)
+
 negators:
   - \bnot\b
   - \bno\b
@@ -31,7 +43,8 @@ negators:
 negative:
   - \b(?:unable|not able|cannot|can ?not|can't|will not|won't|do not|does not|don't|doesn't|are not able|is not able)\s+(?:to\s+)?(?:\w+\s+){0,2}?sponsor
   - \bnot\s+(?:eligible|available|offered|provided|possible)\s+for\s+(?:[\w-]+\s+){0,3}?sponsorship
-  - \bsponsorship\s+(?:is|are)\s+not\s+(?:available|offered|provided|possible)
+  - \bsponsorship:?\s+(?:(?:is|are)\s+)?(?:not\s+(?:available|offered|provided|possible)|unavailable)
+  - \b(?:requir|need)\w*\s+(?:[\w-]+\s+){0,2}?sponsorship\b.{0,40}?\b(?:need not apply|should not apply|will not be considered|cannot be considered|not be considered)
   - \bno\s+(?:[\w-]+\s+){0,2}?sponsorship
   - \b(?:authorized|eligible|permitted|legally entitled) to work\b.{0,80}?\bwithout\b.{0,40}?\bsponsorship
   - \bwithout\s+(?:the need for\s+|needing\s+|requiring\s+)?(?:visa\s+|employer\s+|current or future\s+)*sponsorship
