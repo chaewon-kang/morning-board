@@ -1,0 +1,90 @@
+"""Check an exported board before it is allowed to replace the published one."""
+
+import json
+from pathlib import Path
+
+from morning_board.models import REGIONS
+
+ITEM_KEYS = (
+    "id", "kind", "title", "org", "url", "posted_at", "first_seen", "location_raw",
+    "region", "eligible_regions", "remote", "sponsorship", "visa_mentions", "paid",
+    "origin", "h1b_lottery_exempt", "source_id", "stale", "matches",
+)
+
+
+def _load(directory: Path, name: str, problems: list[str]):
+    try:
+        data = json.loads((directory / name).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        problems.append(f"{name}: cannot read: {type(exc).__name__}")
+        return None
+    if not isinstance(data, dict):
+        problems.append(f"{name}: expected an object at the top level")
+        return None
+    if data.get("schema") != 1:
+        problems.append(f"{name}: schema must be 1")
+    return data
+
+
+def _has_key(node, key: str) -> bool:
+    if isinstance(node, dict):
+        return key in node or any(_has_key(v, key) for v in node.values())
+    if isinstance(node, list):
+        return any(_has_key(v, key) for v in node)
+    return False
+
+
+def _check_item(item, slugs: set[str], where: str) -> list[str]:
+    if not isinstance(item, dict):
+        return [f"{where}: not an object"]
+    problems = [f"{where}: missing '{k}'" for k in ITEM_KEYS if k not in item]
+    url = item.get("url")
+    if not (isinstance(url, str) and url.startswith(("http://", "https://"))):
+        problems.append(f"{where}: url must start with http:// or https://")
+    if item.get("region") not in REGIONS:
+        problems.append(f"{where}: unknown region {item.get('region')!r}")
+    eligible = item.get("eligible_regions", [])
+    if not isinstance(eligible, list) or any(r not in REGIONS for r in eligible):
+        problems.append(f"{where}: unknown eligible_regions {eligible!r}")
+    matches = item.get("matches", [])
+    if not isinstance(matches, list):
+        problems.append(f"{where}: matches must be a list")
+    else:
+        for m in matches:
+            if not isinstance(m, dict) or m.get("field") not in slugs:
+                problems.append(f"{where}: match names a field not in meta.fields")
+    return problems
+
+
+def validate_export(out_dir: Path) -> list[str]:
+    """Problems found in out_dir/jobs.json and meta.json; an empty list means valid."""
+    out_dir = Path(out_dir)
+    problems: list[str] = []
+    jobs = _load(out_dir, "jobs.json", problems)
+    meta = _load(out_dir, "meta.json", problems)
+
+    slugs: set[str] = set()
+    if meta is not None:
+        fields = meta.get("fields")
+        if isinstance(fields, list):
+            slugs = {f["slug"] for f in fields if isinstance(f, dict) and isinstance(f.get("slug"), str)}
+        else:
+            problems.append("meta.json: fields must be a list")
+
+    if jobs is not None:
+        items = jobs.get("items")
+        if not isinstance(items, list) or not items:
+            problems.append("jobs.json: no items (an empty board never replaces a good one)")
+        else:
+            ids: set = set()
+            for n, item in enumerate(items):
+                problems += _check_item(item, slugs, f"item {n}")
+                item_id = item.get("id") if isinstance(item, dict) else None
+                if item_id in ids:
+                    problems.append(f"item {n}: duplicate id {item_id!r}")
+                ids.add(item_id)
+        if _has_key(jobs, "description_text"):
+            problems.append("jobs.json: contains description_text")
+    if meta is not None and _has_key(meta, "description_text"):
+        problems.append("meta.json: contains description_text")
+    return problems

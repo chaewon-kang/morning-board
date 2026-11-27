@@ -1,0 +1,124 @@
+{
+ "counts": {
+  "fetched": 13,
+  "matched": 14
+ },
+ "employers": [
+  {
+   "careers_url": "https://example.org/sleep",
+   "count": 2,
+   "h1b_lottery_exempt": false,
+   "name": "Example Sleep Lab",
+   "reason": "",
+   "region": "US",
+   "status": "ok",
+   "system": "greenhouse",
+   "type": "company"
+  },
+  {
+   "careers_url": "https://example.org/imaging",
+   "count": 2,
+   "h1b_lottery_exempt": false,
+   "name": "Example Imaging Institute",
+   "reason": "",
+   "region": "US",
+   "status": "ok",
+   "system": "greenhouse",
+   "type": "company"
+  },
+  {
+   "careers_url": "https://example.org/cell",
+   "count": 1,
+   "h1b_lottery_exempt": false,
+   "name": "Example Cell Atlas",
+   "reason": "server error",
+   "region": "US",
+   "status": "stale",
+   "system": "greenhouse",
+   "type": "company"
+  },
+  {
+   "careers_url": "https://example.org/quiet",
+   "count": 0,
+   "h1b_lottery_exempt": false,
+   "name": "Example Quiet Lab",
+   "reason": "",
+   "region": "US",
+   "status": "empty",
+   "system": "greenhouse",
+   "type": "company"
+  },
+  {
+   "careers_url": "https://example.org/slow",
+   "count": 0,
+   "h1b_lottery_exempt": false,
+   "name": "Example Slow Lab",
+   "reason": "timeout",
+   "region": "US",
+   "status": "failed",
+   "system": "greenhouse",
+   "type": "company"
+  },
+  {
+   "careers_url": "https://example.org/pending",
+   "count": 0,
+   "h1b_lottery_exempt": true,
+   "name": "Example Pending Lab",
+   "reason": "ok: 200 careers page",
+   "region": "CA",
+   "status": "link-only",
+   "system": "lever",
+   "type": "company"
+  }
+ ],
+ "fields": [
+  {
+   "name": "Academic neuroscience",
+   "slug": "academic-neuroscience"
+  },
+  {
+   "name": "Health product planning",
+   "slug": "health-product-planning"
+  },
+  {
+   "name": "Medical AI",
+   "slug": "medical-ai"
+  },
+  {
+   "name": "Neurotech",
+   "slug": "neurotech"
+  },
+  {
+   "name": "UX design",
+   "slug": "ux-design"
+  }
+ ],
+ "generated_at": "2026-11-27T06:00:00+00:00",
+ "regions": [
+  "KR",
+  "US",
+  "CA",
+  "UK",
+  "GLOBAL"
+ ],
+ "schema": 1,
+ "sources": [
+  {
+   "checked_at": "2026-11-27T06:00:00+00:00",
+   "count": 14,
+   "failed": 1,
+   "id": "greenhouse",
+   "ok": 2,
+   "status": "partial"
+  },
+  {
+   "checked_at": "2026-11-27T06:00:00+00:00",
+   "count": 0,
+   "failed": 0,
+   "id": "saramin",
+   "ok": 0,
+   "reason": "no key",
+   "status": "disabled"
+  }
+ ]
+}

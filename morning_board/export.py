@@ -1,0 +1,133 @@
+"""Write the two files the page reads: jobs.json and meta.json.
+
+Output is deterministic: sorted keys, items sorted by id, UTF-8, LF line
+endings, so the same inputs and the same `now` give identical bytes.
+"""
+
+import json
+from pathlib import Path
+
+from morning_board.models import Employer, Field, Item
+from morning_board.pipeline import RunReport
+
+EXPORT_REGIONS = ["KR", "US", "CA", "UK", "GLOBAL"]
+SCORE_PLACES = 3
+
+
+def _dump(path: Path, obj: dict) -> None:
+    text = json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=1) + "\n"
+    path.write_bytes(text.encode("utf-8"))
+
+
+def _item_dict(item: Item, report: RunReport) -> dict:
+    return {
+        "id": item.id,
+        "kind": item.kind,
+        "title": item.title,
+        "org": item.org,
+        "url": item.url,
+        "posted_at": item.posted_at.isoformat() if item.posted_at else None,
+        "first_seen": report.first_seen[item.id],
+        "location_raw": item.location_raw,
+        "region": item.region,
+        "eligible_regions": list(item.eligible_regions),
+        "remote": item.remote,
+        "sponsorship": item.sponsorship,
+        "visa_mentions": list(item.visa_mentions),
+        "paid": item.paid,
+        "origin": item.origin,
+        "h1b_lottery_exempt": item.h1b_lottery_exempt,
+        "source_id": item.source_id,
+        "stale": False,
+        "matches": [
+            {"field": m.field, "score": round(m.score, SCORE_PLACES), "why": list(m.why)}
+            for m in report.matches[item.id]
+        ],
+    }
+
+
+def _exported_items(report: RunReport) -> list[dict]:
+    """Fresh items with a match, then carried ones; the first of any repeated id wins."""
+    by_id: dict[str, dict] = {}
+    for item in report.items:
+        if item.id in report.matches:
+            by_id.setdefault(item.id, _item_dict(item, report))
+    for old in report.carried:
+        by_id.setdefault(old["id"], old)
+    return [by_id[i] for i in sorted(by_id)]
+
+
+def _source_status(statuses: list[str]) -> str:
+    if all(s in ("ok", "empty") for s in statuses):
+        return "ok"
+    if all(s in ("failed", "stale") for s in statuses):
+        return "failed"
+    return "partial"
+
+
+def export_site(
+    report: RunReport,
+    employers: list[Employer],
+    fields: list[Field],
+    out_dir: Path,
+    systems: dict | None = None,
+) -> None:
+    if systems is None:
+        from sources import SYSTEMS as systems
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    generated = report.generated_at.isoformat()
+
+    items = _exported_items(report)
+    count_by_source: dict[str, int] = {}
+    for item in items:
+        count_by_source[item["source_id"]] = count_by_source.get(item["source_id"], 0) + 1
+    health = {h.source_id: h for h in report.health}
+
+    employer_rows = []
+    by_system: dict[str, list[str]] = {}  # adapter key -> employer statuses
+    for e in employers:
+        module = systems.get(e.system)
+        if module is None:
+            status, count, reason = "link-only", 0, e.verified_result
+        else:
+            source_id = f"{module.SYSTEM}:{e.slug}"
+            h = health.get(source_id)
+            status = h.status if h else "failed"
+            reason = h.reason if h else "not run"
+            count = count_by_source.get(source_id, 0)
+            by_system.setdefault(e.system, []).append(status)
+        employer_rows.append({
+            "name": e.name, "type": e.type, "system": e.system,
+            "careers_url": e.careers_url, "region": e.region,
+            "h1b_lottery_exempt": e.h1b_lottery_exempt,
+            "status": status, "count": count, "reason": reason,
+        })
+
+    sources = []
+    for system, statuses in by_system.items():
+        prefix = f"{systems[system].SYSTEM}:"
+        sources.append({
+            "id": system,
+            "status": _source_status(statuses),
+            "ok": sum(s in ("ok", "empty") for s in statuses),
+            "failed": sum(s in ("failed", "stale") for s in statuses),
+            "count": sum(n for sid, n in count_by_source.items() if sid.startswith(prefix)),
+            "checked_at": generated,
+        })
+    if "saramin" not in systems:
+        sources.append({
+            "id": "saramin", "status": "disabled", "reason": "no key",
+            "ok": 0, "failed": 0, "count": 0, "checked_at": generated,
+        })
+
+    _dump(out_dir / "jobs.json", {"schema": 1, "generated_at": generated, "items": items})
+    _dump(out_dir / "meta.json", {
+        "schema": 1,
+        "generated_at": generated,
+        "fields": [{"slug": f.slug, "name": f.name} for f in fields],
+        "regions": EXPORT_REGIONS,
+        "sources": sources,
+        "employers": employer_rows,
+        "counts": {"fetched": len(report.items), "matched": len(items)},
+    })

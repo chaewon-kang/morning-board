@@ -1,0 +1,447 @@
+{
+ "generated_at": "2026-11-27T06:00:00+00:00",
+ "items": [
+  {
+   "eligible_regions": [
+    "US"
+   ],
+   "first_seen": "2026-11-26",
+   "h1b_lottery_exempt": false,
+   "id": "greenhouse:example-01:1",
+   "kind": "job",
+   "location_raw": "Boston, MA",
+   "matches": [
+    {
+     "field": "medical-ai",
+     "score": 4.812,
+     "why": [
+      "medical imaging",
+      "machine learning"
+     ]
+    },
+    {
+     "field": "health-product-planning",
+     "score": 2.104,
+     "why": [
+      "clinical"
+     ]
+    }
+   ],
+   "org": "Example Sleep Lab",
+   "origin": "direct",
+   "paid": "unknown",
+   "posted_at": "2026-11-26T00:00:00+00:00",
+   "region": "US",
+   "remote": "onsite",
+   "source_id": "greenhouse:example-01",
+   "sponsorship": "unknown",
+   "stale": false,
+   "title": "Machine Learning Engineer, Clinical Imaging",
+   "url": "https://example.org/jobs/1",
+   "visa_mentions": []
+  },
+  {
+   "eligible_regions": [
+    "US"
+   ],
+   "first_seen": "2026-11-25",
+   "h1b_lottery_exempt": false,
+   "id": "greenhouse:example-02:2",
+   "kind": "job",
+   "location_raw": "Remote (US)",
+   "matches": [
+    {
+     "field": "medical-ai",
+     "score": 4.405,
+     "why": [
+      "radiology"
+     ]
+    }
+   ],
+   "org": "Example Imaging Institute",
+   "origin": "direct",
+   "paid": "unknown",
+   "posted_at": "2026-11-25T00:00:00+00:00",
+   "region": "US",
+   "remote": "remote",
+   "source_id": "greenhouse:example-02",
+   "sponsorship": "unknown",
+   "stale": false,
+   "title": "Applied Scientist, Radiology AI",
+   "url": "https://example.org/jobs/2",
+   "visa_mentions": []
+  },
+  {
+   "eligible_regions": [
+    "CA",
+    "US"
+   ],
+   "first_seen": "2026-11-24",
+   "h1b_lottery_exempt": false,
+   "id": "greenhouse:example-03:3",
+   "kind": "job",
+   "location_raw": "Remote, North America",
+   "matches": [
+    {
+     "field": "medical-ai",
+     "score": 3.951,
+     "why": [
+      "diagnostics"
+     ]
+    }
+   ],
+   "org": "Example Diagnostics Co",
+   "origin": "direct",
+   "paid": "unknown",
+   "posted_at": "2026-11-24T00:00:00+00:00",
+   "region": "UNKNOWN",
+   "remote": "remote",
+   "source_id": "greenhouse:example-03",
+   "sponsorship": "unknown",
+   "stale": false,
+   "title": "Data Scientist, Diagnostics",
+   "url": "https://example.org/jobs/3",
+   "visa_mentions": []
+  },
+  {
+   "eligible_regions": [],
+   "first_seen": "2026-11-23",
+   "h1b_lottery_exempt": false,
+   "id": "greenhouse:example-04:4",
+   "kind": "job",
+   "location_raw": "Zurich, Switzerland",
+   "matches": [
+    {
+     "field": "medical-ai",
+     "score": 3.62,
+     "why": [
+      "health"
+     ]
+    }
+   ],
+   "org": "Example Health Models",
+   "origin": "direct",
+   "paid": "unknown",
+   "posted_at": "2026-11-23T00:00:00+00:00",
+   "region": "OTHER",
+   "remote": "onsite",
+   "source_id": "greenhouse:example-04",
+   "sponsorship": "unknown",
+   "stale": false,
+   "title": "Research Engineer, Health Models",
+   "url": "https://example.org/jobs/4",
+   "visa_mentions": []
+  },
+  {
+   "eligible_regions": [],
+   "first_seen": "2026-11-22",
+   "h1b_lottery_exempt": false,
+   "id": "greenhouse:example-05:5",
+   "kind": "job",
+   "location_raw": "Hybrid",
+   "matches": [
+    {
+     "field": "medical-ai",
+     "score": 3.288,
+     "why": [
+      "clinical ai"
+     ]
+    }
+   ],
+   "org": "Example Pathology Group",
+   "origin": "direct",
+   "paid": "unknown",
+   "posted_at": "2026-11-22T00:00:00+00:00",
+   "region": "UNKNOWN",
+   "remote": "onsite",
+   "source_id": "greenhouse:example-05",
+   "sponsorship": "unknown",
+   "stale": false,
+   "title": "Clinical AI Researcher",
+   "url": "https://example.org/jobs/5",
+   "visa_mentions": []
+  },
+  {
+   "eligible_regions": [],
+   "first_seen": "2026-11-21",
+   "h1b_lottery_exempt": false,
+   "id": "greenhouse:example-06:6",
+   "kind": "job",
+   "location_raw": "Remote, worldwide",
+   "matches": [
+    {
+     "field": "medical-ai",
+     "score": 2.977,
+     "why": [
+      "genomics"
+     ]
+    }
+   ],
+   "org": "Example Genomics Works",
+   "origin": "direct",
+   "paid": "unknown",
+   "posted_at": "2026-11-21T00:00:00+00:00",
+   "region": "GLOBAL",
+   "remote": "remote_global",
+   "source_id": "greenhouse:example-06",
+   "sponsorship": "unknown",
+   "stale": false,
+   "title": "ML Engineer, Genomics",
+   "url": "https://example.org/jobs/6",
+   "visa_mentions": []
+  },
+  {
+   "eligible_regions": [
+    "US"
+   ],
+   "first_seen": "2026-11-20",
+   "h1b_lottery_exempt": false,
+   "id": "greenhouse:example-07:7",
+   "kind": "job",
+   "location_raw": "Boston, MA",
+   "matches": [
+    {
+     "field": "medical-ai",
+     "score": 2.64,
+     "why": [
+      "computational biology"
+     ]
+    }
+   ],
+   "org": "Example Cell Atlas",
+   "origin": "direct",
+   "paid": "unknown",
+   "posted_at": "2026-11-20T00:00:00+00:00",
+   "region": "US",
+   "remote": "onsite",
+   "source_id": "greenhouse:example-07",
+   "sponsorship": "unknown",
+   "stale": true,
+   "title": "Computational Biologist",
+   "url": "https://example.org/jobs/7",
+   "visa_mentions": []
+  },
+  {
+   "eligible_regions": [
+    "US"
+   ],
+   "first_seen": "2026-11-19",
+   "h1b_lottery_exempt": false,
+   "id": "greenhouse:example-08:8",
+   "kind": "job",
+   "location_raw": "Boston, MA",
+   "matches": [
+    {
+     "field": "medical-ai",
+     "score": 2.311,
+     "why": [
+      "biomedical"
+     ]
+    }
+   ],
+   "org": "Example Records Lab",
+   "origin": "direct",
+   "paid": "unknown",
+   "posted_at": "2026-11-19T00:00:00+00:00",
+   "region": "US",
+   "remote": "onsite",
+   "source_id": "greenhouse:example-08",
+   "sponsorship": "no",
+   "stale": false,
+   "title": "Biomedical Data Engineer",
+   "url": "https://example.org/jobs/8",
+   "visa_mentions": [
+    "must be authorized to work in the US"
+   ]
+  },
+  {
+   "eligible_regions": [
+    "US"
+   ],
+   "first_seen": "2026-11-18",
+   "h1b_lottery_exempt": false,
+   "id": "greenhouse:example-09:9",
+   "kind": "job",
+   "location_raw": "Boston, MA",
+   "matches": [
+    {
+     "field": "medical-ai",
+     "score": 1.995,
+     "why": [
+      "medical ai"
+     ]
+    }
+   ],
+   "org": "Example Staffing Board",
+   "origin": "board",
+   "paid": "yes",
+   "posted_at": "2026-11-18T00:00:00+00:00",
+   "region": "US",
+   "remote": "onsite",
+   "source_id": "greenhouse:example-09",
+   "sponsorship": "unknown",
+   "stale": false,
+   "title": "Research Associate, Medical AI",
+   "url": "https://example.org/jobs/9",
+   "visa_mentions": []
+  },
+  {
+   "eligible_regions": [
+    "CA"
+   ],
+   "first_seen": "2026-11-17",
+   "h1b_lottery_exempt": false,
+   "id": "greenhouse:example-10:10",
+   "kind": "job",
+   "location_raw": "Toronto, ON",
+   "matches": [
+    {
+     "field": "medical-ai",
+     "score": 1.722,
+     "why": [
+      "radiology"
+     ]
+    }
+   ],
+   "org": "Example Imaging Institute",
+   "origin": "direct",
+   "paid": "yes",
+   "posted_at": "2026-11-17T00:00:00+00:00",
+   "region": "CA",
+   "remote": "onsite",
+   "source_id": "greenhouse:example-10",
+   "sponsorship": "unknown",
+   "stale": false,
+   "title": "Machine Learning Intern, Radiology",
+   "url": "https://example.org/jobs/10",
+   "visa_mentions": []
+  },
+  {
+   "eligible_regions": [
+    "US"
+   ],
+   "first_seen": "2026-11-16",
+   "h1b_lottery_exempt": true,
+   "id": "greenhouse:example-11:11",
+   "kind": "job",
+   "location_raw": "Boston, MA",
+   "matches": [
+    {
+     "field": "medical-ai",
+     "score": 1.405,
+     "why": [
+      "clinical"
+     ]
+    }
+   ],
+   "org": "Example University Hospital Lab",
+   "origin": "direct",
+   "paid": "unknown",
+   "posted_at": "2026-11-16T00:00:00+00:00",
+   "region": "US",
+   "remote": "onsite",
+   "source_id": "greenhouse:example-11",
+   "sponsorship": "yes",
+   "stale": false,
+   "title": "Postdoctoral Fellow, Clinical Machine Learning",
+   "url": "https://example.org/jobs/11",
+   "visa_mentions": [
+    "visa sponsorship available"
+   ]
+  },
+  {
+   "eligible_regions": [
+    "KR"
+   ],
+   "first_seen": "2026-11-15",
+   "h1b_lottery_exempt": false,
+   "id": "greenhouse:example-12:12",
+   "kind": "job",
+   "location_raw": "Seoul, South Korea",
+   "matches": [
+    {
+     "field": "medical-ai",
+     "score": 1.088,
+     "why": [
+      "health records"
+     ]
+    }
+   ],
+   "org": "Example Records Lab",
+   "origin": "direct",
+   "paid": "unknown",
+   "posted_at": "2026-11-15T00:00:00+00:00",
+   "region": "KR",
+   "remote": "onsite",
+   "source_id": "greenhouse:example-12",
+   "sponsorship": "unknown",
+   "stale": false,
+   "title": "Software Engineer, Health Records",
+   "url": "https://example.org/jobs/12",
+   "visa_mentions": []
+  },
+  {
+   "eligible_regions": [
+    "US"
+   ],
+   "first_seen": "2026-11-14",
+   "h1b_lottery_exempt": false,
+   "id": "greenhouse:example-13:13",
+   "kind": "job",
+   "location_raw": "Boston, MA",
+   "matches": [
+    {
+     "field": "ux-design",
+     "score": 1.35,
+     "why": [
+      "product designer"
+     ]
+    }
+   ],
+   "org": "Example Sleep Lab",
+   "origin": "direct",
+   "paid": "unknown",
+   "posted_at": "2026-11-14T00:00:00+00:00",
+   "region": "US",
+   "remote": "onsite",
+   "source_id": "greenhouse:example-13",
+   "sponsorship": "unknown",
+   "stale": false,
+   "title": "Product Designer, Clinician Tools",
+   "url": "https://example.org/jobs/13",
+   "visa_mentions": []
+  },
+  {
+   "eligible_regions": [
+    "UK"
+   ],
+   "first_seen": "2026-11-13",
+   "h1b_lottery_exempt": false,
+   "id": "greenhouse:example-14:14",
+   "kind": "job",
+   "location_raw": "London, UK",
+   "matches": [
+    {
+     "field": "ux-design",
+     "score": 0.874,
+     "why": [
+      "ux researcher"
+     ]
+    }
+   ],
+   "org": "Example Design Studio",
+   "origin": "direct",
+   "paid": "unknown",
+   "posted_at": "2026-11-13T00:00:00+00:00",
+   "region": "UK",
+   "remote": "onsite",
+   "source_id": "greenhouse:example-14",
+   "sponsorship": "unknown",
+   "stale": false,
+   "title": "UX Researcher, Patient Apps",
+   "url": "https://example.org/jobs/14",
+   "visa_mentions": []
+  }
+ ],
+ "schema": 1
+}
