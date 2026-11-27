@@ -11,6 +11,23 @@ def git_ls_files():
     return [p for p in out.split("\0") if p]
 
 
+def is_allowed(address, allowed):
+    domain = address.rsplit("@", 1)[1].lower()
+    for entry in allowed:
+        if "@" in entry:  # a full address: exact match only
+            if address.lower() == entry.lower():
+                return True
+        elif domain == entry or domain.endswith("." + entry):
+            return True
+    return False
+
+
+def personal_paths(tracked):
+    bad = [p for p in tracked if p.lower().endswith((".docx", ".doc", ".pdf", ".hwp"))]
+    bad += [p for p in tracked if "private" in p.split("/")[:-1] or p.split("/")[-1] == ".env"]
+    return bad
+
+
 def stray_emails(paths, allowed, skip_prefix):
     found = []
     for path in paths:
@@ -22,15 +39,13 @@ def stray_emails(paths, allowed, skip_prefix):
         except (UnicodeDecodeError, FileNotFoundError, IsADirectoryError):
             continue
         for address in EMAIL.findall(text):
-            if not address.endswith(allowed):
+            if not is_allowed(address, allowed):
                 found.append((path, address))
     return found
 
 
 def test_no_personal_files_tracked():
-    tracked = git_ls_files()
-    assert not [p for p in tracked if p.lower().endswith((".docx", ".doc", ".pdf", ".hwp"))]
-    assert not [p for p in tracked if p.startswith("private/") or p == ".env"]
+    assert personal_paths(git_ls_files()) == []
 
 
 def test_tracked_text_has_no_stray_email_addresses():
@@ -46,3 +61,24 @@ def test_stray_email_detector_catches_a_real_looking_address(tmp_path, monkeypat
     (tmp_path / "b.bin").write_bytes(b"\xff\xfe\x00 not utf-8 y" + at.encode() + b"corp.org")
     monkeypatch.chdir(tmp_path)
     assert stray_emails(["a.txt", "b.bin"], ("example.com",), "tests/fixtures/") == [("a.txt", stray)]
+
+
+def test_look_alike_domains_are_caught_but_subdomains_pass(tmp_path, monkeypatch):
+    at = "@"
+    lookalike = "x" + at + "notexample.com"
+    anthropic_lookalike = "evilnoreply" + at + "anthropic.com"
+    fine = ["a" + at + "example.com", "b" + at + "mail.example.com", "noreply" + at + "anthropic.com"]
+    (tmp_path / "t.txt").write_text(" ".join([lookalike, anthropic_lookalike] + fine), encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    allowed = ("example.com", "noreply" + at + "anthropic.com")
+    assert stray_emails(["t.txt"], allowed, "tests/fixtures/") == [
+        ("t.txt", lookalike),
+        ("t.txt", anthropic_lookalike),
+    ]
+
+
+def test_personal_path_check_sees_nested_private_directories():
+    assert personal_paths(["private/notes.md"]) == ["private/notes.md"]
+    assert personal_paths(["docs/private/a.txt"]) == ["docs/private/a.txt"]
+    assert sorted(personal_paths(["a/b/.env", "cv.DOCX"])) == ["a/b/.env", "cv.DOCX"]
+    assert personal_paths(["docs/privately.md", "src/private_api.py"]) == []
