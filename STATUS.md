@@ -2,7 +2,7 @@
 
 ## Current task
 
-The daily round is built and has run for real (Task 11): fetch, label, score, export, validate, publish only if valid; 24 Greenhouse employers (of 78 in the directory, 54 link-only) gave 581 postings and 178 matches. Task 12 (the page that reads `public/data/`) is next. The rest of Task 9 (Lever and Ashby adapters, more research, the link-only pages that could not be confirmed) follows the first upload.
+The daily round is built and has run for real (Task 11): fetch, label, score, export, validate, publish only if valid; 24 Greenhouse employers (of 78 in the directory, 54 link-only) gave 581 postings and 178 matches. The page that reads `public/data/` is built (Task 12): field, place and job filters, ranked cards with plain-word badges, a sources footer and the employer list, under a strict content policy with no outside requests. It awaits a look in a real browser. Task 13 (workflows and first deployment) is next. The rest of Task 9 (Lever and Ashby adapters, more research, the link-only pages that could not be confirmed) follows the first upload.
 
 ## Decisions
 
