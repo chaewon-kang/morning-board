@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A personal job board, read once a day.">
+<title>Morning Board</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div class="page">
+
+<header class="masthead">
+  <h1>Morning Board</h1>
+  <p class="dateline">
+    <span id="today"></span>
+    <span id="updated">· updated …</span>
+    <button type="button" id="theme" class="textbutton">dark</button>
+  </p>
+</header>
+
+<main>
+  <section class="controls" aria-label="What to show">
+    <div class="row">
+      <span class="row-label" id="fields-label">Fields</span>
+      <div class="chips chips-fields" id="fields" role="group" aria-labelledby="fields-label"></div>
+    </div>
+    <div class="row">
+      <span class="row-label" id="places-label">Places</span>
+      <div class="chips" id="places" role="group" aria-labelledby="places-label">
+        <button type="button" class="chip" data-region="KR" aria-pressed="true">Korea</button>
+        <button type="button" class="chip" data-region="US" aria-pressed="true">US</button>
+        <button type="button" class="chip" data-region="CA" aria-pressed="true">Canada</button>
+        <button type="button" class="chip" data-region="UK" aria-pressed="true">UK</button>
+        <button type="button" class="chip" data-region="GLOBAL" aria-pressed="true">Remote</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="row-label" id="filters-label">Jobs</span>
+      <div class="chips" id="filters" role="group" aria-labelledby="filters-label">
+        <button type="button" class="chip" data-pref="directOnly" aria-pressed="false">direct only</button>
+        <button type="button" class="chip" data-pref="hideNoSponsor" aria-pressed="false">hide no sponsorship</button>
+        <button type="button" class="chip" data-pref="remoteOnly" aria-pressed="false">remote only</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="jobs" aria-labelledby="jobs-heading">
+    <h2 id="jobs-heading" class="section-head">Jobs</h2>
+    <p id="status" class="status" role="status">Fetching this morning's board…</p>
+    <ol id="cards" class="cards"></ol>
+    <div class="after-list">
+      <button type="button" id="more" class="textbutton" hidden>Show more</button>
+      <p id="place-note" class="place-note" hidden>
+        <span id="place-note-text"></span>
+        <button type="button" id="place-toggle" class="textbutton">show</button>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <section aria-labelledby="sources-heading">
+    <h2 id="sources-heading" class="footer-head">Sources</h2>
+    <ul id="sources" class="sources"></ul>
+  </section>
+  <details id="employers" class="employers">
+    <summary>Employers</summary>
+    <h3 class="footer-sub">Read today</h3>
+    <ul id="employers-read" class="employer-list"></ul>
+    <h3 class="footer-sub">Linked only, not read by the board</h3>
+    <ul id="employers-linked" class="employer-list"></ul>
+  </details>
+</footer>
+
+</div>
+</body>
+</html>
