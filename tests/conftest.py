@@ -37,3 +37,108 @@ def rules():
     from morning_board.classify import load_rules
 
     return load_rules(Path(__file__).resolve().parent.parent)
+
+
+FIELD_YAML = """\
+name: Design
+include:
+  - designer
+exclude: []
+require_any: []
+weight: {job: 1, opp: 1, news: 1}
+sources: all
+"""
+
+
+def _employer_yaml(slug: str, system: str = "greenhouse") -> str:
+    return (
+        f"- name: Example {slug.title()} Lab\n"
+        "  type: company\n"
+        f"  system: {system}\n"
+        f"  slug: {slug}\n"
+        f"  careers_url: https://example.org/{slug}\n"
+        "  region: US\n"
+        f"  verified_result: 'ok: test {slug}'\n"
+    )
+
+
+@pytest.fixture
+def board_root(tmp_path, repo_root) -> Path:
+    """A small repository root: real classifier vocab, one field, three fake
+    fetchable employers (good, bad, quiet) and one link-only one."""
+    root = tmp_path / "root"
+    (root / "config").mkdir(parents=True)
+    (root / "fields").mkdir()
+    for name in ("regions.yaml", "visa.yaml"):
+        (root / "config" / name).write_bytes((repo_root / "config" / name).read_bytes())
+    (root / "fields" / "design.yaml").write_text(FIELD_YAML, encoding="utf-8")
+    employers = "".join(_employer_yaml(s) for s in ("good", "bad", "quiet"))
+    employers += _employer_yaml("pending", system="lever")
+    (root / "config" / "employers.yaml").write_text(employers, encoding="utf-8")
+    return root
+
+
+class FakeAdapter:
+    """Stands in for an adapter module. Behaviour is chosen by the employer's slug."""
+
+    SYSTEM = "fake"
+    KIND = "job"
+    METHOD = "api"
+
+    def __init__(self, make_item):
+        self._make_item = make_item
+
+    def fetch(self, employer, http):
+        from morning_board.http import HttpError
+
+        if employer.slug == "bad":
+            raise HttpError("https://example.org/bad", 503, "server error")
+        if employer.slug == "quiet":
+            return []
+        return [
+            self._make_item(
+                id=f"fake:{employer.slug}:{n}",
+                title=f"Product Designer {n}",
+                url=f"https://example.org/{employer.slug}/{n}",
+                source_id=f"fake:{employer.slug}",
+                description_text="Secret description text.",
+            )
+            for n in (1, 2)
+        ]
+
+
+@pytest.fixture
+def systems(make_item):
+    # The employers file may only name real systems, so the fake adapter is
+    # registered under "greenhouse"; its own SYSTEM ("fake") names the sources.
+    return {"greenhouse": FakeAdapter(make_item)}
+
+
+@pytest.fixture
+def now() -> datetime:
+    return datetime(2026, 11, 27, 6, 0, tzinfo=timezone.utc)
+
+
+def previous_item(item_id: str, source_id: str, first_seen: str = "2026-11-20", **extra) -> dict:
+    """An item as it appears in a published jobs.json."""
+    item = {
+        "id": item_id, "kind": "job", "title": "Old Designer", "org": "Example",
+        "url": "https://example.org/old", "posted_at": None, "first_seen": first_seen,
+        "location_raw": "Boston, MA", "region": "US", "eligible_regions": ["US"],
+        "remote": "onsite", "sponsorship": "unknown", "visa_mentions": [], "paid": "unknown",
+        "origin": "direct", "h1b_lottery_exempt": False, "source_id": source_id,
+        "stale": False, "matches": [{"field": "design", "score": 1.5, "why": ["designer"]}],
+    }
+    item.update(extra)
+    return item
+
+
+@pytest.fixture
+def make_previous():
+    def factory(*items: dict) -> dict:
+        return {
+            "jobs": {"schema": 1, "generated_at": "2026-11-26T06:00:00+00:00", "items": list(items)},
+            "meta": {"schema": 1, "generated_at": "2026-11-26T06:00:00+00:00"},
+        }
+
+    return factory
