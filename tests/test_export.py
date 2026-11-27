@@ -1,4 +1,5 @@
 import json
+import os
 
 import fetch
 from conftest import previous_item
@@ -99,6 +100,17 @@ def test_source_status_failed_when_every_employer_failed(board_root, systems, no
     assert sources["greenhouse"]["status"] == "failed"
 
 
+def test_source_status_empty_when_every_employer_listed_nothing(board_root, systems, now, tmp_path):
+    (board_root / "config" / "employers.yaml").write_text(
+        "- {name: Q, type: company, system: greenhouse, slug: quiet, "
+        "careers_url: 'https://example.org/q', region: US}\n",
+        encoding="utf-8",
+    )
+    exported(board_root, systems, now, tmp_path)
+    sources = {s["id"]: s for s in read(tmp_path, "meta.json")["sources"]}
+    assert sources["greenhouse"]["status"] == "empty"
+
+
 # ------------------------------------------------------------ validation
 
 def write_export(directory, items=None, jobs_extra=None):
@@ -128,24 +140,60 @@ def test_validate_rejects_empty_board(tmp_path):
     assert "no items" in validate_export(write_export(tmp_path, items=[]))[0]
 
 
+def problems_for(tmp_path, name, items):
+    return " | ".join(validate_export(write_export(tmp_path / name, items=items)))
+
+
 def test_validate_rejects_unsafe_url(tmp_path):
     bad = previous_item("x:y:1", "x:y", url="javascript:alert(1)")
-    assert validate_export(write_export(tmp_path, items=[bad]))
+    assert "url must start with http" in problems_for(tmp_path, "url", [bad])
 
 
 def test_validate_rejects_other_problems(tmp_path):
     good = previous_item("x:y:1", "x:y")
     cases = {
-        "dup": [good, dict(good)],
-        "missing-key": [{k: v for k, v in good.items() if k != "first_seen"}],
-        "description": [dict(good, matches=[dict(good["matches"][0], description_text="x")])],
-        "unknown-field": [dict(good, matches=[{"field": "nope", "score": 1, "why": []}])],
-        "bad-region": [dict(good, region="MARS")],
-        "bad-eligible": [dict(good, eligible_regions=["US", "MARS"])],
-        "not-a-dict": ["text"],
+        "dup": ([good, dict(good)], "duplicate id"),
+        "missing-key": ([{k: v for k, v in good.items() if k != "first_seen"}], "missing 'first_seen'"),
+        "description": (
+            [dict(good, matches=[dict(good["matches"][0], description_text="x")])],
+            "contains description_text",
+        ),
+        "unknown-field": ([dict(good, matches=[{"field": "nope", "score": 1, "why": []}])], "not in meta.fields"),
+        "bad-region": ([dict(good, region="MARS")], "unknown region"),
+        "bad-eligible": ([dict(good, eligible_regions=["US", "MARS"])], "unknown eligible_regions"),
+        "not-a-dict": (["text"], "not an object"),
     }
-    for name, items in cases.items():
-        assert validate_export(write_export(tmp_path / name, items=items)), name
+    for name, (items, text) in cases.items():
+        assert text in problems_for(tmp_path, name, items), name
+
+
+def test_validate_never_raises_on_odd_types(tmp_path):
+    good = previous_item("x:y:1", "x:y")
+    cases = {
+        "id-number": ([dict(good, id=7)], "id must be a string"),
+        "id-list": ([dict(good, id=["a"])], "id must be a string"),
+        "field-number": ([dict(good, matches=[{"field": 3}])], "not in meta.fields"),
+        "field-list": ([dict(good, matches=[{"field": ["design"]}])], "not in meta.fields"),
+        "match-text": ([dict(good, matches=["design"])], "not in meta.fields"),
+        "matches-dict": ([dict(good, matches={})], "matches must be a list"),
+        "eligible-text": ([dict(good, eligible_regions="US")], "unknown eligible_regions"),
+        "eligible-nested": ([dict(good, eligible_regions=[["US"]])], "unknown eligible_regions"),
+        "region-list": ([dict(good, region=["US"])], "unknown region"),
+        "url-number": ([dict(good, url=5)], "url must start with http"),
+        "items-number": (5, "no items"),
+    }
+    for name, (items, text) in cases.items():
+        assert text in problems_for(tmp_path, name, items), name
+
+
+def test_validate_never_raises_on_odd_files(tmp_path):
+    d = write_export(tmp_path / "odd")
+    (d / "meta.json").write_text(json.dumps({"schema": 1, "fields": [3, {"slug": []}]}), encoding="utf-8")
+    assert "not in meta.fields" in " ".join(validate_export(d))
+    (d / "jobs.json").write_text("[" * 100000, encoding="utf-8")
+    assert validate_export(d)
+    (d / "jobs.json").write_bytes(b"\xff\xfe")
+    assert validate_export(d)
 
 
 def test_validate_accepts_every_known_region_code(tmp_path):
@@ -157,11 +205,12 @@ def test_validate_accepts_every_known_region_code(tmp_path):
 
 
 def test_validate_rejects_missing_unparseable_and_wrong_schema(tmp_path):
-    assert validate_export(tmp_path / "nothing")
+    assert "jobs.json: cannot read" in " ".join(validate_export(tmp_path / "nothing"))
     d = write_export(tmp_path / "broken")
     (d / "meta.json").write_text("{", encoding="utf-8")
-    assert validate_export(d)
-    assert validate_export(write_export(tmp_path / "schema", jobs_extra={"schema": 2}))
+    assert "meta.json: cannot read" in " ".join(validate_export(d))
+    wrong = validate_export(write_export(tmp_path / "schema", jobs_extra={"schema": 2}))
+    assert wrong == ["jobs.json: schema must be 1"]
 
 
 def test_page_sample_fixtures_match_the_real_schema(repo_root):
@@ -212,3 +261,43 @@ def test_all_sources_failing_with_a_previous_export_is_an_all_stale_board(
     assert run_cli(board_root, systems, now, out) == 0
     assert [i["stale"] for i in read(out, "jobs.json")["items"]] == [True]
     assert read(out, "meta.json")["sources"][0]["status"] == "failed"
+
+
+# ---------------------------------------------------------------- probe
+
+def test_only_never_writes_and_leaves_out_untouched(board_root, systems, now, tmp_path, capsys):
+    out = tmp_path / "data"
+    write_export(out)
+    before = {p.name: p.read_bytes() for p in out.iterdir()}
+    assert run_cli(board_root, systems, now, out, "--only", "fake:good") == 0
+    assert {p.name: p.read_bytes() for p in out.iterdir()} == before
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["data", "root"]
+    printed = capsys.readouterr().out
+    assert "fake:good: ok" in printed and "items fetched: 2" in printed and "items matched: 2" in printed
+
+
+def test_only_creates_nothing_when_out_is_missing(board_root, systems, now, tmp_path):
+    out = tmp_path / "data"
+    assert run_cli(board_root, systems, now, out, "--only", "fake:good") == 0
+    assert not out.exists()
+
+
+def test_only_exit_codes(board_root, systems, now, tmp_path, capsys):
+    out = tmp_path / "data"
+    assert run_cli(board_root, systems, now, out, "--only", "fake:good") == 0
+    assert run_cli(board_root, systems, now, out, "--only", "fake:quiet") == 0
+    assert "fake:quiet: empty" in capsys.readouterr().out
+    assert run_cli(board_root, systems, now, out, "--only", "fake:bad") == 1
+    assert "fake:bad: failed" in capsys.readouterr().out
+    assert run_cli(board_root, systems, now, out, "--only", "greenhouse:nobody") == 1
+    assert "no fetchable employer" in capsys.readouterr().err
+    assert run_cli(board_root, systems, now, out, "--only", "lever:pending") == 1
+    assert not out.exists()
+
+
+def test_publish_replaces_jobs_before_meta(board_root, systems, now, tmp_path, monkeypatch):
+    replaced = []
+    real = os.replace
+    monkeypatch.setattr(os, "replace", lambda src, dst: (replaced.append(os.path.basename(dst)), real(src, dst)))
+    assert run_cli(board_root, systems, now, tmp_path / "data") == 0
+    assert replaced == ["jobs.json", "meta.json"]

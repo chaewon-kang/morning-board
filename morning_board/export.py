@@ -58,6 +58,8 @@ def _exported_items(report: RunReport) -> list[dict]:
 
 
 def _source_status(statuses: list[str]) -> str:
+    if all(s == "empty" for s in statuses):
+        return "empty"
     if all(s in ("ok", "empty") for s in statuses):
         return "ok"
     if all(s in ("failed", "stale") for s in statuses):
@@ -92,9 +94,8 @@ def export_site(
             status, count, reason = "link-only", 0, e.verified_result
         else:
             source_id = f"{module.SYSTEM}:{e.slug}"
-            h = health.get(source_id)
-            status = h.status if h else "failed"
-            reason = h.reason if h else "not run"
+            h = health[source_id]
+            status, reason = h.status, h.reason
             count = count_by_source.get(source_id, 0)
             by_system.setdefault(e.system, []).append(status)
         employer_rows.append({

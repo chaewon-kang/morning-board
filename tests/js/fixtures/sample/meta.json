@@ -1,14 +1,58 @@
 {
  "counts": {
-  "fetched": 13,
+  "fetched": 40,
   "matched": 14
  },
  "employers": [
   {
-   "careers_url": "https://example.org/sleep",
-   "count": 2,
+   "careers_url": "https://example.org/cell",
+   "count": 1,
    "h1b_lottery_exempt": false,
-   "name": "Example Sleep Lab",
+   "name": "Example Cell Atlas",
+   "reason": "server error",
+   "region": "US",
+   "status": "stale",
+   "system": "greenhouse",
+   "type": "company"
+  },
+  {
+   "careers_url": "https://example.org/design",
+   "count": 1,
+   "h1b_lottery_exempt": false,
+   "name": "Example Design Studio",
+   "reason": "",
+   "region": "UK",
+   "status": "ok",
+   "system": "greenhouse",
+   "type": "company"
+  },
+  {
+   "careers_url": "https://example.org/diagnostics",
+   "count": 1,
+   "h1b_lottery_exempt": false,
+   "name": "Example Diagnostics Co",
+   "reason": "",
+   "region": "US",
+   "status": "ok",
+   "system": "greenhouse",
+   "type": "company"
+  },
+  {
+   "careers_url": "https://example.org/genomics",
+   "count": 1,
+   "h1b_lottery_exempt": false,
+   "name": "Example Genomics Works",
+   "reason": "",
+   "region": "US",
+   "status": "ok",
+   "system": "greenhouse",
+   "type": "company"
+  },
+  {
+   "careers_url": "https://example.org/health",
+   "count": 1,
+   "h1b_lottery_exempt": false,
+   "name": "Example Health Models",
    "reason": "",
    "region": "US",
    "status": "ok",
@@ -27,13 +71,57 @@
    "type": "company"
   },
   {
-   "careers_url": "https://example.org/cell",
+   "careers_url": "https://example.org/pathology",
    "count": 1,
    "h1b_lottery_exempt": false,
-   "name": "Example Cell Atlas",
-   "reason": "server error",
+   "name": "Example Pathology Group",
+   "reason": "",
    "region": "US",
-   "status": "stale",
+   "status": "ok",
+   "system": "greenhouse",
+   "type": "company"
+  },
+  {
+   "careers_url": "https://example.org/records",
+   "count": 2,
+   "h1b_lottery_exempt": false,
+   "name": "Example Records Lab",
+   "reason": "",
+   "region": "US",
+   "status": "ok",
+   "system": "greenhouse",
+   "type": "company"
+  },
+  {
+   "careers_url": "https://example.org/sleep",
+   "count": 2,
+   "h1b_lottery_exempt": false,
+   "name": "Example Sleep Lab",
+   "reason": "",
+   "region": "US",
+   "status": "ok",
+   "system": "greenhouse",
+   "type": "company"
+  },
+  {
+   "careers_url": "https://example.org/staffing",
+   "count": 1,
+   "h1b_lottery_exempt": false,
+   "name": "Example Staffing Board",
+   "reason": "",
+   "region": "US",
+   "status": "ok",
+   "system": "greenhouse",
+   "type": "company"
+  },
+  {
+   "careers_url": "https://example.org/university",
+   "count": 1,
+   "h1b_lottery_exempt": false,
+   "name": "Example University Hospital Lab",
+   "reason": "",
+   "region": "US",
+   "status": "ok",
    "system": "greenhouse",
    "type": "company"
   },
@@ -106,9 +194,9 @@
   {
    "checked_at": "2026-11-27T06:00:00+00:00",
    "count": 14,
-   "failed": 1,
+   "failed": 2,
    "id": "greenhouse",
-   "ok": 2,
+   "ok": 11,
    "status": "partial"
   },
   {

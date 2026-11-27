@@ -60,6 +60,52 @@ def test_only_limits_the_run(board_root, systems, now):
     assert [h.source_id for h in report.health] == ["fake:good"]
 
 
+def test_classification_failure_fails_only_that_employer(board_root, systems, now, make_previous, monkeypatch):
+    import morning_board.pipeline as pipeline
+
+    real = pipeline.classify_item
+
+    def flaky(item, employer, rules):
+        if employer.slug == "good":
+            raise KeyError("boom")
+        return real(item, employer, rules)
+
+    monkeypatch.setattr(pipeline, "classify_item", flaky)
+    old = previous_item("fake:good:9", "fake:good")
+    report = run(board_root, systems, now, make_previous(old))
+    assert status_of(report, "fake:good") == "stale"
+    reason = {h.source_id: h.reason for h in report.health}["fake:good"]
+    assert reason == "unexpected KeyError in classification"
+    assert report.stale_ids == {"fake:good:9"} and report.items == []
+    assert status_of(report, "fake:quiet") == "empty"
+
+
+def test_classification_failure_without_yesterday_is_failed(board_root, systems, now, monkeypatch):
+    import morning_board.pipeline as pipeline
+
+    monkeypatch.setattr(pipeline, "classify_item", lambda *a: 1 / 0)
+    report = run(board_root, systems, now)
+    assert status_of(report, "fake:good") == "failed"
+
+
+def test_carried_items_drop_matches_to_fields_that_no_longer_exist(board_root, systems, now, make_previous):
+    both = previous_item("fake:bad:1", "fake:bad", matches=[
+        {"field": "gone", "score": 9.0, "why": ["x"]},
+        {"field": "design", "score": 1.5, "why": ["designer"]},
+    ])
+    orphan = previous_item("fake:bad:2", "fake:bad", matches=[{"field": "gone", "score": 9.0, "why": []}])
+    report = run(board_root, systems, now, make_previous(both, orphan))
+    assert report.stale_ids == {"fake:bad:1"}
+    assert [m["field"] for m in report.carried[0]["matches"]] == ["design"]
+    assert status_of(report, "fake:bad") == "stale"
+
+
+def test_only_orphaned_yesterday_leaves_the_employer_failed(board_root, systems, now, make_previous):
+    orphan = previous_item("fake:bad:2", "fake:bad", matches=[{"field": "gone", "score": 9.0, "why": []}])
+    report = run(board_root, systems, now, make_previous(orphan))
+    assert status_of(report, "fake:bad") == "failed" and report.carried == ()
+
+
 def write_pair(directory, jobs, meta):
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "jobs.json").write_text(jobs, encoding="utf-8")

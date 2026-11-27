@@ -54,6 +54,13 @@ def load_previous(directory: Path) -> dict | None:
         return None
 
 
+def _carry(old: dict, slugs: set[str]) -> dict | None:
+    """Yesterday's exported item, stale, keeping only matches to fields that still exist."""
+    matches = old.get("matches")
+    kept = [m for m in matches if isinstance(m, dict) and m.get("field") in slugs] if isinstance(matches, list) else []
+    return dict(old, stale=True, matches=kept) if kept else None
+
+
 def run_daily(
     root: Path,
     now: datetime,
@@ -62,7 +69,8 @@ def run_daily(
     systems: dict | None = None,
     only: str | None = None,
 ) -> RunReport:
-    """`only` limits the run to one employer, given as its source id or `system:slug`."""
+    """`only` limits the run to one employer, given as its source id or `system:slug`.
+    A limited run is for probing; its report is never exported."""
     if systems is None:
         from sources import SYSTEMS as systems
     root = Path(root)
@@ -78,6 +86,7 @@ def run_daily(
         if isinstance(old.get("first_seen"), str):
             old_first_seen[old["id"]] = old["first_seen"]
 
+    slugs = {f.slug for f in fields}
     today = now.date().isoformat()
     items: list[Item] = []
     seen: set[str] = set()
@@ -92,16 +101,23 @@ def run_daily(
         if only is not None and only not in (source_id, f"{employer.system}:{employer.slug}"):
             continue
         fetched, status = check(module, employer, http, now)
+        labelled: list[Item] = []
+        if status.status != "failed":
+            try:
+                labelled = [classify_item(item, employer, rules) for item in fetched]
+            except Exception as exc:  # one employer's odd posting must not sink the run
+                reason = f"unexpected {type(exc).__name__} in classification"
+                status = replace(status, status="failed", count=0, reason=reason)
         if status.status == "failed":
-            yesterday = old_by_source.get(source_id, [])
+            yesterday = [c for old in old_by_source.get(source_id, []) if (c := _carry(old, slugs))]
             if yesterday:
-                carried += [dict(old, stale=True) for old in yesterday]
+                carried += yesterday
                 status = replace(status, status="stale", count=len(yesterday))
         health.append(status)
-        for item in fetched:
+        for item in labelled:
             if item.id not in seen:
                 seen.add(item.id)
-                items.append(classify_item(item, employer, rules))
+                items.append(item)
 
     return RunReport(
         generated_at=now,

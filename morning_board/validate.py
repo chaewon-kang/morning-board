@@ -15,7 +15,7 @@ ITEM_KEYS = (
 def _load(directory: Path, name: str, problems: list[str]):
     try:
         data = json.loads((directory / name).read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
+    except Exception as exc:  # unreadable, undecodable, too deeply nested
         problems.append(f"{name}: cannot read: {type(exc).__name__}")
         return None
     if not isinstance(data, dict):
@@ -38,27 +38,36 @@ def _check_item(item, slugs: set[str], where: str) -> list[str]:
     if not isinstance(item, dict):
         return [f"{where}: not an object"]
     problems = [f"{where}: missing '{k}'" for k in ITEM_KEYS if k not in item]
+    if not isinstance(item.get("id"), str):
+        problems.append(f"{where}: id must be a string")
     url = item.get("url")
     if not (isinstance(url, str) and url.startswith(("http://", "https://"))):
         problems.append(f"{where}: url must start with http:// or https://")
-    if item.get("region") not in REGIONS:
+    if not isinstance(item.get("region"), str) or item["region"] not in REGIONS:
         problems.append(f"{where}: unknown region {item.get('region')!r}")
     eligible = item.get("eligible_regions", [])
-    if not isinstance(eligible, list) or any(r not in REGIONS for r in eligible):
+    if not isinstance(eligible, list) or any(not isinstance(r, str) or r not in REGIONS for r in eligible):
         problems.append(f"{where}: unknown eligible_regions {eligible!r}")
     matches = item.get("matches", [])
     if not isinstance(matches, list):
         problems.append(f"{where}: matches must be a list")
     else:
         for m in matches:
-            if not isinstance(m, dict) or m.get("field") not in slugs:
+            field = m.get("field") if isinstance(m, dict) else None
+            if not isinstance(field, str) or field not in slugs:
                 problems.append(f"{where}: match names a field not in meta.fields")
     return problems
 
 
 def validate_export(out_dir: Path) -> list[str]:
-    """Problems found in out_dir/jobs.json and meta.json; an empty list means valid."""
-    out_dir = Path(out_dir)
+    """Problems found in out_dir/jobs.json and meta.json; an empty list means valid. Never raises."""
+    try:
+        return _validate(Path(out_dir))
+    except Exception as exc:  # a shape nobody foresaw is itself a problem
+        return [f"unexpected {type(exc).__name__} while validating"]
+
+
+def _validate(out_dir: Path) -> list[str]:
     problems: list[str] = []
     jobs = _load(out_dir, "jobs.json", problems)
     meta = _load(out_dir, "meta.json", problems)
@@ -80,6 +89,8 @@ def validate_export(out_dir: Path) -> list[str]:
             for n, item in enumerate(items):
                 problems += _check_item(item, slugs, f"item {n}")
                 item_id = item.get("id") if isinstance(item, dict) else None
+                if not isinstance(item_id, str):
+                    continue
                 if item_id in ids:
                     problems.append(f"item {n}: duplicate id {item_id!r}")
                 ids.add(item_id)

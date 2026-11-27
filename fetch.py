@@ -37,14 +37,38 @@ def _summary(report, matched: int) -> str:
     return f"employers: {parts}\nitems fetched: {len(report.items)}\nitems matched: {matched}"
 
 
+def _probe(only: str, root: Path, http, now: datetime, systems: dict) -> int:
+    """Run one employer through fetch, classify and match; never writes anything."""
+    try:
+        report = run_daily(root, now, http, systems=systems, only=only)
+    except ConfigError as exc:
+        print(f"configuration error: {exc}", file=sys.stderr)
+        return 1
+    if not report.health:
+        print(f"no fetchable employer is called {only!r}", file=sys.stderr)
+        return 1
+    health = report.health[0]
+    print(f"{health.source_id}: {health.status}" + (f" ({health.reason})" if health.reason else ""))
+    print(f"items fetched: {len(report.items)}")
+    print(f"items matched: {len(report.matches)}")
+    return 1 if health.status == "failed" else 0
+
+
 def main(argv, *, root: Path, http, now: datetime, systems: dict) -> int:
     parser = argparse.ArgumentParser(prog="fetch.py")
     parser.add_argument("--out", default="public/data")
     parser.add_argument("--previous", default=None, help="directory of the last published files (default: --out)")
-    parser.add_argument("--only", default=None, help="limit the run to one employer, as system:slug")
+    parser.add_argument(
+        "--only",
+        default=None,
+        help="probe one employer, as system:slug: print how it went and write nothing "
+        "(--out and --previous are ignored)",
+    )
     args = parser.parse_args(argv)
 
     root = Path(root)
+    if args.only:
+        return _probe(args.only, root, http, now, systems)
     out = _resolve(root, args.out)
     previous = load_previous(_resolve(root, args.previous) if args.previous else out)
 
