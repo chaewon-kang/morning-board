@@ -1,0 +1,66 @@
+# Handover: resuming this project on another machine or in another session
+
+This file is for whoever picks the project up next: a new Claude session, on any machine and under any Claude account, or the user reading along. Everything needed to continue is in this repository. Nothing depends on the machine the project was first built on.
+
+## Read these first, in this order
+
+1. [CLAUDE.md](../CLAUDE.md): the working rules.
+2. [BRIEF.md](../BRIEF.md): the original spec and the art direction of the page.
+3. [docs/superpowers/specs/2026-11-27-morning-board-design.md](superpowers/specs/2026-11-27-morning-board-design.md): what the user decided in the brainstorm. It wins over the brief where they differ.
+4. [docs/plan.md](plan.md): the step 1 plan. Ticked boxes are done.
+5. [STATUS.md](../STATUS.md): the current state, the open items and what is waiting on the user. **Start work from its "Open items".**
+6. [JOURNAL.md](../JOURNAL.md): what happened, in order.
+7. [QUESTIONS.md](../QUESTIONS.md): decisions the agent made on the user's behalf, each of which the user may reverse.
+8. [SOURCES.md](../SOURCES.md): every source accepted, linked only, or rejected, and why.
+9. [docs/decisions-step-1.md](decisions-step-1.md): rulings made while step 1 was built, with what each costs if wrong.
+10. [docs/research/step-2-sources.md](research/step-2-sources.md): the source research for step 2.
+
+## What the project is, in four lines
+
+- A Python pipeline (`fetch.py`, `morning_board/`, `sources/`) fetches job postings from employers' own hiring pages, labels and scores them, and writes two JSON files.
+- A plain page in `public/` reads those files.
+- GitHub Actions runs the pipeline every morning (`.github/workflows/daily.yml`) and publishes the page with GitHub Pages at `https://<owner>.github.io/<repository>/`.
+- `main` is the published branch. Every push to `main` runs the tests and rebuilds the board.
+
+## Setting up a new machine
+
+1. Install `git`, [`uv`](https://docs.astral.sh/uv/) and Node 22 or newer. Python 3.12 is installed by `uv` itself.
+2. Clone the repository from the user's GitHub account and enter the folder.
+3. **Set the commit identity for this repository before the first commit:**
+   ```
+   git config user.name "<GitHub user name>"
+   git config user.email "<id>+<GitHub user name>@users.noreply.github.com"
+   ```
+   The exact address is shown on GitHub under Settings → Emails, next to "Keep my email addresses private". The repository is public, so a commit made with a personal or work address publishes that address for good. Every existing commit uses the no-reply address; `git log -1 --format=%ae` shows it. Check yours with `git config user.email` before the first commit.
+4. Run `uv sync`, then `npm test`. Both test suites must pass before any change.
+5. Optional, to see the board locally: `uv run python fetch.py`, then `uv run python -m http.server 8787 -d public`, and open `http://127.0.0.1:8787/`.
+
+If this project uses the Superpowers plugin in your Claude Code installation, install it first; the brief's "How we work" section assumes it.
+
+## Rules that are easy to break by accident
+
+- **Privacy.** The user's CV, anything under `private/`, `.env`, caches and feedback exports are never committed. Public files carry no name, contact details or employer of the user; write "the user". The privacy test in `tests/test_privacy.py` enforces part of this; the rest is on you.
+- **Never label on a guess.** A posting is never marked "sponsorship stated", "paid", or given a region unless its own text supports it. "Unknown" is an honest answer. A false "sponsorship stated" is the worst mistake this board can make.
+- **Sources.** Public pages and official APIs only; polite requests; never LinkedIn or Indeed; never work around a block or a certificate error. A source whose terms are unclear is linked, not read.
+- **Before every commit:** `npm test`. Commit small and often, message = what changed + why, in the journal's field-notebook voice.
+- **After the brainstorm, do not stop to ask the user questions.** Decide, record the decision and its reason in `STATUS.md` or `QUESTIONS.md`, and proceed. The exception is anything irreversible or outward-facing that the user has not already approved.
+
+## What is deliberately not in this repository
+
+- The user's CV and the user's own words about why they want this board. The design document carries the substance in neutral wording. If the CV matters for a task, ask the user to share it again; never commit it.
+- The first session's working notes and its conversation. What mattered from them is in `STATUS.md`, `QUESTIONS.md`, `docs/decisions-step-1.md` and the journal.
+
+## How to check that the board is healthy
+
+- The page itself: the masthead shows when it was last updated, and the "Sources" footer shows each source's state.
+- The runs: `https://api.github.com/repos/<owner>/<repository>/actions/runs` lists them without signing in; a run whose `event` is `schedule` is the daily one.
+- The published data: `data/meta.json` and `data/jobs.json` under the page's address.
+- If a run fails, the previous board stays published; it is never replaced by an empty or invalid one.
+
+## Where the first session ran into its environment
+
+These were limits of the first development machine and its network, not of the project. They may not apply to you.
+
+- That network blocked or intercepted many job-site and university hosts. Checks of such hosts were left for a GitHub runner or recorded as "not confirmed".
+- That machine blocked `pytest.exe`, which is why tests run as `uv run python -m pytest`. That form works everywhere, so keep it.
+- The GitHub command-line tool was not installed there; run results were read through the public API instead.
