@@ -1,0 +1,52 @@
+# Probe of 2026-11-30: robots rules, terms and feeds of candidate sources for step 2.
+# One polite request per address, from a GitHub runner.
+
+# NeuroStars (neuroimaging community job feed)
+https://neurostars.org/tag/jobs.rss
+https://neurostars.org/robots.txt
+https://neurostars.org/tos
+
+# Hacker News "Who is hiring"
+https://hn.algolia.com/robots.txt
+https://news.ycombinator.com/robots.txt
+https://www.ycombinator.com/legal/
+https://hn.algolia.com/api
+
+# jobs.ac.uk
+https://www.jobs.ac.uk/robots.txt
+https://www.jobs.ac.uk/feeds
+https://www.jobs.ac.uk/feeds/subject-areas/biological-sciences
+https://www.jobs.ac.uk/feeds/subject-areas/computer-sciences
+https://www.jobs.ac.uk/feeds/subject-areas/health-and-medical
+https://www.jobs.ac.uk/legal/terms-and-conditions
+
+# UK universities' own job feeds
+https://hr-jobs.lancaster.ac.uk/RSS
+https://hr-jobs.lancaster.ac.uk/robots.txt
+https://jobs.lshtm.ac.uk/RSS
+https://jobs.lshtm.ac.uk/robots.txt
+https://jobs.royalholloway.ac.uk/RSS/
+https://jobs.royalholloway.ac.uk/robots.txt
+https://jobs.brighton.ac.uk/RSS
+https://jobs.brighton.ac.uk/robots.txt
+https://jobs.derby.ac.uk/RSS
+https://jobs.derby.ac.uk/robots.txt
+https://jobs.surrey.ac.uk/RSS/rss.aspx
+https://jobs.surrey.ac.uk/robots.txt
+
+# BRIC BioJob (Korea)
+https://www.ibric.org/robots.txt
+https://www.ibric.org/bric/rss/biojob-recruit.do
+https://www.ibric.org/bric/guide/rss.do
+
+# Hiring systems with a possible public listings interface
+https://api.smartrecruiters.com/v1/companies/smartrecruiters/postings?limit=1
+https://apply.workable.com/robots.txt
+
+# Link-only candidates: robots rules only, to complete the record
+https://www.higheredjobs.com/robots.txt
+https://neurojobs.sfn.org/robots.txt
+https://www.nature.com/robots.txt
+https://www.hibrain.net/robots.txt
+https://www.jobkorea.co.kr/robots.txt
+https://broadinstitute.wd1.myworkdayjobs.com/robots.txt
