@@ -11,6 +11,7 @@ from dateutil import parser as dateparser
 
 from morning_board.http import HttpError, PoliteHttp, redact
 from morning_board.models import Employer, Item, SourceHealth
+from morning_board.text import clean
 
 _URL = re.compile(r"https?://\S+")
 _REASON_LIMIT = 200
@@ -25,8 +26,9 @@ class SourceParseError(Exception):
 
 
 def as_text(value) -> str:
-    """The value if it is a string, else an empty string."""
-    return value if isinstance(value, str) else ""
+    """The value if it is a string, with any broken character cleaned out
+    (`morning_board.text.clean`), else an empty string."""
+    return clean(value) if isinstance(value, str) else ""
 
 
 def with_country(location: str, country: str | None) -> str:

@@ -9,12 +9,15 @@ from pathlib import Path
 
 from morning_board.models import Board, Employer, Field, Item
 from morning_board.pipeline import SCORE_PLACES, RunReport
+from morning_board.text import clean
 
 EXPORT_REGIONS = ["KR", "US", "CA", "UK", "GLOBAL"]
 
 
 def _dump(path: Path, obj: dict) -> None:
-    text = json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=1) + "\n"
+    # A broken character that got past the adapters is cleaned here too, so
+    # one posting can never stop the whole board from being written.
+    text = clean(json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
     path.write_bytes(text.encode("utf-8"))
 
 
