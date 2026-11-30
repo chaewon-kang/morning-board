@@ -11,7 +11,7 @@ A new session or a new machine starts from [docs/HANDOVER.md](docs/HANDOVER.md).
 Work through these in order. Remove an item when it is done.
 
 1. **Confirm that a scheduled run succeeds** (21:00 UTC daily), through the public API `https://api.github.com/repos/<owner>/<repository>/actions/runs` (look for a run whose `event` is `schedule`). Then tick Task 13 Step 6 and the first acceptance item in `docs/plan.md`.
-2. **Build design step 2 (breadth).** The plan is [docs/plan-step-2.md](docs/plan-step-2.md); work through its tasks in order and tick them off there. Task 10 (quote the posting instead of judging it) is done; Task 11 froze the seed fields in `tests/fixtures/fields/`, so the user can add, delete and reword the live fields without a test turning red (how-to in HANDOVER.md, "Changing fields"); Tasks 4, 5 and 6 were not built (reasons in the plan). Its first task is a small GitHub-run probe that reads robots rules and feeds from a hosted runner. The source research is in [docs/research/step-2-sources.md](docs/research/step-2-sources.md).
+2. **Build design step 2 (breadth).** The plan is [docs/plan-step-2.md](docs/plan-step-2.md); work through its tasks in order and tick them off there. Task 10 (quote the posting instead of judging it) is done; Task 11 froze the seed fields in `tests/fixtures/fields/`, so the user can add, delete and reword the live fields without a test turning red (how-to in HANDOVER.md, "Changing fields"); Tasks 4, 5 and 6 were not built (reasons in the plan). Task 1's live probe (its Steps 3 and 4) is still open. The source research is in [docs/research/step-2-sources.md](docs/research/step-2-sources.md).
 
 ## Decisions
 
@@ -59,6 +59,6 @@ GitHub disables scheduled workflows in a public repository after 60 days with no
 - A posting carried from an earlier run is dropped after 7 days, and its score decays like a fresh one's.
 - If the previous board cannot be downloaded for any reason other than a 404, the daily job stops and the published board stays as it is.
 - The page shows by default only cards with a keyword in the title; the others are counted under the list and one click shows them (QUESTIONS.md Q27).
-- Visa and pay are quotations of the posting's own words, not verdicts (QUESTIONS.md Q28); the remote badge comes only from the provider's workplace setting and the location line. "Unknown" is common and honest.
+- Visa and pay are quotations of the posting's own words, not verdicts (QUESTIONS.md Q28); the remote badge comes only from the provider's workplace setting and the location line. "Unknown" is common and honest. A card with no visa or pay line means only that the board found no such wording; only a title saying "unpaid" hides a job.
 - A visa quote can be noise: in the live run of 2026-11-30, 1 of 43 quoted cards was quoted for "executive sponsors" beside the word "work", which is accepted. Four more were quoted only for "CPT" used as the medical billing code; the bare "CPT" was then replaced by "curricular practical training". The vocabulary is in `config/visa.yaml`.
 - The whole-project review of 2026-11-30 and its minor findings that are still open are in [docs/review-step-1.md](docs/review-step-1.md).

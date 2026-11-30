@@ -112,7 +112,7 @@ These would make the project a failure even if it technically works:
 - A "no H-1B lottery" tag appears on jobs from universities and nonprofit research institutes. It is set per employer in the directory, never inferred from posting text. It states a fact about the employer type, not a promise to sponsor.
 - `paid: yes | no | unknown`. Jobs stated as unpaid are hidden. Unknown is shown with an honest label.
 - Visa rules are in flux. A web check on 2026-11-27 relied on law-firm and university pages, not official ones. Before visa labels ship, recheck the lottery exemption, the H-1B payment proclamation and the J-1 categories against official sources, and record the result in `SOURCES.md` or `STATUS.md`.
-- Note (2026-11-30): the visa and pay labels are now quotations of the posting's own words, not verdicts; see `QUESTIONS.md` Q28.
+- Note (2026-11-30): the visa and pay labels are now quotations of the posting's own words, not verdicts; see `QUESTIONS.md` Q28. After review, a card with no visa wording shows no visa line (not "not mentioned"), and only a title saying "unpaid" hides a job.
 
 ### Places
 

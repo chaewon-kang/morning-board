@@ -208,3 +208,11 @@ On real data, postings at neurotech and health companies can match a field only 
 **What it costs:** the "hide no sponsorship" filter and the sponsorship score penalty are gone ("mentions visas only" is new), and cards are a line or two longer. Pay stated only in running prose ("The base salary range for this position is …") is not quoted.
 
 **The user's to reverse:** the user was asked and may reverse this.
+
+**Amended after review (2026-11-30, fix round 1).** The review found six places where a card still said more than the posting. The rulings all go one way: parse less, quote a larger unit, and say nothing when nothing was found.
+- A sentence ends only where that is certain ("U.S.", "Ph.D.", "St." and numbers never end it); a long quote is cut at a space with "…". Cost: some quotes run longer.
+- The equal-opportunity and E-Verify skip words never remove a sentence that names a visa, a sponsor or a visa type. Cost: some boilerplate that mentions visas is now quoted.
+- The card no longer says "visa: not mentioned": no visa line means only that the board found no such wording, and the footer says so once. Cost: the absence of a line has to be read with that note in mind.
+- When both quote slots are full, the card says how many visa sentences it left out ("+ 2 more visa sentences in the posting").
+- A pay line is quoted whole (the rest of the line after the pay heading, or the line under it), not as an extracted figure, so the words say what the figure is for. Cost: pay lines are longer and less uniform.
+- Prose never hides a job. A job is hidden as unpaid only when its title says "unpaid" (or 무급). An unpaid role stated only in the description is now shown, with that sentence quoted as its pay line, instead of hidden. Cost: such roles appear on the board and the reader must skip them.

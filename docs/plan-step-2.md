@@ -183,6 +183,7 @@ Done as part of Task 0 (label rules hardening).
 - [x] The board stops inferring visa, pay and remote verdicts from prose: a card quotes at most two of the posting's own sentences about visas, and the stated pay from the employer's own pay field or a tight pay line; the remote arrangement comes from the provider's setting and the location line only. Only the plain "this role is unpaid" rule still reads prose.
 - [x] The sponsorship score factor and the "hide no sponsorship" filter are gone; "mentions visas only" is new. The export keeps `schema: 1`, a constant `sponsorship: "unknown"`, and reads yesterday's board. The region reader sets arrangement words aside and keeps a bare "CA" open.
 - [x] The adversarial corpus became an extraction corpus with the task 0 review's sentences added; the 41 real excerpts are asked only whether the ones about visas are quoted (`tests/test_visa_excerpts.py`). Decision: `QUESTIONS.md` Q28.
+- [x] Fix round 1 after review: a sentence ends only where certain; boilerplate words never hide a visa sentence; quotes are ranked and the ones left out counted (`visa_more`); no "not mentioned" line, with a footer note instead; a pay line is quoted whole; only a title saying "unpaid" hides a job, and a description's "unpaid" sentence is quoted.
 
 ### Task 11: Let the field files change without turning the checks red
 
