@@ -164,16 +164,28 @@ A reviewer read the design before building started. The user had asked for build
 
 **Why it is the user's to reverse:** it is a risk-tolerance call. A looser bar would fetch university postings directly.
 
+**Outcome (2026-11-30):** applied to Workday: its terms do not clearly permit reading, so employers on Workday stay link-only. The user may reverse this. See SOURCES.md.
+
 ### Q24 — How long is the development machine available, and what does work continue on?
 
 **Interim decision:** Treat "a few days" as two. Upload as soon as one adapter, the pipeline, the page and the workflows exist; widen afterwards. Assume no next machine, so step 1 must run unattended.
+
+**Update (2026-11-30):** the first upload happened on 2026-11-30 and the board is published.
 
 ### Q25 — What is public, and under which name?
 
 **Interim decision:** Requests to employers carry a generic client name with no account name or address. Commits carry the GitHub no-reply address. Nothing is uploaded until the user confirms whether the brief, design, journal and this file may be public next to the job list. Default offered: a public repository with neutral documents. Alternative: a private repository for code and notes, publishing only the built page to a second public repository.
 
-**Status:** waiting for the user. This is the one question that blocks the upload.
+**Status:** settled. The user answered on 2026-11-30: one public repository with neutral documents.
 
 ### Q26 — Do the brief's general US, Canada and remote job boards still stand?
 
 **Interim decision:** No. Remote OK, We Work Remotely, Himalayas, Jobicy and Built In are dropped as the unverified pool. Step 2 considers Hacker News "Who is hiring", Canada Job Bank, and academic and specialist boards, all as board origin.
+
+### Q27 — Should a match need a keyword in the title?
+
+On real data, postings at neurotech and health companies can match a field only because the company's own description mentions EEG, FHIR or similar words (for example a warehouse role at a biosignal company).
+
+**Interim decision:** Leave matching as it is and let the user judge after using the board. The simplest tightening would be to require at least one keyword in the title.
+
+**Why it is the user's to reverse:** it trades fewer irrelevant cards against the risk of missing a relevant one.

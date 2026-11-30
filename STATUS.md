@@ -2,7 +2,11 @@
 
 ## Current task
 
-The daily round is built and has run for real (Task 11), and the page that reads `public/data/` is built (Task 12; it awaits a look in a real browser). Task 13 steps 1 to 3 are done: `.github/workflows/checks.yml` runs the tests on every push, and `.github/workflows/daily.yml` fetches each morning at 21:00 UTC and deploys only `public/` to Pages, tested as data in `tests/test_workflows.py`. The first upload is next and waits on the owner: create the repository, answer what may be public, turn on Pages. The rest of Task 9 (Lever and Ashby adapters, more research, the link-only pages that could not be confirmed) follows the first upload.
+Step 1 is built and the board is published by GitHub's daily workflow. 47 employers are read directly (Greenhouse 24, Ashby 18, Lever 5) and 29 are linked only. The first upload was on 2026-11-30.
+
+Open item: confirm that a scheduled run (21:00 UTC) succeeds, through the public API `https://api.github.com/repos/<owner>/<repository>/actions/runs` (look for a run whose event is `schedule`).
+
+Next: the whole-branch review, then design step 2 (breadth: academic and specialist job boards as board origin, Korean sources, Canada and UK employers).
 
 ## Decisions
 
@@ -11,6 +15,8 @@ The daily round is built and has run for real (Task 11), and the page that reads
 - Requests use the generic User-Agent `morning-board/0.1 (personal job board; polite)`, so no account name, address or repository link reaches any employer's server.
 - Commits use the GitHub no-reply identity, so no personal e-mail address enters the public history.
 - Tests run through `uv run python -m pytest`, because on the development machine Windows application control blocks `pytest.exe`. The same command works on Linux.
+- Workday stays link-only (2026-11-30): its terms do not clearly permit reading, so the project's rule for unclear terms applies. See SOURCES.md.
+- The upload joined the repository's own first commit by a merge; nothing was overwritten.
 - A privacy test fails the build if a tracked file is a CV, lives under `private/`, or holds an e-mail address outside a short allowed list.
 
 ## Dependencies
@@ -23,10 +29,8 @@ The daily round is built and has run for real (Task 11), and the page that reads
 
 ## Waiting on the user
 
-1. Create an empty public GitHub repository.
-2. Answer Q25 in QUESTIONS.md about what may be public.
-3. Turn on Pages with GitHub Actions as the source.
-4. Optionally apply for a 사람인 API key.
+1. Optionally, an API key from 사람인, added as the repository secret `SARAMIN_KEY`.
+2. Optionally, a reversal of the Workday decision (QUESTIONS.md Q23).
 
 ## Action versions
 

@@ -1,20 +1,18 @@
 # Morning Board
 
 A personal job board. A Python pipeline reads public job listings from employers' official job-board interfaces, sorts them against a few fields of interest, and writes a static page.
-It is meant to run once a day on GitHub Actions and publish to GitHub Pages.
+It runs once a day on GitHub Actions and publishes to GitHub Pages.
 It labels what it can read and says "unknown" when it cannot.
 
-## Tests
+## Where it is
 
-```
-npm test
-```
+The board is published at `https://<owner>.github.io/<repository>/`.
 
-This runs the Python tests with `uv`, then the Node tests, and reports which suite failed if any did. It needs `uv` and Node.
+## Running it locally
 
-## Daily run
-
-`uv run python fetch.py` will be the daily entry point. It does not exist yet.
+- `uv run python fetch.py` builds the data into `public/data/`.
+- `uv run python -m http.server 8787 -d public` serves the page at `http://localhost:8787/`.
+- `npm test` runs the Python tests with `uv`, then the Node tests, and reports which suite failed if any did. It needs `uv` and Node.
 
 ## How it runs
 

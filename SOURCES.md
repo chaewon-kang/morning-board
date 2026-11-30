@@ -42,6 +42,13 @@
 
 No Greenhouse identity check failed, and every Greenhouse board came back `ok`, so none had to move out of the fetchable group. In the second pass no Ashby or Lever board was removed for being outside the places the board serves; Kernel and BrainCo were rejected for identity (see the table).
 
+## Workday (decision 2026-11-30)
+
+- The access rules (robots.txt) of two `myworkdayjobs.com` hosts could not be read from the development network.
+- Workday's Terms of Service page (workday.com, "Last Updated: 08/13/2026") prohibits, in its own words: "Use any data mining, robots or similar data gathering or extraction methods designed to scrape or extract data from our Sites;", "Bypass or ignore instructions contained in our robots.txt file;", "Develop or use any applications that interact with our Sites without our prior written consent;".
+- Its definition of "Sites" covers workday.com and associated pages and "the Workday APIs", and does not say whether customer career sites are included.
+- Decision: employers whose hiring pages run on Workday stay link-only, because the project's rule is that a source with unclear terms is linked, not read. This may be reversed by the user (see QUESTIONS.md Q23).
+
 ## Visa-fact checks
 
 Recorded 2026-11-27 from the research run, which read the official pages through a summarising fetcher, so the wording is as relayed and should be read on the page before it is quoted in the product. This supersedes the earlier law-firm-based note for the cap-exemption categories only; the rest of that note still stands until it is redone.

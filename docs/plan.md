@@ -69,9 +69,9 @@
 **Interfaces:**
 - Produces: `npm test` runs `uv run pytest -q` then `node --test tests/js/`, and exits nonzero if either fails.
 
-- [ ] **Step 1:** `git init -b main`. Set the repository-local identity from Global Constraints with `git config user.name` and `git config user.email`. Do not touch the global config.
-- [ ] **Step 2:** Write `.gitignore` before anything is staged: `*.docx`, `*.doc`, `*.pdf`, `*.hwp`, `private/`, `.env`, `cache/`, `state/`, `public/data/`, `prev/`, `feedback-export*.json`, `.venv/`, `node_modules/`, `__pycache__/`, `.pytest_cache/`.
-- [ ] **Step 3:** Write the failing privacy test.
+- [x] **Step 1:** `git init -b main`. Set the repository-local identity from Global Constraints with `git config user.name` and `git config user.email`. Do not touch the global config.
+- [x] **Step 2:** Write `.gitignore` before anything is staged: `*.docx`, `*.doc`, `*.pdf`, `*.hwp`, `private/`, `.env`, `cache/`, `state/`, `public/data/`, `prev/`, `feedback-export*.json`, `.venv/`, `node_modules/`, `__pycache__/`, `.pytest_cache/`.
+- [x] **Step 3:** Write the failing privacy test.
 
 ```python
 # tests/test_privacy.py
@@ -86,11 +86,11 @@ def test_tracked_text_has_no_stray_email_addresses():
     assert stray_emails(git_ls_files(), allowed, skip_prefix="tests/fixtures/") == []
 ```
 
-- [ ] **Step 4:** Create `pyproject.toml` (project `morning-board`, `requires-python = ">=3.12"`, dependencies `httpx`, `pyyaml`, `selectolax`, `python-dateutil`; dev group `pytest`; pytest `testpaths = ["tests"]`, `pythonpath = ["."]`), `.python-version` (`3.12`), `package.json` (`"private": true`, `"scripts": {"test": "node scripts/test.mjs"}`), `scripts/test.mjs`, and a one-assertion `tests/js/smoke.test.mjs`. Run `uv sync`.
-- [ ] **Step 5:** Move the personal "Why this exists" entry out of `QUESTIONS.md` into `private/notes.md`; leave a two-line neutral entry pointing to the design. In the design, reword the machine and network lines neutrally ("the development machine is temporary"; "the development network blocks some hiring sites"). Add to the top of `BRIEF.md`: `> Newer decisions live in docs/superpowers/specs/2026-11-27-morning-board-design.md and win where they differ.`
-- [ ] **Step 6:** Write `STATUS.md` (current task, decisions with reasons, dependency reasons, user hand-offs outstanding), `JOURNAL.md` (first entry), `SOURCES.md` (headings: accepted, link-only, rejected, visa-fact checks), `README.md` (what it is, how to run `uv run python fetch.py` and `npm test`).
-- [ ] **Step 7:** Run `npm test`. Expected: exit 0. Run `git status --short` and confirm no `.docx` appears.
-- [ ] **Step 8:** Commit.
+- [x] **Step 4:** Create `pyproject.toml` (project `morning-board`, `requires-python = ">=3.12"`, dependencies `httpx`, `pyyaml`, `selectolax`, `python-dateutil`; dev group `pytest`; pytest `testpaths = ["tests"]`, `pythonpath = ["."]`), `.python-version` (`3.12`), `package.json` (`"private": true`, `"scripts": {"test": "node scripts/test.mjs"}`), `scripts/test.mjs`, and a one-assertion `tests/js/smoke.test.mjs`. Run `uv sync`.
+- [x] **Step 5:** Move the personal "Why this exists" entry out of `QUESTIONS.md` into `private/notes.md`; leave a two-line neutral entry pointing to the design. In the design, reword the machine and network lines neutrally ("the development machine is temporary"; "the development network blocks some hiring sites"). Add to the top of `BRIEF.md`: `> Newer decisions live in docs/superpowers/specs/2026-11-27-morning-board-design.md and win where they differ.`
+- [x] **Step 6:** Write `STATUS.md` (current task, decisions with reasons, dependency reasons, user hand-offs outstanding), `JOURNAL.md` (first entry), `SOURCES.md` (headings: accepted, link-only, rejected, visa-fact checks), `README.md` (what it is, how to run `uv run python fetch.py` and `npm test`).
+- [x] **Step 7:** Run `npm test`. Expected: exit 0. Run `git status --short` and confirm no `.docx` appears.
+- [x] **Step 8:** Commit.
 
 ### Task 2: Models, text, configuration, five fields
 
@@ -152,7 +152,7 @@ def load_fields(root: Path) -> list[Field]      # fields/*.yaml, slug = file ste
 def load_employers(root: Path, fields: list[Field]) -> list[Employer]  # config/employers.yaml plus field-carried entries; duplicate (system, slug) kept once
 ```
 
-- [ ] **Step 1:** Write failing tests.
+- [x] **Step 1:** Write failing tests.
 
 ```python
 def test_korean_text_round_trips():
@@ -171,16 +171,16 @@ def test_item_rejects_unknown_region():
     with pytest.raises(ValueError): make_item(region="EU")
 ```
 
-- [ ] **Step 2:** Run `uv run pytest tests/test_models.py tests/test_config.py -q`. Expected: FAIL, modules missing.
-- [ ] **Step 3:** Implement the interfaces. `Item.__post_init__` validates the enumerated values.
-- [ ] **Step 4:** Write the five field files, English and Korean keywords, `weight: {job: 3, opp: 2, news: 1}`, `sources: all`. Intent per field:
+- [x] **Step 2:** Run `uv run pytest tests/test_models.py tests/test_config.py -q`. Expected: FAIL, modules missing.
+- [x] **Step 3:** Implement the interfaces. `Item.__post_init__` validates the enumerated values.
+- [x] **Step 4:** Write the five field files, English and Korean keywords, `weight: {job: 3, opp: 2, news: 1}`, `sources: all`. Intent per field:
   - `academic-neuroscience`: paid lab roles on both the wet and dry side: research technician, technologist, assistant, associate, specialist, lab manager, neuroimaging or research data analyst, research software engineer, 연구원. `require_any` one group of neuroscience terms (neuro, brain, EEG, fMRI, MRI, sleep, epilepsy, electrophysiology, imaging, 뇌, 신경, 수면). Exclude postdoc, professor, faculty, tenure.
   - `medical-ai`: AI or ML engineer, clinical AI, medical imaging, healthcare integration, interoperability, FHIR, EMR/EHR, solutions or implementation engineer. `require_any` a role group and a healthcare group.
   - `neurotech`: biosignal, EEG, BCI, neural data, sleep technology, signal processing, data scientist. `require_any` a neuro or biosignal group.
   - `health-product-planning`: product manager, product owner, 서비스기획, 기획자, product operations, technical program manager. `require_any` a role group and a healthcare group.
   - `ux-design`: the brief's UX field: product designer, UX/UI designer, UX researcher, 프로덕트 디자이너, service design, design systems. Exclude interior, fashion, graphic-only.
   - All fields exclude `re:\b1[0-9]\+ years`, director, VP, vice president.
-- [ ] **Step 5:** Run the tests. Expected: PASS. Run `npm test`. Commit.
+- [x] **Step 5:** Run the tests. Expected: PASS. Run `npm test`. Commit.
 
 ### Task 3: Classifiers
 
@@ -203,7 +203,7 @@ def classify_item(item: Item, employer: Employer | None, rules: Rules) -> Item  
 
 Rules that the tests do not fully determine: worldwide-remote wording gives `("GLOBAL", ("GLOBAL",))`. Exactly one listed country gives that region. Two or more listed regions give `("UNKNOWN", (sorted regions))`. A place in an unlisted country gives `("OTHER", ("OTHER",))`. Nothing resolvable gives the prior if there is one, else `("UNKNOWN", ())`. Sponsorship is `yes` only on an explicit statement that visas are sponsored; relocation help or "international candidates welcome" alone is `unknown`; an explicit denial is `no`; both in one text is `unknown`. Sponsorship stays `unknown` for `KR` items. `paid` is `no` only for wording about the role itself ("unpaid internship", "volunteer position", "without compensation"), and `yes` only when a currency amount is stated.
 
-- [ ] **Step 1:** Write failing tests.
+- [x] **Step 1:** Write failing tests.
 
 ```python
 @pytest.mark.parametrize("loc,prior,expected", [
@@ -255,9 +255,9 @@ def test_sponsorship(text, expected): assert classify_sponsorship(text, RULES) =
 def test_paid(title, text, expected): assert classify_paid(title, text) == expected
 ```
 
-- [ ] **Step 2:** Run `uv run pytest tests/test_classify.py -q`. Expected: FAIL.
-- [ ] **Step 3:** Write `config/regions.yaml` (countries, US states and abbreviations, Canadian provinces and abbreviations, UK nations and major cities, Korean cities in Korean and English, common continental-European and other countries as `OTHER`, ambiguous names, worldwide-remote phrases) and `config/visa.yaml` (positive phrases, negative phrases, visa-type patterns). Implement the functions.
-- [ ] **Step 4:** Run the tests. Expected: PASS. Run `npm test`. Commit.
+- [x] **Step 2:** Run `uv run pytest tests/test_classify.py -q`. Expected: FAIL.
+- [x] **Step 3:** Write `config/regions.yaml` (countries, US states and abbreviations, Canadian provinces and abbreviations, UK nations and major cities, Korean cities in Korean and English, common continental-European and other countries as `OTHER`, ambiguous names, worldwide-remote phrases) and `config/visa.yaml` (positive phrases, negative phrases, visa-type patterns). Implement the functions.
+- [x] **Step 4:** Run the tests. Expected: PASS. Run `npm test`. Commit.
 
 ### Task 4: Matching and scoring
 
@@ -276,7 +276,7 @@ def match_all(items: list[Item], fields: list[Field], now: datetime) -> dict[str
 
 Patterns are literal, case-insensitive and NFC-normalized, with word boundaries on ASCII letters, unless prefixed `re:`. An include pattern scores 3 in the title, otherwise 1 in the description, once per pattern. Any exclude pattern in the title removes the match. Each `require_any` group needs one hit in title or description. `score = points × weight[kind] × 2^(−age_days/14) × sponsorship factor × US boost × origin factor`, where the weight key for `opportunity` is `opp`, the sponsorship factor is 0.25 for a non-`KR` job with `sponsorship == "no"`, the US boost applies when `region == "US"`, and the origin factor is 0.85 for `board`. `why` lists the matched include patterns.
 
-- [ ] **Step 1:** Write failing tests with a synthetic one-keyword field (`weight.job = 3`).
+- [x] **Step 1:** Write failing tests with a synthetic one-keyword field (`weight.job = 3`).
 
 ```python
 def test_title_hit_today_kr(): assert score(title_hit, region="KR", age=0) == pytest.approx(9.0)
@@ -310,9 +310,9 @@ Then pin the real fields:
 def test_seed_fields(title, desc, field, matches): ...
 ```
 
-- [ ] **Step 2:** Run `uv run pytest tests/test_matching.py -q`. Expected: FAIL.
-- [ ] **Step 3:** Implement. Adjust the field files, not the tests, until the seed-field cases pass.
-- [ ] **Step 4:** Run the tests. Expected: PASS. Run `npm test`. Commit.
+- [x] **Step 2:** Run `uv run pytest tests/test_matching.py -q`. Expected: FAIL.
+- [x] **Step 3:** Implement. Adjust the field files, not the tests, until the seed-field cases pass.
+- [x] **Step 4:** Run the tests. Expected: PASS. Run `npm test`. Commit.
 
 ### Task 5: Polite HTTP client and source protocol
 
@@ -344,7 +344,7 @@ SYSTEMS: dict[str, ModuleType]   # imports greenhouse, lever, ashby, workday, sa
 
 Each adapter module exposes `SYSTEM: str`, `KIND = "job"`, `METHOD = "api"`, `fetch(employer: Employer, http: PoliteHttp) -> list[Item]` and a pure `parse(body: bytes, employer: Employer) -> list[Item]`.
 
-- [ ] **Step 1:** Write failing tests with `httpx.MockTransport`, a fake clock and a recording `sleep`.
+- [x] **Step 1:** Write failing tests with `httpx.MockTransport`, a fake clock and a recording `sleep`.
 
 ```python
 def test_second_get_inside_ttl_uses_cache(): assert network_calls == 1
@@ -360,9 +360,9 @@ def test_check_reports_failed_with_reason(): assert health.status == "failed" an
 def test_check_reports_empty(): assert health.status == "empty"
 ```
 
-- [ ] **Step 2:** Run `uv run pytest tests/test_http.py -q`. Expected: FAIL.
-- [ ] **Step 3:** Implement. Cache file name is the SHA-256 of the URL. Writes are atomic.
-- [ ] **Step 4:** Run the tests. Expected: PASS. Run `npm test`. Commit.
+- [x] **Step 2:** Run `uv run pytest tests/test_http.py -q`. Expected: FAIL.
+- [x] **Step 3:** Implement. Cache file name is the SHA-256 of the URL. Writes are atomic.
+- [x] **Step 4:** Run the tests. Expected: PASS. Run `npm test`. Commit.
 
 ### Tasks 6, 7, 8: Greenhouse, Lever and Ashby adapters (parallel, one worker each)
 
@@ -376,8 +376,8 @@ def test_check_reports_empty(): assert health.status == "empty"
 
 Endpoints: Greenhouse `https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true`; Lever `https://api.lever.co/v0/postings/{slug}?mode=json`; Ashby `https://api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=true`. The real fixture is the truth about field names; confirm against the provider's public documentation and note any difference in `SOURCES.md`.
 
-- [ ] **Step 1:** Capture one real response with a single polite GET for a real board that has postings. Trim it to at most five postings, keeping the structure intact. Record the URL and capture date in `SOURCES.md`.
-- [ ] **Step 2:** Write failing tests.
+- [x] **Step 1:** Capture one real response with a single polite GET for a real board that has postings. Trim it to at most five postings, keeping the structure intact. Record the URL and capture date in `SOURCES.md`.
+- [x] **Step 2:** Write failing tests.
 
 ```python
 def test_parses_every_listed_posting(): assert len(items) == LISTED_IN_FIXTURE
@@ -392,9 +392,9 @@ def test_one_bad_posting_does_not_sink_the_rest(): assert len(parse(ONE_BAD_ONE_
 def test_id_survives_title_edit(): assert parse(RETITLED, employer)[0].id == first.id
 ```
 
-- [ ] **Step 3:** Run `uv run pytest tests/sources/test_<sys>.py -q`. Expected: FAIL.
-- [ ] **Step 4:** Implement `parse` and `fetch`. Unlisted postings are skipped where the provider marks them.
-- [ ] **Step 5:** Run the tests. Expected: PASS. Run `npm test`. Commit.
+- [x] **Step 3:** Run `uv run pytest tests/sources/test_<sys>.py -q`. Expected: FAIL.
+- [x] **Step 4:** Implement `parse` and `fetch`. Unlisted postings are skipped where the provider marks them.
+- [x] **Step 5:** Run the tests. Expected: PASS. Run `npm test`. Commit.
 
 ### Task 9: Employer directory, first batch
 
@@ -406,7 +406,7 @@ def test_id_survives_title_edit(): assert parse(RETITLED, employer)[0].id == fir
 - Consumes: `load_employers`, `SYSTEMS`, `check`.
 - Produces: a directory of verified entries; `uv run python scripts/verify_employers.py [--write]` prints one line per employer (`status count name`) and with `--write` updates `verified` and `verified_result`.
 
-- [ ] **Step 1:** Write the failing test.
+- [x] **Step 1:** Write the failing test.
 
 ```python
 def test_directory_is_valid_and_verified():
@@ -418,10 +418,10 @@ def test_directory_is_valid_and_verified():
     assert {"KR", "US"} <= {e.region for e in employers}
 ```
 
-- [ ] **Step 2:** Research candidates with web search, US first: research institutes and universities, hospital research departments, medical AI and health-tech companies, neurotech companies, then Canada, UK and Korea. For each candidate find its hiring system and slug.
-- [ ] **Step 3:** Verify every Greenhouse, Lever and Ashby slug with one live request. Keep those that return postings. Employers on unreadable or unproven systems (Workday and others) go in as `system: link_only` with their careers URL. Rejected candidates and the reason go to `SOURCES.md`. Aim for breadth across the five fields; do not pad with unverified entries.
-- [ ] **Step 4:** Recheck against official pages (USCIS, State Department) that universities and nonprofit research organizations are exempt from the H-1B annual cap, and the present state of the H-1B payment proclamation. Record sources and date in `SOURCES.md`. Set `h1b_lottery_exempt` only where the official definition clearly applies.
-- [ ] **Step 5:** Run `uv run python scripts/verify_employers.py --write`, then `uv run pytest tests/test_employers.py -q`. Expected: PASS. Run `npm test`. Commit.
+- [x] **Step 2:** Research candidates with web search, US first: research institutes and universities, hospital research departments, medical AI and health-tech companies, neurotech companies, then Canada, UK and Korea. For each candidate find its hiring system and slug.
+- [x] **Step 3:** Verify every Greenhouse, Lever and Ashby slug with one live request. Keep those that return postings. Employers on unreadable or unproven systems (Workday and others) go in as `system: link_only` with their careers URL. Rejected candidates and the reason go to `SOURCES.md`. Aim for breadth across the five fields; do not pad with unverified entries.
+- [x] **Step 4:** Recheck against official pages (USCIS, State Department) that universities and nonprofit research organizations are exempt from the H-1B annual cap, and the present state of the H-1B payment proclamation. Record sources and date in `SOURCES.md`. Set `h1b_lottery_exempt` only where the official definition clearly applies.
+- [x] **Step 5:** Run `uv run python scripts/verify_employers.py --write`, then `uv run pytest tests/test_employers.py -q`. Expected: PASS. Run `npm test`. Commit.
 
 ### Task 10: Sponsorship fixture set
 
@@ -429,8 +429,8 @@ def test_directory_is_valid_and_verified():
 - Create: `tests/fixtures/classifiers/sponsorship.yaml`, `tests/test_sponsorship_fixtures.py`
 - Modify: `config/visa.yaml`
 
-- [ ] **Step 1:** From real postings fetched in Task 9, collect at least 40 excerpts: sentences about visas, work authorization or relocation, and visa-silent postings. Each entry: `text`, `label` (`yes | no | unknown`), `source_url`, `captured`. At least 8 of each label. Keep excerpts short.
-- [ ] **Step 2:** Write the test.
+- [x] **Step 1:** From real postings fetched in Task 9, collect at least 40 excerpts: sentences about visas, work authorization or relocation, and visa-silent postings. Each entry: `text`, `label` (`yes | no | unknown`), `source_url`, `captured`. At least 8 of each label. Keep excerpts short.
+- [x] **Step 2:** Write the test.
 
 ```python
 def test_fixture_set_is_big_enough(): assert len(F) >= 40 and all(count(l) >= 8 for l in ("yes", "no", "unknown"))
@@ -438,8 +438,8 @@ def test_never_a_false_yes(): assert [f for f in F if f.label != "yes" and predi
 def test_agreement(): assert agreement(F) >= 0.9
 ```
 
-- [ ] **Step 3:** Run `uv run pytest tests/test_sponsorship_fixtures.py -q`. Tune `config/visa.yaml`, never the labels, until it passes. Rerun `tests/test_classify.py`.
-- [ ] **Step 4:** Run `npm test`. Commit.
+- [x] **Step 3:** Run `uv run pytest tests/test_sponsorship_fixtures.py -q`. Tune `config/visa.yaml`, never the labels, until it passes. Rerun `tests/test_classify.py`.
+- [x] **Step 4:** Run `npm test`. Commit.
 
 ### Task 11: Pipeline, export, validation, command line
 
@@ -468,7 +468,7 @@ def validate_export(out_dir: Path) -> list[str]        # problems; empty list me
 
 Behavior the tests pin: an employer whose fetch fails keeps its previous items, marked `stale: true`, with status `stale`. An employer that truly lists nothing has status `empty` and its previous items are dropped. `first_seen` is carried forward by item id; new items get today's date.
 
-- [ ] **Step 1:** Write failing tests.
+- [x] **Step 1:** Write failing tests.
 
 ```python
 def test_one_failure_does_not_sink_the_run(): assert statuses == {"fake:good": "ok", "fake:bad": "failed"} and len(report.items) == 2
@@ -483,10 +483,10 @@ def test_cli_keeps_old_export_when_invalid(): assert exit_code == 1 and old_jobs
 def test_all_sources_failing_with_no_previous_is_invalid(): assert exit_code == 1
 ```
 
-- [ ] **Step 2:** Run `uv run pytest tests/test_pipeline.py tests/test_export.py -q`. Expected: FAIL.
-- [ ] **Step 3:** Implement. Write the two sample JSON files for the page tests from a real export once adapters exist; until then hand-build them to the schema above.
-- [ ] **Step 4:** Run the tests. Expected: PASS. Run `npm test`. Commit.
-- [ ] **Step 5 (after Task 9):** Run `uv run python fetch.py` twice against the real directory. Expected: exit 0, real jobs, identical `items` on the second run, no duplicate ids. Record counts per source and per field × region in `JOURNAL.md`. Commit.
+- [x] **Step 2:** Run `uv run pytest tests/test_pipeline.py tests/test_export.py -q`. Expected: FAIL.
+- [x] **Step 3:** Implement. Write the two sample JSON files for the page tests from a real export once adapters exist; until then hand-build them to the schema above.
+- [x] **Step 4:** Run the tests. Expected: PASS. Run `npm test`. Commit.
+- [x] **Step 5 (after Task 9):** Run `uv run python fetch.py` twice against the real directory. Expected: exit 0, real jobs, identical `items` on the second run, no duplicate ids. Record counts per source and per field × region in `JOURNAL.md`. Commit.
 
 ### Task 12: The page
 
@@ -510,7 +510,7 @@ export function loadPrefs(storage, meta) / savePrefs(storage, prefs)   // never 
 
 Place filter: an item passes when `eligible_regions` intersects the selected regions. `UNKNOWN` items show only while all five place chips are on. `OTHER` items show only when `showOther` is true. `remoteOnly` keeps `remote` and `remote_global`. Chip labels: Korea, US, Canada, UK, Remote (`GLOBAL`).
 
-- [ ] **Step 1:** Write failing tests in `tests/js/logic.test.mjs` using the sample fixtures.
+- [x] **Step 1:** Write failing tests in `tests/js/logic.test.mjs` using the sample fixtures.
 
 ```js
 test("an item matching two selected fields appears once with both tags")
@@ -525,10 +525,10 @@ test("loadPrefs returns defaults when storage throws or holds corrupt JSON")
 test("ageLabel: same day 'today', 2 days '2d', 21 days '3w'")
 ```
 
-- [ ] **Step 2:** Run `node --test tests/js/`. Expected: FAIL.
-- [ ] **Step 3:** Implement `logic.js`, then `app.js`, `index.html` and `styles.css` to the brief's art direction and the design's sketch: masthead with date and last update, field chips, place chips, job filters, cards (title link, org, location and region tag, text badges for origin, remote, pay, visa wording, "no H-1B lottery", stale; why-matched; field tags; age), "Show more", hidden-count line, sources footer, employer list with links. All fetched text is set with `textContent`. Data URLs are relative so the page works under `/morning-board/`. Light theme by default, dark mode by system setting with a remembered toggle. States for loading, load failure and no matches. Only the "open" action exists in step 1; Opportunities and Read are not rendered yet.
-- [ ] **Step 4:** Run `node --test tests/js/` and `npm test`. Expected: PASS.
-- [ ] **Step 5:** Serve `public/` locally with real data (`uv run python -m http.server 8787 -d public`) and look at it at desktop and phone widths in both themes. Check three cards against their source postings for place, remote and visa labels. Record what was seen in `JOURNAL.md`. Commit.
+- [x] **Step 2:** Run `node --test tests/js/`. Expected: FAIL.
+- [x] **Step 3:** Implement `logic.js`, then `app.js`, `index.html` and `styles.css` to the brief's art direction and the design's sketch: masthead with date and last update, field chips, place chips, job filters, cards (title link, org, location and region tag, text badges for origin, remote, pay, visa wording, "no H-1B lottery", stale; why-matched; field tags; age), "Show more", hidden-count line, sources footer, employer list with links. All fetched text is set with `textContent`. Data URLs are relative so the page works under `/morning-board/`. Light theme by default, dark mode by system setting with a remembered toggle. States for loading, load failure and no matches. Only the "open" action exists in step 1; Opportunities and Read are not rendered yet.
+- [x] **Step 4:** Run `node --test tests/js/` and `npm test`. Expected: PASS.
+- [x] **Step 5:** Serve `public/` locally with real data (`uv run python -m http.server 8787 -d public`) and look at it at desktop and phone widths in both themes. Check three cards against their source postings for place, remote and visa labels. Record what was seen in `JOURNAL.md`. Commit.
 
 ### Task 13: Workflows and first deployment
 
@@ -540,8 +540,8 @@ test("ageLabel: same day 'today', 2 days '2d', 21 days '3w'")
 
 `daily.yml`: triggers `schedule` at `0 21 * * *` (06:00 KST), `workflow_dispatch`, and `push` to `main`. Permissions `contents: read`, `pages: write`, `id-token: write`. One concurrency group, no cancel-in-progress. Steps: checkout; set up `uv`; `uv sync --frozen`; download the live `data/jobs.json` and `data/meta.json` into `prev/`, tolerating failure; run `fetch.py`; upload only `public/` as the Pages artifact; deploy. A failed fetch or validation stops before deploy, so the previous page stays. `SARAMIN_KEY` is passed from secrets when present.
 
-- [ ] **Step 1:** Look up the current major versions of the checkout, setup-uv, setup-node, configure-pages, upload-pages-artifact and deploy-pages actions, and GitHub's current rule on disabling scheduled workflows in quiet public repositories. Record both in `STATUS.md`.
-- [ ] **Step 2:** Write the failing test.
+- [x] **Step 1:** Look up the current major versions of the checkout, setup-uv, setup-node, configure-pages, upload-pages-artifact and deploy-pages actions, and GitHub's current rule on disabling scheduled workflows in quiet public repositories. Record both in `STATUS.md`.
+- [x] **Step 2:** Write the failing test.
 
 ```python
 def test_daily_workflow_contract():
@@ -553,24 +553,26 @@ def test_daily_workflow_contract():
 def test_checks_workflow_runs_npm_test(): assert "npm test" in run_lines(load(".github/workflows/checks.yml"))
 ```
 
-- [ ] **Step 3:** Write both workflows. Run `uv run pytest tests/test_workflows.py -q` and `npm test`. Expected: PASS. Commit.
-- [ ] **Step 4 (needs the user's repository):** `git remote add origin https://github.com/chaewon-kang/<name>.git`; `git push -u origin main`. The user signs in when prompted. The user then sets Settings → Pages → Source to "GitHub Actions".
-- [ ] **Step 5:** Confirm through the public API (`/repos/chaewon-kang/<name>/actions/runs`) that checks and the daily workflow succeeded, and through the published `data/meta.json` that sources are healthy from GitHub's runners. Open the published page and compare it with the local one.
+- [x] **Step 3:** Write both workflows. Run `uv run pytest tests/test_workflows.py -q` and `npm test`. Expected: PASS. Commit.
+- [x] **Step 4 (needs the user's repository):** `git remote add origin https://github.com/chaewon-kang/<name>.git`; `git push -u origin main`. The user signs in when prompted. The user then sets Settings → Pages → Source to "GitHub Actions".
+- [x] **Step 5:** Confirm through the public API (`/repos/chaewon-kang/<name>/actions/runs`) that checks and the daily workflow succeeded, and through the published `data/meta.json` that sources are healthy from GitHub's runners. Open the published page and compare it with the local one.
 - [ ] **Step 6:** After the next 21:00 UTC, confirm a scheduled run succeeded. Record the run and the page address in `STATUS.md` and `JOURNAL.md`. Commit.
 
 ### Task 14: Workday probe (gated)
 
-- [ ] **Step 1:** Through the web tools, read Workday's robots rules for two hiring hosts and its terms as they apply to public job listings. Record the findings in `SOURCES.md`.
-- [ ] **Step 2:** If reading is not permitted, keep those employers link-only, record the decision in `STATUS.md` and stop.
+- [x] **Step 1:** Through the web tools, read Workday's robots rules for two hiring hosts and its terms as they apply to public job listings. Record the findings in `SOURCES.md`.
+- [x] **Step 2:** If reading is not permitted, keep those employers link-only, record the decision in `STATUS.md` and stop.
 - [ ] **Step 3:** If permitted, add a `probe/**`-triggered workflow that fetches one listing response on a GitHub runner and commits it to the probe branch as a fixture. Fetch that branch locally.
 - [ ] **Step 4:** Build `sources/workday.py` to the Tasks 6–8 contract and tests against that fixture, adding `PoliteHttp.post_json` if the listing endpoint needs it. Move verified university and institute entries from `link_only` to `workday`. Run `npm test`. Commit.
+
+Outcome 2026-11-30: reading is not clearly permitted; Workday employers stay link-only. See SOURCES.md.
 
 ## Step 1 acceptance
 
 - [ ] A scheduled run on GitHub succeeded with no laptop involved.
-- [ ] The published page shows real, direct-origin jobs for at least the academic research and medical AI fields.
-- [ ] The sources footer and employer list are truthful, including disabled and link-only entries.
-- [ ] No personal file or address is in the repository or on the page.
+- [x] The published page shows real, direct-origin jobs for at least the academic research and medical AI fields.
+- [x] The sources footer and employer list are truthful, including disabled and link-only entries.
+- [x] No personal file or address is in the repository or on the page.
 - [ ] `STATUS.md` names the next unchecked task; `JOURNAL.md` and `SOURCES.md` hold the evidence.
 
 ## Later steps (each gets its own plan)
