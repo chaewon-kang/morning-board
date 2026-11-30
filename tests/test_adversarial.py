@@ -62,7 +62,11 @@ def test_visa(entry, rules):
 @pytest.mark.parametrize("entry", entries("pay"))
 def test_pay(entry):
     paid, quote = classify_pay(entry.get("title", ""), entry["text"])
-    assert (quote, paid) == (entry["pay_quote"], entry["paid"]), f"text {entry['text']!r}"
+    assert paid == entry["paid"] == "unknown", f"text {entry['text']!r}"  # nothing hides a job
+    if "pay_starts" in entry:
+        assert quote.startswith(entry["pay_starts"]) and quote.endswith("…") and len(quote) <= 241, quote
+    else:
+        assert quote == entry["pay_quote"], f"text {entry['text']!r}"
     assert_quotes_are_the_posting_s_words([quote] if quote else [], entry["text"])
 
 

@@ -297,25 +297,29 @@ def test_every_term_and_visa_type_reads_through_any_hyphen(rules, hyphen):
 
 # ------------------------------------------------------------------- pay
 # Pay is quoted from the employer's pay field or a pay line, never inferred.
-# Only a title that says "unpaid" hides a job; prose about it is quoted.
+# Nothing hides a job as unpaid, not even its title (fix round 2); a sentence
+# where "unpaid" stands with a role word is quoted for the reader instead.
 
-@pytest.mark.parametrize("title,text,paid,quote", [
-    ("Research Intern", "This is an unpaid internship.", "unknown", "This is an unpaid internship."),
-    ("Unpaid Research Intern", "", "no", ""),
-    ("Research Intern (unpaid)", "Join the lab.", "no", ""),
-    ("무급 인턴", "", "no", ""),
-    ("Lab Volunteer", "Volunteer position in our lab.", "unknown", ""),
-    ("Research Technician", "Pay range: $24.50 - $31.00 per hour", "unknown", "$24.50 - $31.00 per hour"),
-    ("Research Technician", "Benefits include unpaid leave of absence.", "unknown",
-     "Benefits include unpaid leave of absence."),
-    ("Research Technician", "", "unknown", ""),
-    ("Assistant", "Work without compensation for the first month.", "unknown", ""),
-    ("Analyst", "The company raised $50 million in funding.", "unknown", ""),
-    ("Intern", "Unpaid internship, with a $500 stipend.", "unknown", "Unpaid internship, with a $500 stipend."),
-    ("Intern", "Join us.\nThis is unpaid. Really unpaid.", "unknown", "This is unpaid."),
+@pytest.mark.parametrize("title,text,quote", [
+    ("Research Intern", "This is an unpaid internship.", "This is an unpaid internship."),
+    ("Unpaid Research Intern", "", ""),
+    ("Research Intern (unpaid)", "Join the lab.", ""),
+    ("무급 인턴", "", ""),
+    ("Unpaid Claims Specialist", "Salary: $55,000 - $65,000 per year", "$55,000 - $65,000 per year"),
+    ("Lab Volunteer", "Volunteer position in our lab.", ""),
+    ("Research Technician", "Pay range: $24.50 - $31.00 per hour", "$24.50 - $31.00 per hour"),
+    ("Research Technician", "Benefits include unpaid leave of absence.", ""),
+    ("Research Technician", "", ""),
+    ("Assistant", "Work without compensation for the first month.", ""),
+    ("Analyst", "The company raised $50 million in funding.", ""),
+    ("Intern", "Unpaid internship, with a $500 stipend.", "Unpaid internship, with a $500 stipend."),
+    ("Intern", "Join us.\nThis is unpaid. Really unpaid.", ""),
+    ("Intern", "We offer unpaid fellowships to students.", "We offer unpaid fellowships to students."),
+    ("Intern", "The volunteer program is unpaid.", "The volunteer program is unpaid."),
+    ("Intern", "무급 근무입니다.", "무급 근무입니다."),
 ])
-def test_paid_and_the_unpaid_sentence(title, text, paid, quote):
-    assert classify_pay(title, text) == (paid, quote)
+def test_nothing_hides_a_job_and_the_unpaid_sentence_needs_a_role_word(title, text, quote):
+    assert classify_pay(title, text) == ("unknown", quote)
 
 
 @pytest.mark.parametrize("text,quote", [

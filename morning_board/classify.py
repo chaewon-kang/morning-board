@@ -429,8 +429,14 @@ def classify_visa(text: str, rules: Rules) -> tuple[tuple[str, ...], tuple[str, 
 
 # -------------------------------------------------------------------- pay
 
-# Only the employer's own name for the role can say it is unpaid; prose never hides a job.
+# Nothing hides a job as unpaid. A sentence where "unpaid" stands with a role
+# word is quoted as the pay line, for the reader to weigh.
 _UNPAID = re.compile(r"\bunpaid\b|무급", re.IGNORECASE)
+_ROLE_WORD = re.compile(
+    r"\b(?:intern|internship|position|role|opportunity|placement|fellowship|traineeship|volunteer)s?\b"
+    r"|인턴|근무|포지션",
+    re.IGNORECASE,
+)
 # A pay line: a pay heading ("Pay" alone only before a colon), then a currency
 # amount opening the rest of the line or the next non-empty line.
 _PAY_HEADING = re.compile(
@@ -467,17 +473,17 @@ def _pay_quote(text: str) -> str:
         if _OPENS_WITH_AMOUNT.match(under) and not _BENEFIT.search(line) and not _BENEFIT.search(under):
             return _from_start(under)
     for s in _sentences(text):
-        if word := _UNPAID.search(s):
+        if (word := _UNPAID.search(s)) and _ROLE_WORD.search(s):
             return _window(s, *word.span())
     return ""
 
 
 def classify_pay(title: str, text: str) -> tuple[str, str]:
-    """(paid, pay_quote). paid is "no" only when the title says "unpaid" (or
-    무급); otherwise "unknown". pay_quote is the employer's own pay field, else
-    the rest of a pay line as it stands, else the first sentence saying
-    "unpaid", else ""."""
-    return ("no" if _UNPAID.search(title) else "unknown"), _pay_quote(text)
+    """(paid, pay_quote). paid is always "unknown": nothing hides a job, and
+    the title, which the card shows, is not read. pay_quote is the employer's
+    own pay field, else the rest of a pay line as it stands, else the first
+    sentence where "unpaid" (or 무급) stands with a role word, else ""."""
+    return "unknown", _pay_quote(text)
 
 
 # ------------------------------------------------------------------- item

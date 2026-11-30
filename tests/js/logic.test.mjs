@@ -138,14 +138,14 @@ test("hiddenCount ignores items hidden by fields or by deselected places", () =>
   assert.equal(hiddenCount(items, noKorea), 2);
 });
 
-test("an item stated as unpaid is never shown or counted", () => {
+test("nothing hides a card as unpaid, not even a paid value from an older board", () => {
+  // Fix round 2: an older board may carry paid "no"; the card is shown like any other.
   const unpaid = { ...byId("greenhouse:example-04:4"), id: "x:unpaid", paid: "no" };
   const unpaidUs = { ...byId("greenhouse:example-01:1"), id: "x:unpaid-us", paid: "no" };
   const all = [...items, unpaid, unpaidUs];
-  for (const p of [prefs(), prefs({ showOther: true })]) {
-    assert.ok(!selectCards(all, p).some((c) => c.paid === "no"));
-  }
-  assert.equal(hiddenCount(all, prefs()), 1);
+  assert.ok(ids(selectCards(all, prefs())).includes("x:unpaid-us"));
+  assert.ok(ids(selectCards(all, prefs({ showOther: true }))).includes("x:unpaid"));
+  assert.equal(hiddenCount(all, prefs()), 2); // the OTHER one is hidden by place, as any OTHER card is
 });
 
 test("job filters: direct only, mentions visas only, remote only", () => {

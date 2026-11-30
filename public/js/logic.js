@@ -86,7 +86,7 @@ function toCard(item, fields, titleOnly) {
 function candidates(items, prefs) {
   const out = [];
   for (const item of Array.isArray(items) ? items : []) {
-    if (!wellFormed(item) || item.paid === "no") continue;
+    if (!wellFormed(item)) continue; // nothing hides a card as unpaid
     const card = toCard(item, prefs.fields, prefs.titleOnly);
     if (card && passesJobFilters(item, prefs)) out.push({ card, verdict: placeVerdict(item, prefs) });
   }
