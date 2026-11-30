@@ -87,6 +87,7 @@ class Match:
     field: str
     score: float
     why: tuple[str, ...]
+    title_hit: bool = True  # at least one keyword was found in the title, not only in the description
 
 
 @dataclass(frozen=True)

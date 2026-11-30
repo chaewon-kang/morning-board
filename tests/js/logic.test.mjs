@@ -19,6 +19,7 @@ import {
   employerSummary,
   sourceName,
   staleNotice,
+  descriptionOnlyCount,
 } from "../../public/js/logic.js";
 
 const read = (name) =>
@@ -233,13 +234,14 @@ test("loadPrefs returns defaults when storage throws or holds corrupt JSON", () 
   assert.deepEqual(loadPrefs(memoryStorage(), null), { ...DEFAULT_PREFS, fields: [] });
 });
 
-test("DEFAULT_PREFS: all fields, five places, every filter off", () => {
+test("DEFAULT_PREFS: all fields, five places, every filter off but title matches only", () => {
   assert.equal(DEFAULT_PREFS.fields, null);
   assert.deepEqual(DEFAULT_PREFS.regions, ["KR", "US", "CA", "UK", "GLOBAL"]);
   assert.equal(DEFAULT_PREFS.directOnly, false);
   assert.equal(DEFAULT_PREFS.hideNoSponsor, false);
   assert.equal(DEFAULT_PREFS.remoteOnly, false);
   assert.equal(DEFAULT_PREFS.showOther, false);
+  assert.equal(DEFAULT_PREFS.titleOnly, true);
 });
 
 test("prefs round-trip, dropping fields and places that no longer exist", () => {
@@ -436,4 +438,58 @@ test("staleNotice is silent when either time cannot be read", () => {
   assert.equal(staleNotice(undefined, "2026-11-28T19:00:00+00:00"), "");
   assert.equal(staleNotice("soon", "2026-11-28T19:00:00+00:00"), "");
   assert.equal(staleNotice("2026-11-27T06:00:00+00:00", "nope"), "");
+});
+
+// ---------------------------------------------------------------- title matches only
+
+const descOnly = (id, over = {}) => ({
+  ...byId("greenhouse:example-01:1"),
+  id,
+  matches: [{ field: "medical-ai", score: 9, why: ["clinical"], title_hit: false }],
+  ...over,
+});
+
+test("by default a card needs a keyword in its title", () => {
+  const hidden = descOnly("x:desc-only");
+  const mixed = descOnly("x:mixed", {
+    matches: [
+      { field: "medical-ai", score: 9, why: ["clinical"], title_hit: false },
+      { field: "neurotech", score: 1, why: ["eeg"], title_hit: true },
+    ],
+  });
+  const all = [...items, hidden, mixed];
+  const shown = ids(selectCards(all, prefs()));
+  assert.ok(!shown.includes("x:desc-only"));
+  assert.ok(shown.includes("x:mixed"));
+  assert.ok(ids(selectCards(all, prefs({ titleOnly: false }))).includes("x:desc-only"));
+});
+
+test("a title hit counts only for the selected fields", () => {
+  const mixed = descOnly("x:mixed", {
+    matches: [
+      { field: "medical-ai", score: 9, why: ["clinical"], title_hit: false },
+      { field: "neurotech", score: 1, why: ["eeg"], title_hit: true },
+    ],
+  });
+  assert.deepEqual(selectCards([mixed], prefs({ fields: ["medical-ai"] })), []);
+});
+
+test("a match from an older board, without title_hit, counts as a title hit", () => {
+  const old = { ...byId("greenhouse:example-01:1"), id: "x:old" };
+  old.matches = old.matches.map(({ title_hit, ...m }) => m);
+  assert.ok(ids(selectCards([old], prefs())).includes("x:old"));
+});
+
+test("descriptionOnlyCount counts what the title filter alone hides", () => {
+  const all = [...items, descOnly("x:a"), descOnly("x:b"), descOnly("x:c", { region: "OTHER", eligible_regions: ["OTHER"] })];
+  assert.equal(descriptionOnlyCount(all, prefs()), 2); // x:c is hidden by place anyway
+  assert.equal(descriptionOnlyCount(all, prefs({ titleOnly: false })), 0);
+  assert.equal(descriptionOnlyCount(items, prefs()), 0);
+});
+
+test("titleOnly is remembered, and defaults to on", () => {
+  const storage = memoryStorage();
+  assert.equal(loadPrefs(storage, meta).titleOnly, true);
+  savePrefs(storage, prefs({ titleOnly: false }));
+  assert.equal(loadPrefs(storage, meta).titleOnly, false);
 });

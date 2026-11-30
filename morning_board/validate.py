@@ -68,6 +68,8 @@ def _check_item(item, slugs: set[str], where: str) -> list[str]:
             field = m.get("field") if isinstance(m, dict) else None
             if not isinstance(field, str) or field not in slugs:
                 problems.append(f"{where}: match names a field not in meta.fields")
+            elif not isinstance(m.get("title_hit"), bool):
+                problems.append(f"{where}: a match needs title_hit, true or false")
     return problems
 
 

@@ -59,6 +59,16 @@ def test_jobs_file_shape(board_root, systems, now, tmp_path, make_previous):
     assert fresh["posted_at"] == "2026-11-01T00:00:00+00:00"
     match = fresh["matches"][0]
     assert match["field"] == "design" and match["score"] == round(match["score"], 3)
+    assert match["title_hit"] is True  # "Product Designer 1" has the keyword in its title
+    assert validate_export(tmp_path) == []
+
+
+def test_a_description_only_match_is_exported_as_such(board_root, systems, now, tmp_path):
+    path = board_root / "fields" / "design.yaml"
+    path.write_text(path.read_text().replace("designer", "secret"), encoding="utf-8")
+    exported(board_root, systems, now, tmp_path)
+    hits = {m["title_hit"] for i in read(tmp_path, "jobs.json")["items"] for m in i["matches"]}
+    assert hits == {False}  # "secret" is only in the description
     assert validate_export(tmp_path) == []
 
 
@@ -159,6 +169,9 @@ def test_validate_rejects_other_problems(tmp_path):
             "contains description_text",
         ),
         "unknown-field": ([dict(good, matches=[{"field": "nope", "score": 1, "why": []}])], "not in meta.fields"),
+        "no-title-hit": ([dict(good, matches=[{"field": "design", "score": 1, "why": []}])], "title_hit"),
+        "odd-title-hit": ([dict(good, matches=[{"field": "design", "score": 1, "why": [], "title_hit": "yes"}])],
+                          "title_hit"),
         "bad-region": ([dict(good, region="MARS")], "unknown region"),
         "bad-eligible": ([dict(good, eligible_regions=["US", "MARS"])], "unknown eligible_regions"),
         "not-a-dict": (["text"], "not an object"),

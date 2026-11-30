@@ -54,13 +54,14 @@ def score_item(item: Item, field: Field, now: datetime) -> Match | None:
         if not any(_find(p, title) is not None or _find(p, desc) is not None for p in group):
             return None
 
-    points, why = 0, []
+    points, why, title_hit = 0, [], False
     for pattern in field.include:
         in_title = _find(pattern, title)
         found = in_title if in_title is not None else _find(pattern, desc)
         if found is None:
             continue
         points += TITLE_POINTS if in_title is not None else DESCRIPTION_POINTS
+        title_hit = title_hit or in_title is not None
         label = pattern if not pattern.startswith("re:") else found.lower()
         if label not in why:
             why.append(label)
@@ -79,7 +80,7 @@ def score_item(item: Item, field: Field, now: datetime) -> Match | None:
         score *= US_BOOST
     if item.origin == "board":
         score *= BOARD_FACTOR
-    return Match(item_id=item.id, field=field.slug, score=score, why=tuple(why))
+    return Match(item_id=item.id, field=field.slug, score=score, why=tuple(why), title_hit=title_hit)
 
 
 def match_all(items: list[Item], fields: list[Field], now: datetime) -> dict[str, list[Match]]:

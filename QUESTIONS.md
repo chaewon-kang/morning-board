@@ -189,3 +189,5 @@ On real data, postings at neurotech and health companies can match a field only 
 **Interim decision:** Leave matching as it is and let the user judge after using the board. The simplest tightening would be to require at least one keyword in the title.
 
 **Why it is the user's to reverse:** it trades fewer irrelevant cards against the risk of missing a relevant one.
+
+**Interim decision changed on 2026-11-30:** a whole-project review counted 213 of the 321 published cards (two thirds) matching their field with no keyword in the title, among them a returns processor, a legal counsel and an IT support engineer shown under Medical AI because the employer's standard paragraph mentions AI and healthcare. Description-only matches are now hidden by default behind a visible count ("<n> more match only in the description · show"). Each exported match says whether the title was hit (`title_hit`). The "title matches only" chip turns the filter off with one click and the page remembers the choice; the user may also reverse the default.

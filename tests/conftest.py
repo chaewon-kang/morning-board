@@ -127,7 +127,7 @@ def previous_item(item_id: str, source_id: str, first_seen: str = "2026-11-20", 
         "location_raw": "Boston, MA", "region": "US", "eligible_regions": ["US"],
         "remote": "onsite", "sponsorship": "unknown", "visa_mentions": [], "paid": "unknown",
         "origin": "direct", "h1b_lottery_exempt": False, "source_id": source_id,
-        "stale": False, "matches": [{"field": "design", "score": 1.5, "why": ["designer"]}],
+        "stale": False, "matches": [{"field": "design", "score": 1.5, "why": ["designer"], "title_hit": True}],
     }
     item.update(extra)
     return item

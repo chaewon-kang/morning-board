@@ -76,11 +76,16 @@ def _carry(old: dict, slugs: set[str], today: date, decay: float) -> dict | None
         return None
     factor = decay if old.get("posted_at") else 1.0
     matches = old.get("matches")
-    kept = [
-        dict(m, score=round(m["score"] * factor, SCORE_PLACES)) if isinstance(m.get("score"), (int, float)) else m
-        for m in (matches if isinstance(matches, list) else [])
-        if isinstance(m, dict) and m.get("field") in slugs
-    ]
+    kept = []
+    for m in matches if isinstance(matches, list) else []:
+        if not (isinstance(m, dict) and m.get("field") in slugs):
+            continue
+        # A board exported before title_hit existed: count the match as a title
+        # hit, so the page's default filter hides nothing by accident.
+        m = dict(m, title_hit=m.get("title_hit", True))
+        if isinstance(m.get("score"), (int, float)):
+            m["score"] = round(m["score"] * factor, SCORE_PLACES)
+        kept.append(m)
     return dict(old, stale=True, stale_since=since_day.isoformat(), matches=kept) if kept else None
 
 

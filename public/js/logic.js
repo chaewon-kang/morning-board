@@ -13,6 +13,7 @@ export const DEFAULT_PREFS = Object.freeze({
   hideNoSponsor: false,
   remoteOnly: false,
   showOther: false,
+  titleOnly: true, // only cards with a keyword in the title
 });
 
 const isStr = (v) => typeof v === "string";
@@ -25,6 +26,9 @@ function goodMatch(m) {
   return isObj(m) && isStr(m.field) && typeof m.score === "number" && Number.isFinite(m.score)
     && (m.why === undefined || strList(m.why));
 }
+
+// A match from a board exported before title_hit existed counts as a title hit.
+const titleHit = (m) => m.title_hit !== false;
 
 function wellFormed(item) {
   return isObj(item) && isStr(item.id) && item.id !== "" && isStr(item.title) && item.title !== ""
@@ -62,13 +66,14 @@ function byScoreThenId(a, b) {
   return b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 }
 
-// The card for an item under the selected fields, or null when no selected field matches.
-function toCard(item, fields) {
+// The card for an item under the selected fields, or null when no selected field matches
+// (or, with titleOnly, when none of them found a keyword in the title).
+function toCard(item, fields, titleOnly) {
   const wanted = new Set(fields || []);
   const hits = item.matches
     .filter((m) => wanted.has(m.field))
     .sort((a, b) => b.score - a.score || (a.field < b.field ? -1 : 1));
-  if (!hits.length) return null;
+  if (!hits.length || (titleOnly && !hits.some(titleHit))) return null;
   const why = [];
   for (const m of hits) for (const w of m.why || []) if (!why.includes(w)) why.push(w);
   return { ...item, score: hits[0].score, fieldTags: hits.map((m) => m.field), why };
@@ -78,7 +83,7 @@ function candidates(items, prefs) {
   const out = [];
   for (const item of Array.isArray(items) ? items : []) {
     if (!wellFormed(item) || item.paid === "no") continue;
-    const card = toCard(item, prefs.fields);
+    const card = toCard(item, prefs.fields, prefs.titleOnly);
     if (card && passesJobFilters(item, prefs)) out.push({ card, verdict: placeVerdict(item, prefs) });
   }
   return out;
@@ -93,6 +98,12 @@ export function selectCards(items, prefs) {
 
 export function hiddenCount(items, prefs) {
   return candidates(items, prefs).filter((c) => c.verdict === "other" || c.verdict === "unknown").length;
+}
+
+// Cards that "title matches only" alone keeps off the page: they match only in the description.
+export function descriptionOnlyCount(items, prefs) {
+  if (!prefs.titleOnly) return 0;
+  return selectCards(items, { ...prefs, titleOnly: false }).length - selectCards(items, prefs).length;
 }
 
 export function rankCards(cards, limit = 10) {
@@ -188,6 +199,7 @@ export function loadPrefs(storage, meta) {
     hideNoSponsor: flag("hideNoSponsor"),
     remoteOnly: flag("remoteOnly"),
     showOther: flag("showOther"),
+    titleOnly: flag("titleOnly"),
   };
 }
 

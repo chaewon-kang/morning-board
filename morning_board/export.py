@@ -39,7 +39,7 @@ def _item_dict(item: Item, report: RunReport) -> dict:
         "source_id": item.source_id,
         "stale": False,
         "matches": [
-            {"field": m.field, "score": round(m.score, SCORE_PLACES), "why": list(m.why)}
+            {"field": m.field, "score": round(m.score, SCORE_PLACES), "why": list(m.why), "title_hit": m.title_hit}
             for m in report.matches[item.id]
         ],
     }

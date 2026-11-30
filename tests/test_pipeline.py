@@ -254,3 +254,13 @@ def test_a_dated_carried_item_decays_like_a_fresh_one(board_root, systems, now, 
     report = run(board_root, systems, now, prev)
     scores = {c["id"]: c["matches"][0]["score"] for c in report.carried}
     assert scores == {"fake:bad:1": round(1.5 * 2 ** (-3 / 14), 3), "fake:bad:2": 1.5}
+
+
+def test_a_match_from_an_older_board_counts_as_a_title_hit(board_root, systems, now, make_previous):
+    # Boards exported before title_hit existed must not lose their cards.
+    old = previous_item("fake:bad:1", "fake:bad", matches=[{"field": "design", "score": 1.5, "why": []}])
+    kept = previous_item("fake:bad:2", "fake:bad", matches=[
+        {"field": "design", "score": 1.5, "why": [], "title_hit": False}])
+    report = run(board_root, systems, now, make_previous(old, kept))
+    hits = {c["id"]: c["matches"][0]["title_hit"] for c in report.carried}
+    assert hits == {"fake:bad:1": True, "fake:bad:2": False}

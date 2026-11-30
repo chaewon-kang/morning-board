@@ -1,7 +1,7 @@
 // Loading, rendering and event wiring for the Morning Board page.
 // Every piece of fetched text goes in with textContent; links only through safeUrl.
 import {
-  selectCards, rankCards, hiddenCount, ageLabel, safeUrl, loadPrefs, savePrefs,
+  selectCards, rankCards, hiddenCount, descriptionOnlyCount, ageLabel, safeUrl, loadPrefs, savePrefs,
   badges, regionTag, kstStamp, sourceState, sourceName, groupEmployers, employerSummary, staleNotice,
 } from "./logic.js";
 
@@ -121,6 +121,7 @@ function wireStaticControls() {
     $("cards").children[10]?.querySelector("a")?.focus();
   });
   $("place-toggle").addEventListener("click", () => update({ showOther: !state.prefs.showOther }));
+  $("desc-toggle").addEventListener("click", () => update({ titleOnly: false }));
 }
 
 function showPressed() {
@@ -204,6 +205,10 @@ function render() {
   } else {
     note.hidden = true;
   }
+
+  const descOnly = descriptionOnlyCount(items, prefs);
+  $("desc-note-text").textContent = `${descOnly} more match only in the description ·`;
+  $("desc-note").hidden = descOnly === 0;
 }
 
 // ------------------------------------------------------------------ footer

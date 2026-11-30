@@ -93,6 +93,13 @@ def test_title_and_description_count_once(score):
     assert score(title="Keyword", desc="keyword keyword", region="KR", age=0) == pytest.approx(9.0)
 
 
+def test_title_hit_says_whether_a_keyword_is_in_the_title(item):
+    assert score_item(item("Keyword"), make_field(), NOW).title_hit is True
+    assert score_item(item("Other", description_text="a keyword here"), make_field(), NOW).title_hit is False
+    f = make_field(include=("alpha", "beta"))
+    assert score_item(item("Beta lead", description_text="alpha"), f, NOW).title_hit is True
+
+
 def test_exclude_in_title_removes(item):
     assert score_item(item("Postdoc keyword"), field_excluding("postdoc"), NOW) is None
 
