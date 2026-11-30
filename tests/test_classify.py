@@ -11,6 +11,7 @@ from morning_board.classify import (
     load_rules,
 )
 from morning_board.models import ConfigError, Employer
+from conftest import assert_quoted_from
 from morning_board.text import html_to_text
 
 
@@ -617,3 +618,46 @@ def test_city_with_a_colliding_country_code(rules, loc, expected):
 
 def test_vancouver_ca_is_canada_even_for_a_us_employer(rules):
     assert classify_region("Vancouver, CA", "US", rules) == ("CA", ("CA",))
+
+
+# ------------------------------------- a bullet inside a line is ordinary text
+
+def test_an_inline_bullet_does_not_end_a_quote(rules):
+    text = "We sponsor visas • not for contractors"
+    quotes, _, _ = classify_visa(text, rules)
+    assert quotes == (text,)
+    assert_quoted_from(quotes[0], text)
+
+
+def test_a_pay_line_runs_past_an_inline_bullet(rules):
+    text = "Compensation: $150K – $200K • Offers Equity"
+    assert classify_pay(text) == ("unknown", "$150K – $200K • Offers Equity")
+    assert_quoted_from(classify_pay(text)[1], text, after_heading=True)
+    # A benefit word in the amount's own item still cancels the line.
+    assert classify_pay("Compensation: $80,000 - $95,000 plus equity • Offers Equity") == ("unknown", "")
+
+
+def test_a_bullet_that_opens_a_line_is_still_a_list_mark(rules):
+    quotes, _, _ = classify_visa("Benefits\n• We sponsor visas.\n• Free lunch", rules)
+    assert quotes == ("We sponsor visas.",)
+
+
+def test_the_quote_helper_catches_a_quote_cut_at_an_inline_bullet():
+    with pytest.raises(AssertionError, match="unmarked"):
+        assert_quoted_from("We sponsor visas", "We sponsor visas • not for contractors")
+    with pytest.raises(AssertionError, match="unmarked"):  # a run of letters is not a pay heading
+        assert_quoted_from("$150K", "The base is $150K", after_heading=True)
+    assert_quoted_from("$150K", "Base salary: $150K", after_heading=True)
+
+
+# ------------------------------------- the splitter is linear
+
+def test_one_long_line_of_false_sentence_ends_is_fast(rules):
+    import time
+
+    text = "Dr. Smith. " * (200_000 // len("Dr. Smith. "))
+    assert len(text) >= 199_990
+    started = time.perf_counter()
+    classify_visa(text, rules)
+    classify_pay(text)
+    assert time.perf_counter() - started < 5.0

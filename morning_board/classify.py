@@ -307,8 +307,8 @@ def classify_remote(location_raw: str, text: str) -> str:
 
 # -------------------------------------------------------------- quotations
 
-_BREAKS = re.compile(r"\n|[•◦▪●■‣∙]")  # a line (block, list item) or a bullet starts a new line
-_LEAD = re.compile(r"^[\s\-–—*•◦▪●■‣∙]+")
+_LEAD = re.compile(r"^[\s\-–—*•◦▪●■‣∙]+")  # the mark that opens a list item
+_INLINE_BULLET = re.compile(r"[•◦▪●■‣∙]")
 # A sentence ends only where that is certain: "." or "!" (a closing quote or
 # bracket may follow), whitespace, then an uppercase letter (an opening quote
 # or bracket may come first). The word before the point must be an ordinary
@@ -326,26 +326,37 @@ QUOTE_LIMIT = 240
 
 
 def _lines(text: str) -> list[str]:
-    """The non-empty lines of the text, bullet marks removed, whitespace
-    collapsed. A bullet character inside a line starts a new line too."""
-    lines = (_SPACES.sub(" ", _LEAD.sub("", line)).strip() for line in _BREAKS.split(text))
+    """The non-empty lines of the text, the bullet mark that opens a line
+    removed, whitespace collapsed. Only a real line break ends a line: a
+    bullet character inside a line is ordinary text."""
+    lines = (_SPACES.sub(" ", _LEAD.sub("", line)).strip() for line in text.split("\n"))
     return [line for line in lines if line]
 
 
-def _ends_a_sentence(unit: str) -> bool:
-    """`unit` runs from the start of a sentence to a point: does it end one?"""
-    word = _LAST_WORD.search(unit.rstrip())
+def _last_word_ends(tail: str) -> bool:
+    """`tail` is the last word of a stretch, up to and with its point: is it
+    an ordinary lowercase word, so that the point ends a sentence?"""
+    word = _LAST_WORD.search(tail)
     return (bool(word) and word.group(1).isascii() and word.group(1).isalpha() and word.group(1).islower()
-            and word.group(1) not in _LOWERCASE_ABBREVIATIONS
-            and unit.count("(") <= unit.count(")") and unit.count("[") <= unit.count("]"))
+            and word.group(1) not in _LOWERCASE_ABBREVIATIONS)
 
 
 def _split(line: str) -> list[str]:
-    out, start = [], 0
+    """The sentences of one line (whitespace already collapsed to single
+    spaces). Linear in the line's length: the brackets are counted as the
+    scan goes, and only the last word before each point is looked at."""
+    out, start, pos, rounds, squares = [], 0, 0, 0, 0
     for m in _BOUNDARY.finditer(line):
-        if _ends_a_sentence(line[start:m.end()]):
-            out.append(line[start:m.end()].rstrip())
-            start = m.end()
+        seen = line[pos:m.end()]
+        rounds += seen.count("(") - seen.count(")")
+        squares += seen.count("[") - seen.count("]")
+        pos = end = m.end()
+        while end > start and line[end - 1].isspace():
+            end -= 1
+        space = line.rfind(" ", start, end)
+        if rounds <= 0 and squares <= 0 and _last_word_ends(line[space if space >= 0 else start:end]):
+            out.append(line[start:end])
+            start, rounds, squares = m.end(), 0, 0
     out.append(line[start:])
     return [s for s in (_LEAD.sub("", p) for p in out) if s]
 
@@ -508,7 +519,11 @@ def _pay_quote(text: str) -> str:
         if not heading:
             continue
         under = line[heading.end():] or (lines[n + 1] if n + 1 < len(lines) else "")
-        if _OPENS_WITH_AMOUNT.match(under) and not _BENEFIT.search(line) and not _BENEFIT.search(under):
+        # A benefit word beside the amount cancels the line ("$80,000 plus equity"); one in a
+        # later item after an inline bullet ("$150K – $200K • Offers Equity") is left for the
+        # reader, since the whole rest of the line is quoted.
+        own = _INLINE_BULLET.split(under, 1)[0]
+        if _OPENS_WITH_AMOUNT.match(under) and not _BENEFIT.search(line[:heading.end()]) and not _BENEFIT.search(own):
             return _from_start(under)
     for unit in _units(text):
         if (word := _UNPAID.search(unit[0])) and _ROLE_WORD.search(unit[0]):

@@ -7,12 +7,19 @@ import pytest
 # ------------------------------------------------------------ the quote property
 # A quote is the posting's own words. It carries "… " in front where it starts
 # after the start of its line, and " …" behind where it stops before the line's
-# end. A line runs from one line break or bullet to the next. Kept apart from
-# the classifier's own code on purpose.
+# end. A line runs from one real line break to the next; a bullet counts only
+# as the mark that opens a line, and one inside a line is ordinary text. Kept
+# apart from the classifier's own code on purpose.
 LEAD_MARK, TRAIL_MARK = "… ", " …"
-_LINE_BREAKS = re.compile(r"\n|[•◦▪●■‣∙]")
 _LINE_LEAD = re.compile(r"^[\s\-–—*•◦▪●■‣∙]+")
-_HEADING = re.compile(r"[A-Za-z ()']+:?\s*")  # a pay heading, or "Pay (from the employer's pay field): "
+# The pay headings the board knows, written out here rather than taken from the
+# classifier, and the line an adapter writes for the employer's own pay field.
+PAY_HEADINGS = (
+    "base salary range", "base salary", "salary range", "salary", "base pay range", "base pay",
+    "pay range", "pay", "hiring range", "compensation range", "compensation", "hourly rate",
+    "hourly range", "pay (from the employer's pay field)",
+)
+_HEADING = re.compile(r"(?:%s)\s*:?\s*" % "|".join(map(re.escape, PAY_HEADINGS)), re.IGNORECASE)
 
 
 def collapsed(text: str) -> str:
@@ -20,7 +27,7 @@ def collapsed(text: str) -> str:
 
 
 def posting_lines(text: str) -> list[str]:
-    lines = (collapsed(_LINE_LEAD.sub("", line)) for line in _LINE_BREAKS.split(text))
+    lines = (collapsed(_LINE_LEAD.sub("", line)) for line in text.split("\n"))
     return [line for line in lines if line]
 
 
