@@ -74,7 +74,7 @@ def test_an_empty_list_is_valid_and_a_missing_file_is_not(tmp_path):
 
 LINKED = {
     'Hacker News "Who is hiring?"', "jobs.ac.uk", "BRIC BioJob", "HigherEdJobs", "Nature Careers",
-    "Science Careers", "Society for Neuroscience NeuroJobs", "사람인 (Saramin)", "잡코리아 (JobKorea)",
+    "Society for Neuroscience NeuroJobs", "사람인 (Saramin)", "잡코리아 (JobKorea)",
     "하이브레인넷 (HiBrain)",
 }
 

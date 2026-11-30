@@ -29,6 +29,8 @@
 # verdicts"). Each address is the site's front page, or a jobs page, on a host recorded in
 # SOURCES.md or docs/research/step-2-sources.md; none was requested to add it here.
 # USAJOBS is left out: the records hold only its API and developer hosts, not its jobs site.
+# Science Careers is left out: its address is unverified (the research marks the domain
+# "verify domain", and the first development network cannot check it).
 - id: hn-hiring
   name: Hacker News "Who is hiring?"
   kind: link
@@ -59,12 +61,6 @@
   url: https://www.nature.com/naturecareers/landingpage/12822085/neuroscience
   origin: board
   reason: its robots file blocks its job feed
-- id: science-careers
-  name: Science Careers
-  kind: link
-  url: https://jobs.sciencecareers.org/
-  origin: board
-  reason: no feed found; terms not read
 - id: sfn-neurojobs
   name: Society for Neuroscience NeuroJobs
   kind: link
