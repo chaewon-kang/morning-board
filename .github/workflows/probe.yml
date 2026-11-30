@@ -1,0 +1,36 @@
+name: Probe
+
+# A research tool. Pushing a branch named probe/<something> with a list of
+# addresses in probe/targets.txt makes one polite request to each from this
+# runner and commits the answers to probe/results/ on that same branch.
+# It never runs on main, never builds or publishes the board, and its results
+# are read with `git fetch`, not merged. A commit made with this workflow's own
+# token does not start another run, so the push below cannot loop.
+on:
+  push:
+    branches:
+      - "probe/**"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --frozen --no-dev
+      - run: uv run --no-dev python scripts/probe.py probe/targets.txt probe/results
+      - name: Commit the results to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe/results
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+          else
+            git commit -m "Probe results"
+            git push
+          fi

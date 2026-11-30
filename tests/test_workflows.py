@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DAILY = ".github/workflows/daily.yml"
 CHECKS = ".github/workflows/checks.yml"
 KEEPALIVE = ".github/workflows/keepalive.yml"
+PROBE = ".github/workflows/probe.yml"
 
 ACTIONS = {
     "actions/checkout": "v7",
@@ -79,7 +80,7 @@ def test_daily_workflow_never_cancels_a_running_deploy():
 
 
 def test_every_action_is_one_of_the_six_at_its_major_version():
-    for rel in (DAILY, CHECKS):
+    for rel in (DAILY, CHECKS, PROBE):
         for step in steps(load(rel)):
             if "uses" in step:
                 name, _, version = step["uses"].partition("@")
@@ -123,3 +124,24 @@ def test_workflows_hold_no_secret_or_address():
         assert "@" not in re.sub(r"uses: [\w./-]+@v\d+(?:\.\d+\.\d+)?", "", text), "an address or a literal secret"
         for m in re.finditer(r"SARAMIN_KEY\s*:\s*(.*)", text):
             assert m.group(1).strip() == "${{ secrets.SARAMIN_KEY }}"
+
+
+def test_probe_runs_only_on_probe_branches_and_may_only_write_contents():
+    wf = load(PROBE)
+    assert triggers(wf) == {"push": {"branches": ["probe/**"]}}
+    assert permissions(wf) == {"contents": "write"}
+    (job,) = wf["jobs"].values()
+    assert job["timeout-minutes"] == 10
+
+
+def test_probe_has_no_pages_step_and_commits_only_its_results():
+    wf = load(PROBE)
+    text = (ROOT / PROBE).read_text(encoding="utf-8")
+    assert not any("pages" in s.get("uses", "") for s in steps(wf))
+    assert "pages:" not in text and "id-token" not in text and "deploy" not in text.lower()
+    lines = run_lines(wf)
+    assert "uv sync --frozen --no-dev" in lines
+    assert "uv run --no-dev python scripts/probe.py probe/targets.txt probe/results" in lines
+    assert "git add probe/results" in lines
+    assert "git add -A" not in text and "git add ." not in text
+    assert index_of_step(wf, "probe.py") < index_of_step(wf, "git add")
