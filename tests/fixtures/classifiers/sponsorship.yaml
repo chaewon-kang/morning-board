@@ -1,0 +1,227 @@
+# Sponsorship fixture set: real excerpts from public job postings, each labelled
+# by hand, by reading what the sentence means, never by running the classifier.
+#
+# Labels:
+#   yes      the excerpt explicitly says the employer sponsors or will sponsor a visa
+#            or work authorization for this role.
+#   no       it explicitly says sponsorship is not offered, or that the applicant must
+#            already be authorized to work without sponsorship.
+#   unknown  everything else: a bare "must be authorized to work", E-Verify or
+#            equal-opportunity boilerplate, relocation alone, "sponsor" in a
+#            non-visa sense, and hedged wording ("may be available", "can consider").
+#
+# Excerpts are quoted unedited (surrounding whitespace trimmed) from the public
+# postings of the employers named, as fetched on the date in `captured`; source_url
+# is each posting's public page. Near-identical boilerplate repeated across one
+# employer's postings is kept once.
+#
+# Honest note on `yes`: of about 1,280 postings from 47 employers, only one
+# employer (Astera Institute) states plainly that it sponsors visas, in two
+# different ways, so this set holds 2 genuine `yes` excerpts and none were invented
+# or paraphrased. The test's minimum for `yes` is therefore 2, not 8.
+
+- text: Does Astera offer relocation and/or visa support? Yes. We want to remove barriers for exceptional people to join us and will work with you to make the transition as smooth as possible.
+  label: 'yes'
+  source_url: https://jobs.ashbyhq.com/astera/da1f2782-4125-4161-ad86-ff87d8445802
+  captured: '2026-11-30'
+  employer: Astera Institute
+- text: "- 403(b) retirement plans, flexible paid time off, paid parental leave, commuter benefits, and health and dependent care FSAs\n\n - Visa sponsorship"
+  label: 'yes'
+  source_url: https://jobs.ashbyhq.com/astera/b5272d53-8833-4840-8b8b-eb13c858b6ea
+  captured: '2026-11-30'
+  employer: Astera Institute
+- text: This role is not eligible for visa sponsorship.
+  label: 'no'
+  source_url: https://job-boards.greenhouse.io/arcinstitute/jobs/6224601004
+  captured: '2026-11-30'
+  employer: Arc Institute
+- text: Authorization to work in the US (unable to sponsor current or future work authorization for this position)
+  label: 'no'
+  source_url: https://job-boards.greenhouse.io/biohub/jobs/8400682
+  captured: '2026-11-30'
+  employer: Chan Zuckerberg Biohub
+- text: Candidates must be authorized to work in the United States. Butterfly Network will not provide immigration sponsorship of any kind for this position, including but not limited to H-1B, TN, O-1, L-1, or green card sponsorship (this includes applicants that are in the process of obtaining a greencard), now or in the future.
+  label: 'no'
+  source_url: https://www.butterflynetwork.com/careers?gh_jid=8214322003
+  captured: '2026-11-30'
+  employer: Butterfly Network
+- text: For this role, we are only considering candidates who are legally authorized to work in the United States and who do not now or in the future require sponsorship for employment visa status.
+  label: 'no'
+  source_url: https://www.butterflynetwork.com/careers?gh_jid=8214321003
+  captured: '2026-11-30'
+  employer: Butterfly Network
+- text: Please note that all applicants must be authorized to work in the United States for any employer as we are unable to sponsor work visas or permits (e.g. F-1 OPT, H1-B) at this time.
+  label: 'no'
+  source_url: https://job-boards.greenhouse.io/truveta/jobs/6239061004
+  captured: '2026-11-30'
+  employer: Truveta
+- text: work authorization is required, Healthie does not provide sponsorship.
+  label: 'no'
+  source_url: https://job-boards.greenhouse.io/healthie/jobs/4434242009
+  captured: '2026-11-30'
+  employer: Healthie
+- text: Visa sponsorship is not available for this role.
+  label: 'no'
+  source_url: https://job-boards.greenhouse.io/doximity/jobs/8395571
+  captured: '2026-11-30'
+  employer: Doximity
+- text: 'Please note: Limbic cannot provide visa sponsorship in Canada.'
+  label: 'no'
+  source_url: https://jobs.ashbyhq.com/limbic/96f48a72-7262-46c5-a378-8ac5c7e5a359
+  captured: '2026-11-30'
+  employer: Limbic
+- text: Ceribell complies with all applicable national, state and local laws governing nondiscrimination in employment as well as work authorization and employment eligibility verification requirements of the Immigration and Nationality Act and IRCA. Ceribell is an E-Verify employer.
+  label: unknown
+  source_url: https://job-boards.greenhouse.io/ceribell/jobs/6225657004
+  captured: '2026-11-30'
+  employer: Ceribell
+- text: Regardless of race, traits associated with race, color, ancestry, religion, gender, national origin, sexual orientation, age, citizenship, marital status, disability or Veteran status.
+  label: unknown
+  source_url: https://www.butterflynetwork.com/careers?gh_jid=8214322003
+  captured: '2026-11-30'
+  employer: Butterfly Network
+- text: 'Vibrant Workplace & Perks: Modern office environment with a fully stocked pantry (unlimited snacks and beverages), regular company-sponsored team lunches, and festive cultural celebrations throughout the year.'
+  label: unknown
+  source_url: https://www.butterflynetwork.com/careers?gh_jid=7991173003
+  captured: '2026-11-30'
+  employer: Butterfly Network
+- text: 'We welcome all qualified applicants and ensure fair consideration for employment without discrimination based on any legally protected characteristics, including, but not limited to: veteran status, uniformed service member status, race, color, religion, sex, sexual orientation, gender identity, age, pregnancy (including childbirth, lactation and related medical conditions), national origin or ancestry, citizenship or immigration status, physical or mental disability, genetic information (including testing and characteristics) or any other category protected by federal, state or local law (collectively, "protected characteristics").'
+  label: unknown
+  source_url: https://www.qventus.com/company/working-qventus/job?gh_jid=4248738009
+  captured: '2026-11-30'
+  employer: Qventus
+- text: We are committed to equal opportunity regardless of race, color, religion, sex, gender identity, national origin, ancestry, citizenship, age, physical or mental disability, legally protected medical condition, family care status, military or veteran status, marital status, domestic partner status, sexual orientation, or any other basis protected by local, state, or federal laws.
+  label: unknown
+  source_url: https://job-boards.greenhouse.io/omadahealth/jobs/8259191
+  captured: '2026-11-30'
+  employer: Omada Health
+- text: Employers are a critical part of Omada's mission, sponsoring the Omada program on behalf of their employees.
+  label: unknown
+  source_url: https://job-boards.greenhouse.io/omadahealth/jobs/8383833
+  captured: '2026-11-30'
+  employer: Omada Health
+- text: Elation also complies with all applicable national, state and local laws governing nondiscrimination in employment as well as work authorization and employment eligibility verification requirements of the Immigration and Nationality Act and IRCA.
+  label: unknown
+  source_url: https://www.elationhealth.com/about-us/careers/?gh_jid=5678371
+  captured: '2026-11-30'
+  employer: Elation Health
+- text: In certain circumstances it may be advantageous to Click Therapeutics to support the application(s) for temporary visa classification and/or sponsor applications for permanent residence so that a foreign national colleague can accept or remain in a work assignment in the U. S.
+  label: unknown
+  source_url: https://job-boards.greenhouse.io/clicktherapeutics/jobs/8660715002
+  captured: '2026-11-30'
+  employer: Click Therapeutics
+- text: Click Therapeutics also complies with all applicable national, state and local laws governing nondiscrimination in employment as well as employment eligibility verification requirements of the Immigration and Nationality Act.
+  label: unknown
+  source_url: https://job-boards.greenhouse.io/clicktherapeutics/jobs/8660715002
+  captured: '2026-11-30'
+  employer: Click Therapeutics
+- text: All applicants must be legally authorized to work in the United States.
+  label: unknown
+  source_url: https://jobs.ashbyhq.com/cognito-therapeutics/55e8b134-ac78-4c9d-955e-972aec9d1e66
+  captured: '2026-11-30'
+  employer: Cognito Therapeutics
+- text: '- Legally authorized to work in the EU (for our Milan office) or the US (for our SF, NYC and Boston offices)'
+  label: unknown
+  source_url: https://jobs.ashbyhq.com/eightsleep/80518ba7-3b58-4131-b5c2-78c1b660b9ef
+  captured: '2026-11-30'
+  employer: Eight Sleep
+- text: The successful candidate must be authorized to work in the UK.
+  label: unknown
+  source_url: https://jobs.ashbyhq.com/whoop/42b8eb6f-1075-4a87-839e-9ff6ad8774c2
+  captured: '2026-11-30'
+  employer: WHOOP
+- text: '- We can consider visa sponsorship for candidates relocating to London.'
+  label: unknown
+  source_url: https://jobs.ashbyhq.com/limbic/5693cf4b-0182-4ceb-b464-369e5be1f29a
+  captured: '2026-11-30'
+  employer: Limbic
+- text: As a nonprofit organization, we're exempt from the H-1B cap; visa sponsorship may be available for qualified roles.
+  label: unknown
+  source_url: https://jobs.ashbyhq.com/astera/110f9208-6f4e-4b76-a114-c210c75463ac
+  captured: '2026-11-30'
+  employer: Astera Institute
+- text: Relocation packages will be considered.
+  label: unknown
+  source_url: https://jobs.ashbyhq.com/astera/b5272d53-8833-4840-8b8b-eb13c858b6ea
+  captured: '2026-11-30'
+  employer: Astera Institute
+- text: Relocation assistance is available for candidates willing to move to San Francisco.
+  label: unknown
+  source_url: https://jobs.ashbyhq.com/Abridge/097490e8-48c6-46e3-a0ce-882151fb4fa2
+  captured: '2026-11-30'
+  employer: Abridge
+- text: Relocation support for employees who need assistance moving
+  label: unknown
+  source_url: https://job-boards.greenhouse.io/biohub/jobs/8140482
+  captured: '2026-11-30'
+  employer: Chan Zuckerberg Biohub
+- text: Relocation benefits are not available for this position.
+  label: unknown
+  source_url: https://www.pathai.com/careers/8842505002?gh_jid=8842505002
+  captured: '2026-11-30'
+  employer: PathAI
+- text: Sponsor in vivo studies to validate the physiological performance of novel designs and processes.
+  label: unknown
+  source_url: https://boards.greenhouse.io/neuralink/jobs/7689641003?gh_jid=7689641003
+  captured: '2026-11-30'
+  employer: Neuralink
+- text: Manage effective customer education and training; driving participation in specific company sponsored educational and training programs
+  label: unknown
+  source_url: https://www.neuropace.com/about-neuropace/neuropace-careers/?gh_jid=6265995004
+  captured: '2026-11-30'
+  employer: NeuroPace
+- text: The role is accountable for sponsor oversight of sites in accordance with GCP, applicable regulations, and project requirements.
+  label: unknown
+  source_url: https://jobs.ashbyhq.com/Viz.ai/23ba0f89-6d33-4ed9-822a-0e313b018081
+  captured: '2026-11-30'
+  employer: Viz.ai
+- text: You will own the new hire and departing employee experience, and support immigration and payroll operations.
+  label: unknown
+  source_url: https://job-boards.greenhouse.io/arcinstitute/jobs/6233934004
+  captured: '2026-11-30'
+  employer: Arc Institute
+- text: Exposure to immigration processes (H-1B, PERM, J-1)
+  label: unknown
+  source_url: https://job-boards.greenhouse.io/arcinstitute/jobs/6233934004
+  captured: '2026-11-30'
+  employer: Arc Institute
+- text: Candidates who live outside the Bay Area must be able to relocate within three months of their start date.
+  label: unknown
+  source_url: https://jobs.ashbyhq.com/hinge-health/b2688bb6-cc2c-45eb-8ff0-a0fcdadb811f
+  captured: '2026-11-30'
+  employer: Hinge Health
+- text: Join late-stage deals as executive sponsor or closer.
+  label: unknown
+  source_url: https://job-boards.greenhouse.io/komodohealth/jobs/8347862002
+  captured: '2026-11-30'
+  employer: Komodo Health
+- text: We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender identity or Veteran status.
+  label: unknown
+  source_url: https://jobs.ashbyhq.com/eightsleep/ab0c84db-dcee-4f4a-9096-a6ea88b62a44
+  captured: '2026-11-30'
+  employer: Eight Sleep
+- text: Your users are the COOs, VPs of patient access, revenue cycle leaders, and contact center directors who sponsor Notable and live with the results.
+  label: unknown
+  source_url: https://jobs.ashbyhq.com/notable/3a7e2f4e-6570-4101-92a3-9731eadc23ad
+  captured: '2026-11-30'
+  employer: Notable
+- text: '- Experience working in a sponsor, CRO, or research-site environment.'
+  label: unknown
+  source_url: https://jobs.ashbyhq.com/whoop/9f32d3da-7887-4598-b26e-62acdd87993e
+  captured: '2026-11-30'
+  employer: WHOOP
+- text: '- Location: Based in San Francisco (or willing to relocate).'
+  label: unknown
+  source_url: https://jobs.ashbyhq.com/metriport/95383601-1076-49ce-b6fc-62b658b53b10
+  captured: '2026-11-30'
+  employer: Metriport
+- text: You will lead negotiations with our customers and partners, with a primary emphasis on digital advertising, sponsorship, and data-enabled services.
+  label: unknown
+  source_url: https://job-boards.greenhouse.io/doximity/jobs/8379024
+  captured: '2026-11-30'
+  employer: Doximity
+- text: Partner with Data & Analytics, Product Analytics, FP&A, and business sponsors to connect AI enablement to business—and, where appropriate, member—outcomes while respecting metric ownership and attribution limits.
+  label: unknown
+  source_url: https://job-boards.greenhouse.io/oura/jobs/4518015009
+  captured: '2026-11-30'
+  employer: Oura

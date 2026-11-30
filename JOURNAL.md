@@ -95,3 +95,9 @@ Notes from the bench. Two boards answered and were not who I meant. The `kernel`
 ## 2026-11-30
 
 The first two runs on GitHub failed at "Set up job": the `uv` setup action has no `v10` tag, only full ones such as `v10.4.0`. Both workflows now name `v10.4.0` exactly, and the test expects that tag while the other five actions keep their major tags.
+
+## 2026-11-30, the sponsorship words meet real postings
+
+Gathered the sentences about visas, sponsorship, work authorization and relocation from all 1284 postings of the 47 fetchable employers (served from the cache), 598 candidate sentences in all, and labelled 41 of them by reading, before the classifier saw any: 2 yes, 8 no, 31 unknown, from 26 employers, never more than 4 from one. First run, no tuning: 38 of 41 agree (0.93), no false yes. The classifier already stayed quiet on every "sponsor" that meant an event, a study or an executive sponsor.
+
+Notes from the bench. Only one employer in the whole directory says plainly that it sponsors visas, and it says it twice and in two shapes (an answer "Yes" to a question about visa support, and a bare "Visa sponsorship" in a list of benefits); so the set holds 2 genuine yes and none were invented, and the test asks for 2. Both are read as unknown by the classifier, the safe way: the sentence splitter cuts the question from its "Yes", and a bare bullet says nothing on its own. I left them. One denial, "who do not now or in the future require sponsorship", was read as unknown; one new pattern in config/visa.yaml now reads it as no. After tuning: 39 of 41 agree (0.95), false yes 0. Hedged lines ("may be available", "can consider", "may be advantageous") stay unknown, as labelled.

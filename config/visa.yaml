@@ -46,6 +46,7 @@ negative:
   - \bsponsorship:?\s+(?:(?:is|are)\s+)?(?:not\s+(?:available|offered|provided|possible)|unavailable)
   - \b(?:requir|need)\w*\s+(?:[\w-]+\s+){0,2}?sponsorship\b.{0,40}?\b(?:need not apply|should not apply|will not be considered|cannot be considered|not be considered)
   - \bno\s+(?:[\w-]+\s+){0,2}?sponsorship
+  - \b(?:do|does) not (?:now |currently )?(?:or in the future )?require\s+(?:[\w-]+\s+){0,3}?sponsorship
   - \b(?:authorized|eligible|permitted|legally entitled) to work\b.{0,80}?\bwithout\b.{0,40}?\bsponsorship
   - \bwithout\s+(?:the need for\s+|needing\s+|requiring\s+)?(?:visa\s+|employer\s+|current or future\s+)*sponsorship
   - \b(?:u\.?s\.?|us) citizens? (?:or|and) (?:u\.?s\.? )?(?:lawful )?permanent residents? only
