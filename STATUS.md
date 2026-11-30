@@ -33,7 +33,7 @@ The daily round is built and has run for real (Task 11), and the page that reads
 Looked up on 2026-11-27 from each action's latest release; the workflows use the major version.
 
 - `actions/checkout` v7 (v7.0.1)
-- `astral-sh/setup-uv` v10 (v10.4.0)
+- `astral-sh/setup-uv` pinned to the exact tag `v10.4.0`: it publishes no moving major tag (checked 2026-11-30), and the first runs on GitHub failed at "Set up job" for this reason
 - `actions/setup-node` v7 (v7.1.0)
 - `actions/configure-pages` v6 (v6.0.0)
 - `actions/upload-pages-artifact` v5 (v5.0.0)

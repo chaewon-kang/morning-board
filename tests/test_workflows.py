@@ -10,7 +10,7 @@ CHECKS = ".github/workflows/checks.yml"
 
 ACTIONS = {
     "actions/checkout": "v7",
-    "astral-sh/setup-uv": "v10",
+    "astral-sh/setup-uv": "v10.4.0",
     "actions/setup-node": "v7",
     "actions/configure-pages": "v6",
     "actions/upload-pages-artifact": "v5",
@@ -94,6 +94,6 @@ def test_daily_workflow_uploads_only_public():
 def test_workflows_hold_no_secret_or_address():
     for rel in (DAILY, CHECKS):
         text = (ROOT / rel).read_text(encoding="utf-8")
-        assert "@" not in re.sub(r"uses: [\w./-]+@v\d+", "", text), "an address or a literal secret"
+        assert "@" not in re.sub(r"uses: [\w./-]+@v\d+(?:\.\d+\.\d+)?", "", text), "an address or a literal secret"
         for m in re.finditer(r"SARAMIN_KEY\s*:\s*(.*)", text):
             assert m.group(1).strip() == "${{ secrets.SARAMIN_KEY }}"
