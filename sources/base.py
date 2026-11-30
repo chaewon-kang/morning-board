@@ -5,7 +5,9 @@ fetch(employer, http) -> list[Item] and a pure parse(body, employer) -> list[Ite
 """
 
 import re
-from datetime import datetime
+from datetime import datetime, timezone
+
+from dateutil import parser as dateparser
 
 from morning_board.http import HttpError, PoliteHttp, redact
 from morning_board.models import Employer, Item, SourceHealth
@@ -13,9 +15,31 @@ from morning_board.models import Employer, Item, SourceHealth
 _URL = re.compile(r"https?://\S+")
 _REASON_LIMIT = 200
 
+# Only these codes are spelled out; the bare code is never appended, because a
+# later stage would read ", CA" as California.
+COUNTRY_NAMES = {"US": "United States", "CA": "Canada", "GB": "United Kingdom", "KR": "South Korea"}
+
 
 class SourceParseError(Exception):
     """A source answered, but not in the shape its adapter knows."""
+
+
+def as_text(value) -> str:
+    """The value if it is a string, else an empty string."""
+    return value if isinstance(value, str) else ""
+
+
+def parse_iso_utc(value) -> datetime | None:
+    """An ISO 8601 string as a timezone-aware UTC time (naive reads as UTC); None if missing or unusable."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        moment = dateparser.isoparse(value.strip())
+    except (ValueError, OverflowError):
+        return None
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return moment.astimezone(timezone.utc)
 
 
 def _short(text: str) -> str:
