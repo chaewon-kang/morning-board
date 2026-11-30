@@ -67,11 +67,19 @@ def _parse_field(path: Path) -> Field:
     sources = data["sources"]
     if sources != "all":
         sources = _str_list("sources", sources, where)
+    include = _str_list("include", data["include"], where)
+    exclude = _str_list("exclude", data["exclude"], where)
+    for pattern in (*include, *exclude, *(p for group in groups for p in group)):
+        if pattern.startswith("re:"):  # a bad pattern stops the run here, naming the file
+            try:
+                re.compile(pattern[3:], re.IGNORECASE)
+            except re.error as err:
+                raise ConfigError(f"{where}: invalid regular expression {pattern!r}: {err}") from err
     return Field(
         slug=path.stem,
         name=data["name"],
-        include=_str_list("include", data["include"], where),
-        exclude=_str_list("exclude", data["exclude"], where),
+        include=include,
+        exclude=exclude,
         require_any=groups,
         weight=dict(weight),
         sources=sources,

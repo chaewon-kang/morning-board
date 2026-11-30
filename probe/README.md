@@ -11,6 +11,8 @@ How to use it:
 
 The probe makes one polite request per address: the project's own User-Agent, at least two seconds between requests to one host, no retry. A failure is written down, not hidden. Results are never merged into `main`.
 
+**One address per host in a probe run**, unless the host's own delay is honoured. The probe cannot read a host's `Crawl-delay`; its gap is always two seconds. The second probe of 2026-11-30 asked `news.ycombinator.com` for two pages two seconds apart although that host's robots file asks for 30 seconds (SOURCES.md, Hacker News). To ask one host for several pages, split them across runs spaced by at least the host's delay.
+
 Details:
 
 - A line can ask for a different length of text for that one address with a trailing ` | head=<n>`, for example `https://example.org/terms | head=400000`. The address is everything before the ` | `. The most that can be asked is 1,000,000; a malformed value is ignored and the default is used.

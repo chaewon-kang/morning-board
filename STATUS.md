@@ -25,7 +25,7 @@ Work through these in order. Remove an item when it is done.
 
 Everything here is optional. The board works without any of it.
 
-1. **A 사람인 (Saramin) API key,** for Korean postings. The adapter is not built yet; it will be built once a key exists. It is not known whether a personal project is approved. Steps:
+1. **A 사람인 (Saramin) API key,** for Korean postings. The adapter is not built yet; it will be built once a key exists. It is not known whether a personal project is approved. Steps (from the research of 2026-11-30, not re-confirmed):
    1. On the 사람인 open API site, `https://oapi.saramin.co.kr/`, apply for use (이용신청).
    2. Wait for approval. The time is not stated on the site. The site's FAQ is at `https://oapi.saramin.co.kr/help`.
    3. Sign in, and register an app under [Application] > [앱 등록].

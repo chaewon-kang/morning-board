@@ -1,8 +1,8 @@
 # Morning Board
 
-A personal job board. A Python pipeline reads public job listings from employers' official job-board interfaces, sorts them against a few fields of interest, and writes a static page.
+A personal job board. A Python pipeline reads public job listings from employers' own hiring pages (through the hiring systems' official interfaces) and from one job board's feed, sorts them against a few fields of interest, and writes a static page. Boards it does not read, and employers it cannot read, are listed on the page as links.
 It runs once a day on GitHub Actions and publishes to GitHub Pages.
-It labels what it can read and says "unknown" when it cannot.
+What a posting says about visas and pay is shown as a quotation of its own words, never as a verdict; where nothing was found, the card says nothing, and "unknown" is an honest answer for place and remote work.
 
 ## Where it is
 

@@ -139,6 +139,8 @@ def test_the_fields_can_change_without_breaking_the_board(seed_root, repo_root, 
         GOOD + "colour: red\n",
         GOOD.replace("name: Sixth\n", ""),
         GOOD.replace("include: [alpha]", "include: alpha"),
+        GOOD.replace("include: [alpha]", "include: ['re:(unclosed']"),
+        GOOD.replace("require_any: [[beta]]", "require_any: [['re:[a-']]"),
     ],
 )
 def test_bad_field_file_names_itself(tmp_path, text):

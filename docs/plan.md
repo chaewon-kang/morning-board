@@ -22,7 +22,7 @@
 - Never label sponsorship `yes`, `paid: yes`, or a region on a guess. Unknown is an honest answer.
 - Public pages and official APIs only. A source with no documented API is fetched only if it is public without login, its robots rules allow the path, and its terms do not forbid reading public listings by program; otherwise it is link-only. The client sends the generic User-Agent `morning-board/0.1 (personal job board; polite)` with no account name, address or repository link. At most one request per host every 2 seconds, 20-second timeout, at most 2 retries, honor `Retry-After`, no retry on 401/403. Never LinkedIn or Indeed. Never bypass a block or a TLS check.
 - `myworkdayjobs.com` could not be reached from the first development network. Greenhouse, Lever, Ashby, 사람인, PyPI, npm and GitHub were reachable. Sources that could not be reached are checked on GitHub runners or through the web search tools.
-- **Privacy:** the CV, `private/`, `.env`, feedback exports and raw caches are never committed or published. Public files carry no name, contact details or employer of the user. Commits use the repository-local identity `chaewon-kang <66106802+chaewon-kang@users.noreply.github.com>`.
+- **Privacy:** the CV, `private/`, `.env`, feedback exports and raw caches are never committed or published. Public files carry no name, contact details or employer of the user. Commits use the repository-local GitHub no-reply identity: the user name `<owner>` and the address `<id>+<owner>@users.noreply.github.com`.
 - Run `npm test` before every commit. Commit small and often. Message = what changed + why, in the journal's naturalist voice: a field notebook, observation first, then the act. Example: `Teach the board to read places: "Boston, MA" is US, "Milan" stays out of sight`.
 - Execution is autonomous. Record decisions and reasons in `STATUS.md`; append open questions with the interim decision to `QUESTIONS.md`. Keep `JOURNAL.md` and `SOURCES.md` current at each task.
 - Real data only: no invented slugs, postings, timestamps or source health.
@@ -554,8 +554,8 @@ def test_checks_workflow_runs_npm_test(): assert "npm test" in run_lines(load(".
 ```
 
 - [x] **Step 3:** Write both workflows. Run `uv run pytest tests/test_workflows.py -q` and `npm test`. Expected: PASS. Commit.
-- [x] **Step 4 (needs the user's repository):** `git remote add origin https://github.com/chaewon-kang/<name>.git`; `git push -u origin main`. The user signs in when prompted. The user then sets Settings → Pages → Source to "GitHub Actions".
-- [x] **Step 5:** Confirm through the public API (`/repos/chaewon-kang/<name>/actions/runs`) that checks and the daily workflow succeeded, and through the published `data/meta.json` that sources are healthy from GitHub's runners. Open the published page and compare it with the local one.
+- [x] **Step 4 (needs the user's repository):** `git remote add origin https://github.com/<owner>/<name>.git`; `git push -u origin main`. The user signs in when prompted. The user then sets Settings → Pages → Source to "GitHub Actions".
+- [x] **Step 5:** Confirm through the public API (`/repos/<owner>/<name>/actions/runs`) that checks and the daily workflow succeeded, and through the published `data/meta.json` that sources are healthy from GitHub's runners. Open the published page and compare it with the local one.
 - [ ] **Step 6:** After the next 21:00 UTC, confirm a scheduled run succeeded. Record the run and the page address in `STATUS.md` and `JOURNAL.md`. Commit.
 
 ### Task 14: Workday probe (gated)

@@ -44,7 +44,8 @@ quote_skip:
   - discriminat
 
 # Visa types named anywhere in the text, shown when no sentence is quoted.
-# Patterns run on the original text; set case_sensitive for words that are
+# Patterns run on the posting's text with every hyphen-like character read as
+# "-" (so TN‑1 and E‑3 match with any hyphen); set case_sensitive for words that are
 # also ordinary words or a state abbreviation. TN counts only with visa
 # wording, OPT only in capitals.
 visa_types:

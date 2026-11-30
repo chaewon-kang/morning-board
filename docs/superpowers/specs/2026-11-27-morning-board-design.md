@@ -1,7 +1,7 @@
 # Morning Board — design
 
 **Date:** 2026-11-27 (Asia/Seoul)
-**Status:** awaiting the user's approval. Nothing is built yet.
+**Status:** the record of the brainstorm of 2026-11-27. Steps 1 and 2 have since been built from it; [STATUS.md](../../../STATUS.md) says what stands today.
 
 ## How this document relates to the brief
 
