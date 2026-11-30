@@ -40,6 +40,8 @@ The user initially delegated unresolved choices, then reopened Superpowers brain
 
 **Reason:** This overrides the brief's weak positive examples in favor of its stronger rule: never guess yes. At least 40 labelled real examples must produce zero false-positive yes results before the classifier milestone passes. This fixture result is not a claim of universal accuracy.
 
+**Superseded on 2026-11-30 by Q28:** the board no longer gives a sponsorship verdict; it quotes the posting's own sentences about visas.
+
 ### Q05 — What about courses, volunteering, deadlines, and missing event times?
 
 **Decision:** Opportunities have extensible tags rather than a fixed subtype list. The humane-hour filter affects timed online events; untimed opportunities remain visible. Explicit `time_status` distinguishes known, unknown, and untimed cases, so a missing timestamp is not mistaken for an untimed course. An online event with no reliable time is stored but hidden by default with a recovery count. Date-only application deadlines are never converted into invented midnight event starts. Preserve separate optional deadline/end fields when sources provide them; archive after the known end, or after the start when no end exists.
@@ -49,6 +51,8 @@ The user initially delegated unresolved choices, then reopened Superpowers brain
 ### Q06 — How much personalization belongs in v1?
 
 **Decision:** Use explainable keyword/regex scoring, configurable kind weights, 14-day recency half-life, and a 0.25 sponsorship-no multiplier for explicitly non-KR jobs. The health-tech field requires both product/design and healthcare keyword groups. Feedback drives insights first; it does not silently change ranking.
+
+**Changed on 2026-11-30 (Q28):** the 0.25 sponsorship-no multiplier is removed, with the verdict it read.
 
 **Reason:** This avoids a feedback loop that prematurely hides unexplored fields. Record unknown posting dates honestly and apply a fixed 0.5 recency factor. Details show numeric rule scores, not match percentages.
 
@@ -191,3 +195,16 @@ On real data, postings at neurotech and health companies can match a field only 
 **Why it is the user's to reverse:** it trades fewer irrelevant cards against the risk of missing a relevant one.
 
 **Interim decision changed on 2026-11-30:** a whole-project review counted 213 of the 321 published cards (two thirds) matching their field with no keyword in the title, among them a returns processor, a legal counsel and an IT support engineer shown under Medical AI because the employer's standard paragraph mentions AI and healthcare. Description-only matches are now hidden by default behind a visible count ("<n> more match only in the description · show"). Each exported match says whether the title was hit (`title_hit`). The "title matches only" chip turns the filter off with one click and the page remembers the choice; the user may also reverse the default.
+
+### Q28 — Verdicts or quotations for visa, pay and remote?
+
+**Decision (2026-11-30):** quotations. A card shows at most two of the posting's own sentences about visas ("visa: “…”", or the visa types it names, or "visa: not mentioned"), and the stated pay only when it comes from the employer's own pay field or a line under a pay heading ("pay: “…”"). The remote arrangement comes only from the hiring system's workplace setting and the location line. The one fact still read from prose is a plain statement that the role is unpaid, which hides the job as before.
+
+**Reason:**
+- Four rounds of rules that read prose were each broken by new sentences ("We sponsor conference travel; visa holders welcome" read as sponsorship offered; a phone stipend read as paid).
+- A quotation cannot assert what the text does not say; the reader judges the sentence.
+- Structured fields and the location line are the employer's own data, not an inference, so they still give facts.
+
+**What it costs:** the "hide no sponsorship" filter and the sponsorship score penalty are gone ("mentions visas only" is new), and cards are a line or two longer. Pay stated only in running prose ("The base salary range for this position is …") is not quoted.
+
+**The user's to reverse:** the user was asked and may reverse this.

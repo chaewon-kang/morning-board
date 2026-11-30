@@ -132,6 +132,8 @@ def classify_item(item, employer, rules, *, prior: str | None = None) -> Item   
 - [ ] **Step 2:** Write failing tests: the newest hiring thread is found and "Who wants to be hired?" is ignored; a reply to a comment creates no item; `org`, title, `location_raw`, link and time of a real comment; `VISA` in the header gives `yes` and the word "visa" inside the body alone does not; `NO VISA` gives `no`; a header without pipes gives an item with empty `org`; not-JSON and reshaped answers raise `SourceParseError`; no comments returns `[]`.
 - [ ] **Step 3:** Run. Expected: FAIL. Implement. Add the board to `config/boards.yaml`. Run. Expected: PASS. `npm test`. Commit.
 
+Not built: the Hacker News site terms ban robots and data gathering and do not say the official interface is exempt, so Hacker News stays a link.
+
 ### Task 5: Direct wins
 
 **Files:**
@@ -144,6 +146,8 @@ def classify_item(item, employer, rules, *, prior: str | None = None) -> Item   
 - [ ] **Step 1:** Write failing tests: same URL with a tracking parameter is dropped; same employer and same title is dropped; same employer, "Research Technician I" against "Research Technician II" is kept; different employer, same title is kept; an empty `org` is kept unless the URL matches; the count is returned.
 - [ ] **Step 2:** Run. Expected: FAIL. Implement and wire into `run_daily` before matching. Run. Expected: PASS. `npm test`. Commit.
 
+Not built: the only board read so far (NeuroStars) carries no employer names, so there is nothing to compare a direct posting with.
+
 ### Task 6: The feeds the probe approved
 
 **Files:**
@@ -153,6 +157,8 @@ def classify_item(item, employer, rules, *, prior: str | None = None) -> Item   
 - [ ] **Step 1:** For each source Task 1 accepted (candidates: jobs.ac.uk subject feeds for neuroscience, biological sciences and computer sciences; the UK universities' own feeds; BRIC BioJob), add a `boards.yaml` entry. A university's own feed is `origin: direct` with `org` and `region: UK`. jobs.ac.uk and BRIC are `origin: board`.
 - [ ] **Step 2:** For each, a test on its real fixture pins the count, the first entry's title and link, and where the feed carries them the employer and place. Extend the adapter with tests first if a real feed carries the employer or place in an element it does not yet read.
 - [ ] **Step 3:** `npm test`. Run `uv run python fetch.py` if the hosts are reachable from the current network; otherwise push and read the published `meta.json`. Record per board: items fetched, items matched per field. A board that yields nothing relevant for the five fields over the run is removed again and recorded as such. Commit.
+
+Not built: the UK university feeds' terms were not read and the feeds fit the fields poorly, so the six universities are links.
 
 ### Task 7: More employers on the systems already read
 
@@ -171,6 +177,12 @@ def classify_item(item, employer, rules, *, prior: str | None = None) -> Item   
 - [x] **Step 2:** `npm test`. Commit.
 
 Done as part of Task 0 (label rules hardening).
+
+### Task 10: Quote the posting instead of judging it
+
+- [x] The board stops inferring visa, pay and remote verdicts from prose: a card quotes at most two of the posting's own sentences about visas, and the stated pay from the employer's own pay field or a tight pay line; the remote arrangement comes from the provider's setting and the location line only. Only the plain "this role is unpaid" rule still reads prose.
+- [x] The sponsorship score factor and the "hide no sponsorship" filter are gone; "mentions visas only" is new. The export keeps `schema: 1`, a constant `sponsorship: "unknown"`, and reads yesterday's board. The region reader sets arrangement words aside and keeps a bare "CA" open.
+- [x] The adversarial corpus became an extraction corpus with the task 0 review's sentences added; the 41 real excerpts are asked only whether the ones about visas are quoted (`tests/test_visa_excerpts.py`). Decision: `QUESTIONS.md` Q28.
 
 ### Task 9: Records and acceptance
 
