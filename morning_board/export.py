@@ -31,9 +31,11 @@ def _item_dict(item: Item, report: RunReport) -> dict:
         "region": item.region,
         "eligible_regions": list(item.eligible_regions),
         "remote": item.remote,
-        "sponsorship": item.sponsorship,
+        "sponsorship": "unknown",  # constant, for a cached copy of the page from before quotes
         "visa_mentions": list(item.visa_mentions),
+        "visa_quotes": list(item.visa_quotes),
         "paid": item.paid,
+        "pay_quote": item.pay_quote,
         "origin": item.origin,
         "h1b_lottery_exempt": item.h1b_lottery_exempt,
         "source_id": item.source_id,
@@ -53,8 +55,17 @@ def _exported_items(report: RunReport) -> list[dict]:
         if item.id in report.matches:
             by_id.setdefault(item.id, _item_dict(item, report))
     for old in report.carried:
-        by_id.setdefault(old["id"], {"source_name": "", **old})  # a board published before source_name existed
+        by_id.setdefault(old["id"], _carried_dict(old))
     return [by_id[i] for i in sorted(by_id)]
+
+
+def _carried_dict(old: dict) -> dict:
+    """Yesterday's item in today's shape: a board published before source_name
+    or the quotes existed gets them empty, and its verdicts are not carried."""
+    return {
+        "source_name": "", "visa_quotes": [], "pay_quote": "", **old,
+        "sponsorship": "unknown", "paid": "no" if old.get("paid") == "no" else "unknown",
+    }
 
 
 def _source_status(statuses: list[str]) -> str:

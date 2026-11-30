@@ -57,12 +57,10 @@ def test_half_life(score):
     assert score(region="KR", age=14) == pytest.approx(4.5)
 
 
-def test_no_sponsorship_abroad(score):
-    assert score(region="CA", age=0, sponsorship="no") == pytest.approx(2.25)
-
-
-def test_no_sponsorship_at_home_is_free(score):
-    assert score(region="KR", age=0, sponsorship="no") == pytest.approx(9.0)
+def test_a_job_abroad_scores_like_any_other(score):
+    # Was 2.25 for "no sponsorship" abroad; the factor was removed on 2026-11-30,
+    # when the board stopped judging what a posting says about visas.
+    assert score(region="CA", age=0) == pytest.approx(9.0)
 
 
 def test_us_boost(score):

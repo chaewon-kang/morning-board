@@ -1,8 +1,9 @@
 import json
 import os
+from dataclasses import replace
 
 import fetch
-from conftest import MixedLinks, previous_item, with_employers
+from conftest import FakeAdapter, MixedLinks, previous_item, with_employers
 from morning_board.config import load_employers, load_fields
 from morning_board.export import export_site
 from morning_board.pipeline import run_daily
@@ -307,6 +308,59 @@ def test_a_carried_item_is_exported_with_its_stale_date(board_root, systems, now
     assert by_id["fake:bad:1"]["stale_since"] == "2026-11-27"
     assert "stale_since" not in by_id["fake:good:1"]
     assert validate_export(tmp_path) == []
+
+
+# ------------------------------------------------------- quotes, not verdicts
+
+class QuotingAdapter(FakeAdapter):
+    """The fake adapter, with a posting that says something about visas and pay."""
+
+    def fetch(self, employer, http):
+        text = "We sponsor H-1B visas for this role.\nSalary: $90,000 - $100,000"
+        return [replace(i, location_raw="Boston, MA", description_text=text) for i in super().fetch(employer, http)]
+
+
+def test_an_item_carries_its_quotes_and_the_old_keys_for_old_readers(board_root, make_item, now, tmp_path):
+    exported(board_root, {"greenhouse": QuotingAdapter(make_item)}, now, tmp_path)
+    item = read(tmp_path, "jobs.json")["items"][0]
+    assert item["visa_quotes"] == ["We sponsor H-1B visas for this role."]
+    assert item["pay_quote"] == "$90,000 - $100,000"
+    # A cached copy of the old page script still finds both keys; the new page ignores sponsorship.
+    assert (item["sponsorship"], item["paid"]) == ("unknown", "unknown")
+    assert validate_export(tmp_path) == []
+
+
+def test_yesterday_s_verdicts_are_not_carried_forward(board_root, systems, now, tmp_path, make_previous):
+    # A board published before 2026-11-30: verdicts, and neither quote key.
+    old = previous_item("fake:bad:1", "fake:bad", sponsorship="no", paid="yes")
+    unpaid = previous_item("fake:bad:2", "fake:bad", paid="no")
+    exported(board_root, systems, now, tmp_path, make_previous(old, unpaid))
+    by_id = {i["id"]: i for i in read(tmp_path, "jobs.json")["items"]}
+    carried = by_id["fake:bad:1"]
+    assert carried["stale"] is True
+    assert (carried["sponsorship"], carried["paid"], carried["visa_quotes"], carried["pay_quote"]) == (
+        "unknown", "unknown", [], "")
+    assert by_id["fake:bad:2"]["paid"] == "no"  # a stated unpaid role stays hidden
+    assert validate_export(tmp_path) == []
+
+
+def test_validate_accepts_a_board_from_before_quotes(tmp_path):
+    old = previous_item("x:y:1", "x:y", sponsorship="yes", paid="yes")
+    assert "visa_quotes" not in old and "pay_quote" not in old
+    assert validate_export(write_export(tmp_path, items=[old])) == []
+
+
+def test_validate_checks_quotes_when_they_are_there(tmp_path):
+    good = previous_item("x:y:1", "x:y", visa_quotes=["We sponsor visas.", "x" * 240 + "…"], pay_quote="$1")
+    assert validate_export(write_export(tmp_path / "ok", items=[good])) == []
+    cases = {
+        "not-a-list": ([dict(good, visa_quotes="We sponsor visas.")], "visa_quotes"),
+        "not-text": ([dict(good, visa_quotes=[3])], "visa_quotes"),
+        "too-long": ([dict(good, visa_quotes=["x" * 242])], "visa_quotes"),
+        "pay-not-text": ([dict(good, pay_quote=None)], "pay_quote"),
+    }
+    for name, (items, text) in cases.items():
+        assert text in problems_for(tmp_path, name, items), name
 
 
 # ---------------------------------------------------------------- probe

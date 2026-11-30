@@ -9,7 +9,6 @@ from morning_board.text import norm
 
 HALF_LIFE_DAYS = 14
 UNDATED_DECAY = 0.5
-NO_SPONSOR_FACTOR = 0.25
 US_BOOST = 1.1
 BOARD_FACTOR = 0.85
 
@@ -74,8 +73,6 @@ def score_item(item: Item, field: Field, now: datetime) -> Match | None:
     else:
         decay = 2 ** (-_age_days(item, now) / HALF_LIFE_DAYS)
     score = points * field.weight[key] * decay
-    if item.kind == "job" and item.region != "KR" and item.sponsorship == "no":
-        score *= NO_SPONSOR_FACTOR
     if item.region == "US":
         score *= US_BOOST
     if item.origin == "board":

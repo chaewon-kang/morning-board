@@ -54,14 +54,20 @@ def test_item_rejects_unknown_region(make_item):
         {"origin": "scrape"},
         {"eligible_regions": ("KR", "EU")},
         {"remote": "sometimes"},
-        {"sponsorship": "maybe"},
         {"paid": "maybe"},
+        {"paid": "yes"},  # no longer produced: pay is quoted, not judged
         {"posted_at": datetime(2026, 1, 1)},
     ],
 )
 def test_item_rejects_bad_values(make_item, bad):
     with pytest.raises(ValueError):
         make_item(**bad)
+
+
+def test_an_item_holds_quotes_and_no_sponsorship_verdict(make_item):
+    item = make_item()
+    assert (item.visa_quotes, item.pay_quote, item.paid) == ((), "", "unknown")
+    assert not hasattr(item, "sponsorship")
 
 
 def test_item_defaults_and_none_posted_at(make_item):

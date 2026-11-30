@@ -9,7 +9,7 @@ ORIGINS = ("direct", "board")
 BOARD_KINDS = ("feed", "hn")
 BOARD_REGIONS = ("KR", "US", "CA", "UK")
 REMOTE = ("onsite", "hybrid", "remote", "remote_global", "unknown")
-YES_NO_UNKNOWN = ("yes", "no", "unknown")
+PAID = ("no", "unknown")  # "no" only for a role stated to be unpaid; pay itself is quoted
 
 
 class ConfigError(ValueError):
@@ -36,7 +36,6 @@ class Item:
     region: str = "UNKNOWN"
     eligible_regions: tuple[str, ...] = ()
     remote: str = "unknown"
-    sponsorship: str = "unknown"
     visa_mentions: tuple[str, ...] = ()
     visa_quotes: tuple[str, ...] = ()  # the posting's own sentences about visas, at most two
     paid: str = "unknown"
@@ -52,8 +51,7 @@ class Item:
         for r in self.eligible_regions:
             _check("eligible_regions entry", r, REGIONS)
         _check("remote", self.remote, REMOTE)
-        _check("sponsorship", self.sponsorship, YES_NO_UNKNOWN)
-        _check("paid", self.paid, YES_NO_UNKNOWN)
+        _check("paid", self.paid, PAID)
         if self.posted_at is not None and self.posted_at.utcoffset() is None:
             raise ValueError("posted_at must be timezone-aware")
 
