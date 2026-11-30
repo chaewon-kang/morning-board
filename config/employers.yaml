@@ -8,7 +8,7 @@
   - academic-neuroscience
   h1b_lottery_exempt: true
   why: Nonprofit research institute in Palo Alto; technician, computational and neuroscience roles.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 21 postings'
 - name: Chan Zuckerberg Biohub
   type: research_institute
@@ -21,7 +21,7 @@
   - medical-ai
   h1b_lottery_exempt: false
   why: Nonprofit biomedical research organization; AI research and lab roles.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 17 postings'
 - name: Sage Bionetworks
   type: research_institute
@@ -34,7 +34,7 @@
   - medical-ai
   h1b_lottery_exempt: true
   why: Nonprofit for open health data and Alzheimer's research; a thin board.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 1 postings'
 - name: Chan Zuckerberg Initiative
   type: company
@@ -49,7 +49,7 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Philanthropy running science, neuro-imaging and AI programs; mostly corporate roles.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 4 postings'
 - name: Altos Labs
   type: company
@@ -61,7 +61,7 @@
   - academic-neuroscience
   h1b_lottery_exempt: false
   why: Privately funded biology research institute; lab and computational roles.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 17 postings'
 - name: Neuralink
   type: company
@@ -74,7 +74,7 @@
   - medical-ai
   h1b_lottery_exempt: false
   why: Brain-computer interface company; neural data, software and design roles.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 75 postings'
 - name: Beacon Biosignals
   type: company
@@ -88,7 +88,7 @@
   - health-product-planning
   h1b_lottery_exempt: false
   why: EEG and sleep biosignal AI in Boston.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 19 postings'
 - name: Ceribell
   type: company
@@ -101,7 +101,7 @@
   - medical-ai
   h1b_lottery_exempt: false
   why: Point-of-care EEG with AI seizure detection.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 35 postings'
 - name: NeuroPace
   type: company
@@ -114,7 +114,7 @@
   - medical-ai
   h1b_lottery_exempt: false
   why: Responsive neurostimulation for epilepsy; neural data science.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 17 postings'
 - name: Oura
   type: company
@@ -129,8 +129,8 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Sleep and biosignal wearable; data science, product and design.
-  verified: '2026-11-27'
-  verified_result: 'ok: 100 postings'
+  verified: '2026-11-30'
+  verified_result: 'ok: 99 postings'
 - name: Butterfly Network
   type: company
   system: greenhouse
@@ -143,7 +143,7 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Handheld ultrasound with AI imaging.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 20 postings'
 - name: PathAI
   type: company
@@ -156,7 +156,7 @@
   - health-product-planning
   h1b_lottery_exempt: false
   why: Pathology AI.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 19 postings'
 - name: Flatiron Health
   type: company
@@ -170,7 +170,7 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Oncology real-world data platform.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 22 postings'
 - name: Truveta
   type: company
@@ -183,7 +183,7 @@
   - health-product-planning
   h1b_lottery_exempt: false
   why: Health data platform; some roles are outside the US.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 34 postings'
 - name: Qventus
   type: company
@@ -197,7 +197,7 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Hospital operations AI.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 15 postings'
 - name: Suki
   type: company
@@ -210,8 +210,8 @@
   - health-product-planning
   h1b_lottery_exempt: false
   why: Clinical voice AI; some roles are outside the US.
-  verified: '2026-11-27'
-  verified_result: 'ok: 9 postings'
+  verified: '2026-11-30'
+  verified_result: 'ok: 10 postings'
 - name: Omada Health
   type: company
   system: greenhouse
@@ -224,7 +224,7 @@
   - ux-design
   h1b_lottery_exempt: false
   why: 'Digital health: data, product and design.'
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 27 postings'
 - name: Komodo Health
   type: company
@@ -237,7 +237,7 @@
   - health-product-planning
   h1b_lottery_exempt: false
   why: Healthcare data platform.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 22 postings'
 - name: HealthVerity
   type: company
@@ -250,7 +250,7 @@
   - health-product-planning
   h1b_lottery_exempt: false
   why: Health data exchange.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 18 postings'
 - name: Elation Health
   type: company
@@ -264,7 +264,7 @@
   - ux-design
   h1b_lottery_exempt: false
   why: EHR company; product and design roles.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 17 postings'
 - name: Healthie
   type: company
@@ -278,7 +278,7 @@
   - ux-design
   h1b_lottery_exempt: false
   why: EHR and practice platform.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 12 postings'
 - name: Doximity
   type: company
@@ -292,7 +292,7 @@
   - medical-ai
   h1b_lottery_exempt: false
   why: Clinician network; product and design roles.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 11 postings'
 - name: Click Therapeutics
   type: company
@@ -306,7 +306,7 @@
   - medical-ai
   h1b_lottery_exempt: false
   why: Prescription digital therapeutics, including neurology and psychiatry.
-  verified: '2026-11-27'
+  verified: '2026-11-30'
   verified_result: 'ok: 7 postings'
 - name: Dotmatics
   type: company
@@ -319,11 +319,11 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Science software company; UK and US roles.
-  verified: '2026-11-27'
-  verified_result: 'ok: 42 postings'
+  verified: '2026-11-30'
+  verified_result: 'ok: 43 postings'
 - name: Astera Institute
   type: research_institute
-  system: link_only
+  system: ashby
   slug: astera
   careers_url: https://jobs.ashbyhq.com/astera
   region: US
@@ -333,8 +333,8 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Nonprofit science and engineering incubator in Emeryville; has design roles.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 42 postings'
 - name: Kernel
   type: company
   system: link_only
@@ -344,9 +344,9 @@
   fields:
   - neurotech
   h1b_lottery_exempt: false
-  why: Non-invasive brain measurement; US and UK roles.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  why: Board answers, but its postings describe an AI-agents software company called Kernel, not the brain-measurement company; not confirmed as this employer.
+  verified: '2026-11-30'
+  verified_result: 'link-only: board answers, identity not confirmed'
 - name: BrainCo
   type: company
   system: link_only
@@ -356,12 +356,12 @@
   fields:
   - neurotech
   h1b_lottery_exempt: false
-  why: Brain-computer interface wearables; some roles may be outside the US.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  why: Board answers, but its postings describe an AI company called Brain Co. that builds AI-first organizations, not the brain-computer interface wearables maker; not confirmed as this employer.
+  verified: '2026-11-30'
+  verified_result: 'link-only: board answers, identity not confirmed'
 - name: Cognito Therapeutics
   type: company
-  system: link_only
+  system: ashby
   slug: cognito-therapeutics
   careers_url: https://jobs.ashbyhq.com/cognito-therapeutics
   region: US
@@ -370,11 +370,11 @@
   - academic-neuroscience
   h1b_lottery_exempt: false
   why: Neuromodulation for Alzheimer's; clinical and data roles.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 22 postings'
 - name: Eight Sleep
   type: company
-  system: link_only
+  system: ashby
   slug: eightsleep
   careers_url: https://jobs.ashbyhq.com/eightsleep
   region: US
@@ -384,11 +384,11 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Sleep technology; product, design and data.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 32 postings'
 - name: WHOOP
   type: company
-  system: link_only
+  system: ashby
   slug: whoop
   careers_url: https://jobs.ashbyhq.com/whoop
   region: US
@@ -398,26 +398,26 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Biosignal wearable; data science, product and design.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 107 postings'
 - name: Big Health
   type: company
-  system: link_only
+  system: lever
   slug: bighealth
   careers_url: https://jobs.lever.co/bighealth
-  region: UK
+  region: US
   fields:
   - neurotech
   - health-product-planning
   - ux-design
   h1b_lottery_exempt: false
-  why: Digital CBT for sleep (Sleepio); UK and US.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (lever)'
+  why: Digital CBT for sleep (Sleepio); the four postings on the board today are all remote in the US.
+  verified: '2026-11-30'
+  verified_result: 'ok: 4 postings'
 - name: Viz.ai
   type: company
-  system: link_only
-  slug: viz-ai
+  system: ashby
+  slug: Viz.ai
   careers_url: https://jobs.ashbyhq.com/Viz.ai
   region: US
   fields:
@@ -426,12 +426,12 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Clinical AI for stroke and neurovascular care.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 21 postings'
 - name: Abridge
   type: company
-  system: link_only
-  slug: abridge
+  system: ashby
+  slug: Abridge
   careers_url: https://jobs.ashbyhq.com/Abridge
   region: US
   fields:
@@ -440,11 +440,11 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Clinical documentation AI with EHR integration.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 34 postings'
 - name: OpenEvidence
   type: company
-  system: link_only
+  system: ashby
   slug: openevidence
   careers_url: https://jobs.ashbyhq.com/openevidence
   region: US
@@ -454,11 +454,11 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Medical AI search for clinicians.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 7 postings'
 - name: Ellipsis Health
   type: company
-  system: link_only
+  system: ashby
   slug: ellipsis-health
   careers_url: https://jobs.ashbyhq.com/ellipsis-health
   region: US
@@ -468,11 +468,11 @@
   - health-product-planning
   h1b_lottery_exempt: false
   why: Voice-biomarker clinical AI.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 17 postings'
 - name: Limbic
   type: company
-  system: link_only
+  system: ashby
   slug: limbic
   careers_url: https://jobs.ashbyhq.com/limbic
   region: UK
@@ -482,12 +482,12 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Clinical AI for mental health access, London.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 7 postings'
 - name: Commure
   type: company
-  system: link_only
-  slug: commure
+  system: ashby
+  slug: Commure
   careers_url: https://jobs.ashbyhq.com/Commure
   region: US
   fields:
@@ -496,11 +496,11 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Healthcare AI and EHR integration.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 72 postings'
 - name: Metriport
   type: company
-  system: link_only
+  system: ashby
   slug: metriport
   careers_url: https://jobs.ashbyhq.com/metriport
   region: US
@@ -510,11 +510,11 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Open-source health-data interoperability; has a product design role.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 14 postings'
 - name: Health Gorilla
   type: company
-  system: link_only
+  system: ashby
   slug: healthgorilla
   careers_url: https://jobs.ashbyhq.com/healthgorilla
   region: US
@@ -523,11 +523,11 @@
   - health-product-planning
   h1b_lottery_exempt: false
   why: Clinical data network and interoperability.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 1 postings'
 - name: 1upHealth
   type: company
-  system: link_only
+  system: ashby
   slug: 1uphealth
   careers_url: https://jobs.ashbyhq.com/1uphealth
   region: US
@@ -536,11 +536,11 @@
   - health-product-planning
   h1b_lottery_exempt: false
   why: FHIR interoperability platform.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 1 postings'
 - name: Notable
   type: company
-  system: link_only
+  system: ashby
   slug: notable
   careers_url: https://jobs.ashbyhq.com/notable
   region: US
@@ -550,11 +550,11 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Healthcare workflow AI with EHR integration.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 9 postings'
 - name: Arcadia
   type: company
-  system: link_only
+  system: lever
   slug: arcadia
   careers_url: https://jobs.lever.co/arcadia
   region: US
@@ -564,11 +564,11 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Health data platform.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (lever)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 14 postings'
 - name: Aledade
   type: company
-  system: link_only
+  system: lever
   slug: aledade
   careers_url: https://jobs.lever.co/aledade
   region: US
@@ -578,11 +578,11 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Primary-care data and technology.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (lever)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 48 postings'
 - name: Eko Health
   type: company
-  system: link_only
+  system: lever
   slug: ekohealth
   careers_url: https://jobs.lever.co/ekohealth
   region: US
@@ -592,11 +592,11 @@
   - health-product-planning
   h1b_lottery_exempt: false
   why: Cardiac signal AI stethoscope.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (lever)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 7 postings'
 - name: Cardiosense
   type: company
-  system: link_only
+  system: lever
   slug: cardiosense
   careers_url: https://jobs.lever.co/cardiosense
   region: US
@@ -605,11 +605,11 @@
   - medical-ai
   h1b_lottery_exempt: false
   why: Wearable cardiac biosignal and machine learning.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (lever)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 1 postings'
 - name: Hinge Health
   type: company
-  system: link_only
+  system: ashby
   slug: hinge-health
   careers_url: https://jobs.ashbyhq.com/hinge-health
   region: US
@@ -619,11 +619,11 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Digital musculoskeletal care; sensors, ML, product and design.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 82 postings'
 - name: Headway
   type: company
-  system: link_only
+  system: ashby
   slug: headway
   careers_url: https://jobs.ashbyhq.com/headway
   region: US
@@ -632,11 +632,11 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Health-tech product and design roles.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 87 postings'
 - name: Benchling
   type: company
-  system: link_only
+  system: ashby
   slug: benchling
   careers_url: https://jobs.ashbyhq.com/benchling
   region: US
@@ -646,11 +646,11 @@
   - medical-ai
   h1b_lottery_exempt: false
   why: R&D science software, design-forward.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 61 postings'
 - name: Insitro
   type: company
-  system: link_only
+  system: ashby
   slug: insitro
   careers_url: https://jobs.ashbyhq.com/insitro
   region: US
@@ -659,8 +659,8 @@
   - ux-design
   h1b_lottery_exempt: false
   why: Machine-learning drug discovery.
-  verified: '2026-11-27'
-  verified_result: 'link-only: readable board, adapter pending (ashby)'
+  verified: '2026-11-30'
+  verified_result: 'ok: 12 postings'
 - name: Allen Institute
   type: research_institute
   system: link_only
