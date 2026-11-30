@@ -1,0 +1,11 @@
+# Probe of 2026-11-30, second round: terms and usage rules that the first round cut short.
+
+# Hacker News: site terms, guidelines, FAQ, and the official API's own description
+https://www.ycombinator.com/legal/ | head=600000
+https://news.ycombinator.com/newsfaq.html | head=200000
+https://news.ycombinator.com/newsguidelines.html | head=100000
+https://raw.githubusercontent.com/HackerNews/API/master/README.md | head=200000
+https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=3 | head=60000
+
+# BRIC BioJob: the feed guide page in full
+https://www.ibric.org/bric/guide/rss.do | head=400000
