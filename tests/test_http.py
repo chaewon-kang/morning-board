@@ -370,10 +370,11 @@ def scratch_sources(tmp_path, monkeypatch):
             del sys.modules[name]
 
 
-def test_registry_is_empty_while_no_adapter_exists():
+def test_registry_keys_match_each_modules_system_and_hold_the_three_ats():
     from sources import SYSTEMS
 
-    assert isinstance(SYSTEMS, dict)
+    assert all(key == module.SYSTEM for key, module in SYSTEMS.items())
+    assert {"greenhouse", "lever", "ashby"} <= set(SYSTEMS)
 
 
 def test_loader_keys_found_modules_by_system_and_skips_missing(scratch_sources):

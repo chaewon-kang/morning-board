@@ -34,8 +34,14 @@ def make_employer() -> Employer:
 
 
 employer = make_employer()
-items = parse(BODY, employer)
-first = items[0]
+@pytest.fixture(scope="module")
+def items():
+    return parse(BODY, employer)
+
+
+@pytest.fixture(scope="module")
+def first(items):
+    return items[0]
 
 
 def payload(postings) -> bytes:
@@ -56,11 +62,11 @@ def test_constants():
     assert (ashby.SYSTEM, ashby.KIND, ashby.METHOD) == ("ashby", "job", "api")
 
 
-def test_parses_every_listed_posting():
+def test_parses_every_listed_posting(items):
     assert len(items) == len(POSTINGS) == 5
 
 
-def test_first_item_fields():
+def test_first_item_fields(first):
     p = POSTINGS[0]
     assert (first.title, first.url, first.org) == (p["title"].strip(), p["jobUrl"], employer.name)
     assert first.title == "Senior Biostatistician"
@@ -69,13 +75,13 @@ def test_first_item_fields():
     assert first.kind == "job"
 
 
-def test_identity():
+def test_identity(first):
     assert first.id == "ashby:cognito-therapeutics:55e8b134-ac78-4c9d-955e-972aec9d1e66"
     assert first.source_id == "ashby:cognito-therapeutics"
     assert first.origin == "direct"
 
 
-def test_description_is_plain_text():
+def test_description_is_plain_text(items, first):
     assert first.description_text
     assert "<" not in first.description_text
     assert "&lt;" not in first.description_text
@@ -83,14 +89,14 @@ def test_description_is_plain_text():
     assert all("<" not in i.description_text for i in items)
 
 
-def test_compensation_summary_line_from_the_real_posting():
+def test_compensation_summary_line_from_the_real_posting(items, first):
     pay = items[1]
     assert pay.title.startswith("Senior Vice President, Clinical Operations")
     assert pay.description_text.endswith("\nCompensation: $325K – $390K.")
     assert "Compensation:" not in first.description_text
 
 
-def test_posted_at_is_utc():
+def test_posted_at_is_utc(first):
     assert first.posted_at.utcoffset() == timedelta(0)
     assert first.posted_at.isoformat() == "2026-11-20T14:14:03.338000+00:00"
 
@@ -101,7 +107,7 @@ def test_posted_at_none_when_missing_or_unusable():
     assert one(publishedAt=12345).posted_at is None
 
 
-def test_raw_tags_in_order():
+def test_raw_tags_in_order(first):
     assert first.raw_tags == ("Clinical", "Clinical", "FullTime", "Remote")
 
 
@@ -110,15 +116,15 @@ def test_raw_tags_skip_empty_values():
     assert got.raw_tags == ("Contract", "Hybrid")
 
 
-def test_secondary_locations_joined():
+def test_secondary_locations_joined(items):
     assert items[2].location_raw == "Cambridge, MA - Hybrid; United States - Remote"
 
 
-def test_country_name_from_address_appended_when_not_in_text():
+def test_country_name_from_address_appended_when_not_in_text(items):
     assert items[1].location_raw == "Cambridge, MA - Hybrid, United States"
 
 
-def test_country_name_not_appended_when_already_named():
+def test_country_name_not_appended_when_already_named(first):
     assert first.location_raw == "United States - Remote"
     got = one(location="Toronto, Canada", address={"postalAddress": {"addressCountry": "canada"}})
     assert got.location_raw == "Toronto, Canada"
@@ -183,7 +189,7 @@ def test_only_unlisted_postings_is_empty_success():
     assert parse(payload([posting(isListed=False)]), employer) == []
 
 
-def test_parse_does_not_classify():
+def test_parse_does_not_classify(first):
     assert (first.region, first.remote, first.sponsorship, first.paid) == ("UNKNOWN", "unknown", "unknown", "unknown")
 
 
@@ -229,13 +235,13 @@ def test_unusable_postings_beside_unlisted_ones_still_raise():
         parse(payload([posting(isListed=False), {"id": "2", "title": "No link"}]), employer)
 
 
-def test_id_survives_title_edit():
+def test_id_survives_title_edit(first):
     retitled = dict(POSTINGS[0], title="Principal Biostatistician")
     got = parse(payload([retitled]), employer)[0]
     assert got.id == first.id and got.title != first.title
 
 
-def test_fetch_requests_the_board_url(tmp_path):
+def test_fetch_requests_the_board_url(tmp_path, items):
     seen = []
 
     def handler(request: httpx.Request) -> httpx.Response:

@@ -131,7 +131,7 @@ def test_nfd_text_matches_nfc_pattern(item):
 
 
 def test_regex_pattern(item):
-    m = score_item(item("Neuroscience Technician"), field_including("re:neuro\w*"), NOW)
+    m = score_item(item("Neuroscience Technician"), field_including(r"re:neuro\w*"), NOW)
     assert m is not None
     assert m.why == ("neuroscience",)
 
@@ -148,7 +148,7 @@ def test_why_literal_as_written_in_include_order(item):
 
 
 def test_why_has_no_duplicates(item):
-    f = make_field(include=("re:key\w*", "re:KEY\w*"))
+    f = make_field(include=(r"re:key\w*", r"re:KEY\w*"))
     m = score_item(item("Keyword"), f, NOW)
     assert m.why == ("keyword",)
 
@@ -171,9 +171,15 @@ def test_sources_restrict_eligibility(item):
 
 
 def test_match_all_best_first_and_only_matches(item):
-    items = [item("Keyword", id="a"), item("Nothing", id="b"), item("Keyword", id="c", kind="news")]
+    items = [
+        item("Keyword", id="a"),
+        item("Nothing", id="b"),
+        item("Keyword", id="c", kind="news"),
+        item("Unrelated", id="d"),
+    ]
     result = match_all(items, [make_field(slug="one"), make_field(include=("nothing",), slug="two")], NOW)
     assert set(result) == {"a", "b", "c"}
+    assert "d" not in result
     assert [m.field for m in result["a"]] == ["one"]
     assert [m.field for m in result["b"]] == ["two"]
 

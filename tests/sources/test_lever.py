@@ -33,8 +33,14 @@ def make_employer() -> Employer:
 
 
 employer = make_employer()
-items = parse(BODY, employer)
-first = items[0]
+@pytest.fixture(scope="module")
+def items():
+    return parse(BODY, employer)
+
+
+@pytest.fixture(scope="module")
+def first(items):
+    return items[0]
 
 
 def payload(postings) -> bytes:
@@ -55,11 +61,11 @@ def test_constants():
     assert (lever.SYSTEM, lever.KIND, lever.METHOD) == ("lever", "job", "api")
 
 
-def test_parses_every_listed_posting():
+def test_parses_every_listed_posting(items):
     assert len(items) == len(POSTINGS) == 5
 
 
-def test_first_item_fields():
+def test_first_item_fields(first):
     p = POSTINGS[0]
     assert (first.title, first.url, first.org) == (p["text"], p["hostedUrl"], employer.name)
     assert first.title == "General Interest Application - Marketing"
@@ -68,13 +74,13 @@ def test_first_item_fields():
     assert first.kind == "job"
 
 
-def test_identity():
+def test_identity(first):
     assert first.id == "lever:ekohealth:555c041d-4849-4565-9fde-77b2de4601b7"
     assert first.source_id == "lever:ekohealth"
     assert first.origin == "direct"
 
 
-def test_description_is_plain_text():
+def test_description_is_plain_text(first):
     assert first.description_text
     assert "<" not in first.description_text
     assert "&lt;" not in first.description_text
@@ -83,7 +89,7 @@ def test_description_is_plain_text():
     assert "Benefits and Perks We Offer:" in first.description_text
 
 
-def test_posted_at_is_utc_from_milliseconds():
+def test_posted_at_is_utc_from_milliseconds(first):
     assert first.posted_at.utcoffset() == timedelta(0)
     assert first.posted_at.isoformat() == "2026-10-09T08:35:41.440000+00:00"
 
@@ -95,7 +101,7 @@ def test_posted_at_none_when_missing_or_unusable():
     assert one(createdAt=10**30).posted_at is None
 
 
-def test_raw_tags_in_order():
+def test_raw_tags_in_order(first):
     assert first.raw_tags == ("General Interest", "General Interest Applications", "Full Time", "hybrid")
 
 
@@ -166,7 +172,7 @@ def test_html_used_when_plain_form_missing():
     assert "<" not in got.description_text
 
 
-def test_parse_does_not_classify():
+def test_parse_does_not_classify(first):
     assert (first.region, first.remote, first.sponsorship, first.paid) == ("UNKNOWN", "unknown", "unknown", "unknown")
 
 
@@ -206,13 +212,13 @@ def test_all_postings_unusable_raises():
         parse(payload([{"id": "2", "text": "No link"}, {"name": "reshaped"}, "junk"]), employer)
 
 
-def test_id_survives_title_edit():
+def test_id_survives_title_edit(first):
     retitled = dict(POSTINGS[0], text="Senior Marketing Application")
     got = parse(payload([retitled]), employer)[0]
     assert got.id == first.id and got.title != first.title
 
 
-def test_fetch_requests_the_board_url(tmp_path):
+def test_fetch_requests_the_board_url(tmp_path, items):
     seen = []
 
     def handler(request: httpx.Request) -> httpx.Response:
