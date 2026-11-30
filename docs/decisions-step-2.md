@@ -7,7 +7,7 @@ The last section lists the small defects that are still open. The whole-project 
 ## Sources and the bar
 
 1. **Step 2 builds what clearly passes the bar and no more.** The bar is the one in QUESTIONS.md Q23. Built: the board model and a feed reader, with NeuroStars as the first board, and eight more employers. Not built: Hacker News, de-duplication, and the UK feeds (entries 2 to 4). *Why:* after the probe, only NeuroStars passed. *Cost if wrong:* step 2 added little breadth. The big gains (Workday, a 사람인 key, Hacker News) are the user's decisions, and they are put to the user in STATUS.md.
-2. **Hacker News stays link-only.** The site's Terms of Use ban robots and data gathering and do not say the official API is exempt. Unclear terms mean link, not read. Scraping its pages is rejected outright, because the Terms forbid it in words. *Why:* the bar; the reading is in SOURCES.md. *Cost if wrong:* the most visa-explicit source found is left out. The official API is the one route the user could allow. It would need a cache of comment ids so a daily run makes only a few requests (one cold read is about 300 to 400).
+2. **Hacker News stays link-only.** Scraping its pages is rejected outright. The reasoning and the quoted terms are in SOURCES.md ("Probe verdicts") and QUESTIONS.md Q30. *Cost if wrong:* the most visa-explicit source found is left out. The official API is the one route the user could allow; it would need a cache of comment ids so a daily run makes only a few requests (one cold read is about 300 to 400).
 3. **Task 5, de-duplication of a board posting against a direct one, is not built.** The only board read carries no employer names, so there is nothing to compare. It returns when a board that names employers is added. *Cost if wrong:* if such a board is added without it, one job can appear twice. The plan carries the note.
 4. **Task 6, the UK feeds, is not built; the six universities are links.** Their terms were not read and the visible postings fit the fields poorly. jobs.ac.uk gave no feed at all that day. *Cost if wrong:* fewer UK academic postings. The plan carries the note.
 
@@ -19,7 +19,7 @@ The last section lists the small defects that are still open. The whole-project 
 
 ## Labels and quotations
 
-8. **No fifth round of pattern tightening.** Four rounds of rules that read free text were each broken by a reviewer's new sentences. The fault is structural: a yes or no inferred from prose cannot be made safe by listing patterns. *Cost:* none, once entry 9 replaced the rules.
+8. **No fifth round of pattern tightening.** Four rounds of rules that read free text were each broken by a reviewer's new sentences. The fault is structural: a yes or no inferred from prose cannot be made safe by listing patterns. *Cost:* the labels published at the time kept their known weak spots (some paid, remote and "no sponsorship" labels may have been unsupported) until the approach changed. Entry 9 ended that.
 9. **The board quotes a posting instead of judging it.** The user was asked and had not answered when the other tasks were done, so this went ahead as an interim, reversible decision. Visa: at most two of the posting's own sentences, never a yes or no. Pay: the employer's own pay field, or a line under a pay heading. Remote: the hiring system's setting and the location line only. The sponsorship score penalty and the "hide no sponsorship" filter are gone, and "mentions visas only" is new. *Cost if wrong:* a filter the brief asked for is gone, cards are a line or two longer, and pay in running prose is not shown. A limit in the sentence after an offer ("We sponsor visas. However, not for this role.") is not quoted with the offer, since a quotation is one sentence. QUESTIONS.md Q28 has the user-facing text.
 10. **The bare word "CPT" is no longer a visa word.** On a health board it is mostly a billing code: four of 43 quoted cards had only billing sentences. "Curricular practical training" replaced it, and a student's "OPT/CPT" is still caught by OPT. *Cost if wrong:* a posting that says only "CPT" and nothing else about visas loses its quote.
 11. **A stray quote from "executive sponsors" next to "work" is accepted.** It happens about once per run, and the reader can see it is irrelevant. *Cost if wrong:* an occasional irrelevant line on a card. No further rule-tuning.
@@ -35,11 +35,9 @@ The last section lists the small defects that are still open. The whole-project 
 
 ## Process
 
-18. **Work continued in place on the branch `step-1`, with one writer in the tree at a time.** Reviews overlapped the next task, so a fix for task N landed after task N+1's commits, as in step 1. *Cost:* a fix landing on top of a later commit.
-19. **Only the coordinating session pushes**, to `main` and to probe branches. Workers never push. *Why:* a push is outward-facing. *Cost:* a little waiting.
-20. **Commits use the repository's own no-reply identity,** as in step 1, and each commit's trailer names the assistant that wrote it. *Cost:* none.
-21. **Tests run as `uv run python -m pytest` and a Node test glob, together as `npm test`; there is no `__init__.py` under `tests/`.** *Cost:* none; the hosted checks would show a problem.
-22. **When the user has not answered a question that changes what the page shows, go ahead with the interim decision that is easiest to reverse, and record it in QUESTIONS.md.** That is how entry 9 was settled. *Cost:* the user may find the page changed before being asked again.
+18. **Only the session that leads the work pushes**, to `main` and to probe branches. Workers never push. *Why:* a push is outward-facing. *Cost:* a little waiting.
+19. **How the first session coordinated its work.** Work continued in place on the branch `step-1`, one writer in the tree at a time, with reviews overlapping the next task, so a fix could land on top of a later commit. Commits use the repository's no-reply identity with the writing assistant named in the trailer, as in step 1. Tests run as `uv run python -m pytest` and a Node test glob, together as `npm test`, with no `__init__.py` under `tests/`. *Cost:* none beyond the late fixes.
+20. **The question about labels (entry 9) was put to the user, and the work went ahead on option A in the meantime.** That is the rule in HANDOVER.md: decide, record, proceed, unless the step is irreversible or outward-facing. *Cost:* the user may find the page changed; QUESTIONS.md Q28 records it and the user may reverse it.
 
 ## Small findings still open
 
@@ -67,6 +65,8 @@ Each was found in a review of one task and left open on purpose. Each was checke
 - Faculty's `fields` list rests on a claim that is not recorded as checked; so do the `why` lines of Coupang ("mostly engineering, product and design") and Ai2 ("roles in Seattle") (`config/employers.yaml`).
 
 **Quotations, places and matching (Task 10)**
+- The word "global" in the location line becomes `remote_global` whenever the one arrangement found is remote. It happens only when the provider says Remote (or the location names remote) and the location also holds "global": `classify_remote("Global Health Center, Boston", "Workplace type: Remote.
+...")` gives `remote_global`. With no remote setting the same location gives `unknown`. Checked on 2026-11-30 (`morning_board/classify.py`, `_WORLDWIDE`).
 - A place such as "Victoria, CA", "Guelph, CA" or "Hybrid (Toronto, CA; Boston, MA)" is read as the US (`morning_board/classify.py`, `config/regions.yaml`; checked on 2026-11-30).
 - The employer's pay field is passed to the matcher in the description text as a last line starting "Pay (from the employer's pay field): ". The line also feeds keyword matching, and a Greenhouse or feed description whose own last line imitates it would be quoted as the employer's pay field. It should be a separate attribute of the item (`sources/ashby.py`, `sources/lever.py`, `morning_board/text.py`, `morning_board/classify.py`).
 - A limit stated in the next sentence is not quoted with its offer. This is inherent in quoting sentences; it is stated in QUESTIONS.md Q28.

@@ -199,7 +199,7 @@ Done as part of Task 0 (label rules hardening).
 - [x] `SOURCES.md` holds the probe verdicts per source, with the robots and terms evidence. `docs/decisions-step-2.md` gathers the rulings of step 2 and the small findings still open. `QUESTIONS.md` Q29 to Q32 say which boards were accepted and refused, why Hacker News is link-only, why Tasks 5 and 6 were not built, and what 사람인 and USAJOBS need. (The Hacker News `VISA` convention was never built, so it is not a decision; Q30 says what it would be.)
 - [x] `STATUS.md` is rewritten for a new session, with the exact steps to request a 사람인 key and a USAJOBS key. `docs/HANDOVER.md` is complete for another computer or another Claude account. `JOURNAL.md` has a dated entry.
 - [x] Checks and Daily board succeeded on GitHub for the published commit `66fdcd0` (read from the public API on 2026-11-30), and the published `meta.json` shows the NeuroStars row `ok` with 17 items.
-- [ ] After the records are pushed, confirm Checks and Daily board again for that commit.
+- [x] After the records were pushed, Checks and Daily board were confirmed again: both succeeded for `9e4d62e` (public API, 2026-11-30).
 
 ## Step 2 acceptance
 
