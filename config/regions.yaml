@@ -102,6 +102,10 @@ regions:
        WI, WY, DC, "D.C.", PR]
     cities:
       - new york city
+      - nyc
+      - sacramento
+      - sf bay area
+      - san francisco bay area
       - boston
       - san francisco
       - san jose
@@ -212,6 +216,18 @@ regions:
   OTHER:
     names:
       - north korea
+      - malta
+      - cyprus
+      - belarus
+      - moldova
+      - albania
+      - bosnia and herzegovina
+      - north macedonia
+      - montenegro
+      - kosovo
+      - liechtenstein
+      - monaco
+      - andorra
       - ireland
       - france
       - germany
@@ -363,32 +379,33 @@ regions:
       - 베이징
       - 상하이
 
-# Names that mean different places in different listed countries, or that are
-# both a US state and a country. They resolve only through the employer's
-# region (the prior); otherwise the place stays unknown.
+# Names that mean different places in different countries, or that are both a
+# US state and a country, each with the listed regions it could mean. They
+# resolve only through the employer's region (the prior), and only when the
+# prior is one of the candidates; otherwise the place stays unknown.
 ambiguous:
-  - london
-  - cambridge
-  - birmingham
-  - manchester
-  - oxford
-  - durham
-  - bristol
-  - newcastle
-  - reading
-  - rochester
-  - georgia
-  - dublin
-  - melbourne
-  - perth
-  - victoria
-  - hamilton
-  - kingston
-  - richmond
-  - columbia
-  - waterloo
-  - santiago
-  - valencia
+  london: [UK, CA]
+  cambridge: [UK, US]
+  birmingham: [UK, US]
+  manchester: [UK, US]
+  oxford: [UK, US]
+  durham: [UK, US]
+  bristol: [UK, US]
+  newcastle: [UK, OTHER]
+  reading: [UK, US]
+  rochester: [UK, US]
+  georgia: [US, OTHER]
+  dublin: [OTHER, US]
+  melbourne: [OTHER, US]
+  perth: [OTHER, UK]
+  victoria: [CA, OTHER]
+  hamilton: [CA, OTHER, US]
+  kingston: [CA, OTHER, US]
+  richmond: [US, CA, UK]
+  columbia: [US, OTHER]
+  waterloo: [CA, US, OTHER]
+  santiago: [OTHER]
+  valencia: [OTHER, US]
 
 # Wording that means "anywhere in the world". Regular expressions on casefolded
 # text. Applies only when no place at all is named, so "anywhere in the US" is

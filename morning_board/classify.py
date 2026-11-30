@@ -97,14 +97,19 @@ def _load_regions(path: Path):
             if abbreviations.get(a, region) != region:
                 raise ConfigError(f"{where}: abbreviation {a!r} is listed twice with different meanings")
             abbreviations[a] = region
-    for t in _strings(data, "ambiguous", where):
-        add(t, ("", "ambiguous"))
+    ambiguous = data.get("ambiguous")
+    if not isinstance(ambiguous, dict):
+        raise ConfigError(f"{where}: 'ambiguous' must map each name to its candidate regions")
+    for t, candidates in ambiguous.items():
+        if not (isinstance(candidates, list) and candidates and set(candidates) <= set(_REGION_KEYS)):
+            raise ConfigError(f"{where}: ambiguous {t!r} needs a list of regions from {_REGION_KEYS}")
+        add(str(t), (tuple(candidates), "ambiguous"))
     abbr_alt = "|".join(re.escape(a) for a in sorted(abbreviations, key=len, reverse=True))
     # An abbreviation counts after a comma, dash, bracket or "Remote"/"in the", and only
     # when it ends the place ("ON SITE" is not Ontario).
     abbreviation_re = re.compile(
         rf"(?:^|[,(\-–—]\s*|(?i:\b(?:remote|in the|in|within the|within|across the|across))\s+)({abbr_alt})"
-        r"(?=\s*(?:$|[,;)\-–—.(\d])|\s+(?i:only)\b)"
+        r"(?=\s*(?:$|[,;)\-–—.(\d])|\s+(?i:only)\b|\s+(?:office|Office|HQ|hq|headquarters|Headquarters)\b)"
     )
     return terms, _term_regex(terms), abbreviations, abbreviation_re, _patterns(data, "worldwide", where)
 
@@ -145,12 +150,20 @@ _SEGMENT_SPLIT = re.compile(r"\s*(?:[;/|&]|\band\b|\bor\b)\s*|(?<!,)\s+OR\s+")
 _SPACES = re.compile(r"\s+")
 
 
-def _segment_hits(segment: str, rules: Rules) -> tuple[set[str], bool]:
-    """Regions named by one place. An explicit name or abbreviation beats a
-    bare city; a name that exists in several countries only flags ambiguity."""
+# Words that name no place. A location made only of these (or empty) says
+# nothing, so the employer's region may stand in for it.
+_GENERIC = re.compile(
+    r"\b(?:remote|hybrid|on-?site|on site|in-?office|in office|office|headquarters|hq"
+    r"|multiple locations|various locations|flexible|tbd)\b|n/a"
+)
+
+
+def _segment_hits(segment: str, rules: Rules) -> tuple[set[str], set[str]]:
+    """Regions named by one place, and the candidate regions of any ambiguous
+    name. An explicit name or abbreviation beats a bare city."""
     strong: set[str] = set()
     weak: set[str] = set()
-    ambiguous = False
+    ambiguous: set[str] = set()
     for m in rules.term_re.finditer(norm(segment)):
         region, kind = rules.terms[m.group(0)]
         if kind == _STRONG:
@@ -158,37 +171,40 @@ def _segment_hits(segment: str, rules: Rules) -> tuple[set[str], bool]:
         elif kind == _WEAK:
             weak.add(region)
         else:
-            ambiguous = True
+            ambiguous |= set(region)
     for m in rules.abbreviation_re.finditer(segment):
         strong.add(rules.abbreviations[m.group(1)])
     if strong:
-        return strong, False
+        return strong, set()
     if weak:
-        return weak, False
+        return weak, set()
     return set(), ambiguous
 
 
 def classify_region(location_raw: str, prior: str | None, rules: Rules) -> tuple[str, tuple[str, ...]]:
     """(region, eligible_regions). One listed place gives that region; several
     give UNKNOWN with the sorted candidates; an unlisted country gives OTHER;
-    nothing resolvable gives the prior, else UNKNOWN."""
+    an empty or purely generic location ("Remote", "Hybrid") gives the prior;
+    an ambiguous name takes the prior only if it is one of its candidates;
+    any other unrecognised place is UNKNOWN, whatever the prior."""
     if prior == "UNKNOWN":
         prior = None
     text = _SPACES.sub(" ", unicodedata.normalize("NFC", location_raw)).strip()
     found: set[str] = set()
-    ambiguous = False
+    candidates: set[str] = set()
     for segment in filter(None, _SEGMENT_SPLIT.split(text)):
         regions, amb = _segment_hits(segment, rules)
         found |= regions
-        ambiguous = ambiguous or amb
-    if not found and not ambiguous and any(p.search(norm(text)) for p in rules.worldwide):
+        candidates |= amb
+    if not found and not candidates and any(p.search(norm(text)) for p in rules.worldwide):
         return "GLOBAL", ("GLOBAL",)
-    if ambiguous:
-        if prior is None:
+    if candidates:
+        if prior not in candidates:
             return "UNKNOWN", tuple(sorted(found))
         found.add(prior)
     if not found:
-        return (prior, (prior,)) if prior else ("UNKNOWN", ())
+        generic_only = not re.search(r"\w", _GENERIC.sub(" ", norm(text)))
+        return (prior, (prior,)) if prior and generic_only else ("UNKNOWN", ())
     if len(found) == 1:
         (only,) = found
         return only, (only,)
