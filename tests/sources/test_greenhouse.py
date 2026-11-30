@@ -104,7 +104,8 @@ def test_missing_location_is_empty_string():
 
 
 def test_parse_does_not_classify(first):
-    assert (first.region, first.remote, first.sponsorship, first.paid) == ("UNKNOWN", "unknown", "unknown", "unknown")
+    assert (first.region, first.remote, first.visa_quotes, first.paid, first.pay_quote) == (
+        "UNKNOWN", "unknown", (), "unknown", "")
 
 
 def test_not_json_raises():

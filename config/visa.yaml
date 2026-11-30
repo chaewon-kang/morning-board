@@ -1,95 +1,50 @@
-# Visa and pay vocabulary. Regular expressions, matched on casefolded text with
-# straight apostrophes, one sentence at a time.
-#
-# Rule of the board: never label on a guess. "yes" needs an explicit statement
-# that visas are sponsored; wording that only suggests it counts for nothing.
+# Visa vocabulary. The board quotes what a posting says about visas and never
+# concludes anything from it (QUESTIONS.md Q28). Regular expressions, matched
+# case-insensitively on one sentence as written; (?-i:...) marks a part that
+# must match its case.
 
-# Explicit statements that sponsorship is offered. A sentence that also holds a
-# negator (below) is ignored, so a hedged sentence cannot make a "yes".
-positive:
-  - visa sponsorship (?:is |are )?(?:available|provided|offered)
-  - sponsorship (?:is |are )?(?:available|provided|offered)
-  - (?:h-?1b|work|employment) visa sponsorship (?:is |are )?(?:available|provided|offered)
-  - \bwe (?:do |will |can |are able to |are happy to |are willing to )?sponsor\b
-  - \bwill sponsor\b
-  - \b(?:provide|provides|offer|offers) (?:h-?1b |work |employment )?visa sponsorship
-
-# A positive sentence counts only if it also names visas or work authorization,
-# so "we sponsor a seminar series" or "sponsorship available for conference
-# attendees" never makes a "yes".
-positive_context:
+# A sentence with one of these is quoted, whatever it says.
+quote_terms:
   - \bvisas?\b
-  - \bh-?1-?b\b
+  - \bh[- ]?1-?b\b
   - \bj-?1\b
-  - \bwork authori[sz]ation\b
+  - (?-i:\bOPT\b)(?![- ]?(?i:out|in)\b)
+  - (?-i:\bCPT\b)
+  - (?-i:\bTN-?1\b)|(?-i:\bTN)[ -](?:visas?|status|nonimmigrant|professional|classification)\b
+  - \be-3\b
+  - \bo-1\b
+  - \bgreen ?cards?\b
   - \bwork permits?\b
+  - \bwork authori[sz]ation\b
+  - \bauthori[sz]ed to work\b
+  - \bright to work\b
   - \bimmigration\b
-  - \bemployment (?:visa|sponsorship|authori[sz]ation)
+  - 비자
+  - 스폰서
 
-negators:
-  - \bnot\b
-  - \bno\b
-  - n't
-  - \bnever\b
-  - \bunable\b
-  - \bcannot\b
-  - \bunless\b
-  - \bexcept\b
-  - \bwithout\b
-  - \bonly\b
-  - \bexcluding\b
-  - \bdepending\b
-  - \bsubject to\b
-  - \bmay\b
-  - \bmight\b
-  - \bcase by case\b
-  - \bunfortunately\b
+# "Sponsor" in any form counts only when its sentence also has one of
+# quote_terms or one of these ("We sponsor a seminar series" is not quoted).
+quote_context:
+  - \bemployment\b
+  - \bwork\b
+  - \brelocation\b
 
-# Explicit statements that sponsorship is not offered or work authorization
-# is required without it.
-negative:
-  - \b(?:unable|not able|cannot|can ?not|can't|will not|won't|do not|does not|don't|doesn't|are not able|is not able)\s+(?:to\s+)?(?:\w+\s+){0,2}?sponsor
-  - \bnot\s+(?:eligible|available|offered|provided|possible)\s+for\s+(?:[\w-]+\s+){0,3}?sponsorship
-  - \bsponsorship:?\s+(?:(?:is|are)\s+)?(?:not\s+(?:available|offered|provided|possible)|unavailable)
-  - \b(?:requir|need)\w*\s+(?:[\w-]+\s+){0,2}?sponsorship\b.{0,40}?\b(?:need not apply|should not apply|will not be considered|cannot be considered|not be considered)
-  - \bno\s+(?:[\w-]+\s+){0,2}?sponsorship
-  - \b(?:do|does) not (?:now |currently )?(?:or in the future )?require\s+(?:[\w-]+\s+){0,3}?sponsorship
-  - \b(?:authorized|eligible|permitted|legally entitled) to work\b.{0,80}?\bwithout\b.{0,40}?\bsponsorship
-  - \bwithout\s+(?:the need for\s+|needing\s+|requiring\s+)?(?:visa\s+|employer\s+|current or future\s+)*sponsorship
-  - \b(?:u\.?s\.?|us) citizens? (?:or|and) (?:u\.?s\.? )?(?:lawful )?permanent residents? only
-  - \bmust be an? (?:u\.?s\.? )?citizen\b
+# Equal-opportunity and E-Verify boilerplate is never quoted, even when it
+# names immigration status or work authorization.
+quote_skip:
+  - \bregardless of\b
+  - \bwithout regard to\b
+  - \bequal opportunity\b
+  - \bprotected characteristic
+  - \bprotected class
+  - \bprotected by law\b
+  - \be-verify\b
+  - discriminat
 
-# Question-and-answer lists ("Do you offer visa support? Yes."). A "Yes" is an
-# offer only after a question in exactly one of these shapes, matched
-# case-sensitively on the question as written: "Do you", "Do we" or
-# "Does <Name>" (one to four capitalized words), the verb "offer" or
-# "provide", an object that names visa sponsorship or visa support, and no
-# "you" or "your" after the verb; or a bare "Visa sponsorship?" or "Visa
-# support?". Nothing else is: "Does your current employer sponsor your visa?
-# Yes" is the applicant's answer, not the employer's offer.
-qa_questions:
-  - '^(?:Do you|Do we|Does (?!Your?\b)[A-Z][\w&.''-]*(?: (?!Your?\b)[A-Z][\w&.''-]*){0,3}) (?:offer|provide) (?!.*\b(?i:you|your)\b).*\b(?i:visa (?:sponsorship|support))\b'
-  - '^(?i:visa (?:sponsorship|support))$'
-
-# A "No" answer is a denial when its question names visa sponsorship or
-# support (qa_topic) and is not one the applicant answers about themselves
-# (qa_excluded). Matched on the casefolded question.
-qa_topic:
-  - \bvisa (?:sponsorship|support)\b
-  - \bsponsor\w*\s+(?:[\w-]+\s+){0,2}visas?\b
-  - \bsupport\w*\s+(?:[\w-]+\s+){0,2}visas?\b
-
-qa_excluded:
-  - \b(?:require|requires|required|need|needs|needed)\b
-  - \b(?:will|would|can|could|are|have|did) you\b
-  - \bauthori[sz]ed\b
-  - \beligible\b
-  - \byour\b
-  - \b(?:want|wants|seek|seeks|plan|plans|wish|important|must)\b
-
-# Visa types. Names are what the board shows. Patterns run on the original
-# text; set case_sensitive for words that are also ordinary words or a
-# state abbreviation. TN counts only with visa wording, OPT only in capitals.
+# Visa types named anywhere in the text, shown when no sentence is quoted.
+# Patterns run on the original text; set case_sensitive for words that are
+# also ordinary words or a state abbreviation. TN counts only with visa
+# wording, OPT only in capitals.
 visa_types:
   - name: H-1B
     pattern: \bh[- ]?1-?b\b

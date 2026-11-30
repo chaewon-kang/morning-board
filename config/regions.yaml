@@ -4,7 +4,8 @@
 # names:         countries, states, provinces, nations. An explicit name beats a city.
 # abbreviations: matched case-sensitively, and only after a comma, dash,
 #                bracket or "Remote" (so "ON" or "OR" in running text is ignored).
-#                A bare "CA" is California; Canada is the word, or a province.
+#                "CA" after a US city is California; a city of Canada before it,
+#                or the word Canada or a province, is Canada (see code_cities).
 # cities:        used only when no name or abbreviation is present.
 # A term may appear under one region only (the loader refuses duplicates).
 
@@ -414,13 +415,16 @@ ambiguous:
 # A city is listed only if no well-known place of that name lies in the
 # colliding state or province. Matched on the casefolded city. A city under
 # `either` could be either place ("London, CA": Ontario or California), so the
-# place stays unknown with both regions eligible.
+# place stays unknown with both regions eligible; so does the bare code when
+# alone_is_either is set. An arrangement word before or after the place
+# ("Toronto, CA - Hybrid", "Remote (Toronto, CA)") is set aside first.
 code_cities:
   CA:
     region: CA
     cities: [toronto, vancouver, montreal, montréal, ottawa, calgary, edmonton, winnipeg, halifax, mississauga,
              kitchener, burnaby, markham, saskatoon, quebec city]
-    either: [london]
+    either: [london, waterloo]
+    alone_is_either: true  # a bare "CA" with no city ("Remote, CA") may be Canada or California
   IL:
     region: OTHER
     cities: [tel aviv, tel aviv-yafo, jerusalem, haifa, herzliya, ramat gan, petah tikva, rehovot, beersheba]

@@ -2,6 +2,7 @@
 
 import json
 
+from morning_board.classify import PAY_FIELD
 from morning_board.http import PoliteHttp
 from morning_board.models import Employer, Item
 from morning_board.text import html_to_text
@@ -34,7 +35,7 @@ def _description(posting: dict, workplace: str) -> str:
     pay = posting.get("compensation")
     summary = as_text(pay.get("compensationTierSummary") if isinstance(pay, dict) else None).strip()
     if summary:
-        parts.append(f"Compensation: {summary}.")
+        parts.append(PAY_FIELD + " ".join(summary.split()))
     return "\n".join(p for p in parts if p)
 
 

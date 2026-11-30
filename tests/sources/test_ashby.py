@@ -92,8 +92,8 @@ def test_description_is_plain_text(items, first):
 def test_compensation_summary_line_from_the_real_posting(items, first):
     pay = items[1]
     assert pay.title.startswith("Senior Vice President, Clinical Operations")
-    assert pay.description_text.endswith("\nCompensation: $325K – $390K.")
-    assert "Compensation:" not in first.description_text
+    assert pay.description_text.endswith("\nPay (from the employer's pay field): $325K – $390K")
+    assert "Pay (from" not in first.description_text
 
 
 def test_posted_at_is_utc(first):
@@ -165,7 +165,7 @@ def test_description_assembly_order():
         descriptionPlain="Plain body",
         compensation={"compensationTierSummary": "$100K"},
     )
-    assert got.description_text == "Workplace type: Hybrid.\nPlain body\nCompensation: $100K."
+    assert got.description_text == "Workplace type: Hybrid.\nPlain body\nPay (from the employer's pay field): $100K"
 
 
 def test_html_used_when_plain_form_missing():
@@ -190,7 +190,8 @@ def test_only_unlisted_postings_is_empty_success():
 
 
 def test_parse_does_not_classify(first):
-    assert (first.region, first.remote, first.sponsorship, first.paid) == ("UNKNOWN", "unknown", "unknown", "unknown")
+    assert (first.region, first.remote, first.visa_quotes, first.paid, first.pay_quote) == (
+        "UNKNOWN", "unknown", (), "unknown", "")
 
 
 def test_not_json_raises():

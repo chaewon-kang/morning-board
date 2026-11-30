@@ -131,6 +131,14 @@ def test_an_answer_that_is_not_a_feed_is_a_failure(body):
         parse(body, BOARD)
 
 
+def test_a_body_that_is_a_local_path_is_never_opened(tmp_path):
+    # A real feed on disk; an answer whose bytes are exactly its path must not be read from it.
+    local = tmp_path / "local.xml"
+    local.write_bytes(rss(entry(title="From disk")))
+    with pytest.raises(SourceParseError):
+        parse(str(local).encode(), BOARD)
+
+
 def test_atom_is_read_too():
     body = (b'<feed xmlns="http://www.w3.org/2005/Atom"><title>t</title><entry><id>tag:x,1</id>'
             b'<title>Atom job</title><link href="https://e.org/a"/><updated>2026-11-01T10:00:00+09:00</updated>'

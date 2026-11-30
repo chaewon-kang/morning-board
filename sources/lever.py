@@ -3,6 +3,7 @@
 import json
 from datetime import datetime, timezone
 
+from morning_board.classify import PAY_FIELD
 from morning_board.http import PoliteHttp
 from morning_board.models import Employer, Item
 from morning_board.text import html_to_text
@@ -47,7 +48,9 @@ def _description(posting: dict, workplace: str) -> str:
             parts.append(as_text(entry.get("text")).strip())
             parts.append(html_to_text(as_text(entry.get("content"))))
     parts.append(_plain(posting, "additionalPlain", "additional"))
-    parts.append(html_to_text(as_text(posting.get("salaryDescription"))))
+    salary = " ".join(html_to_text(as_text(posting.get("salaryDescription"))).split())
+    if salary:
+        parts.append(PAY_FIELD + salary)
     return "\n".join(p for p in parts if p)
 
 

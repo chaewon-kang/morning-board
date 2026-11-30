@@ -1,120 +1,216 @@
-# Sentences used by reviewers to break the label rules. Every future change to
-# a classifier must keep this table green. Strings are YAML double-quoted, so
-# "\n" is a line break. A false "yes", "paid" or remote value is the mistake
-# this table exists to prevent; "unknown" is an honest answer.
+# Sentences used by reviewers to break the label rules, kept as an extraction
+# corpus. Since 2026-11-30 the board quotes what a posting says about visas and
+# pay instead of judging it (QUESTIONS.md Q28), so each entry now says what is
+# quoted, never what is concluded. Strings are YAML double-quoted, so "\n" is a
+# line break.
+#
+# visa:   quoted is true when the sentence (for a multi-line entry, at least one
+#         of its lines) is quoted on the card: any sentence about visas,
+#         whatever it says. Equal-opportunity and E-Verify boilerplate is not.
+# pay:    pay_quote is the exact quotation of stated pay, or "" (only the
+#         employer's own pay field or a tight pay line is quoted); paid is
+#         "no" only for a plain statement that the role itself is unpaid.
+# remote: the provider's workplace setting and the location line decide;
+#         the description never does.
+# region: the place named by the location line.
 
-sponsorship:
-  # Applicant-side or third-party questions.
-  - {text: "Does your current employer sponsor your visa? Yes", expect: unknown}
-  - {text: "Does your current employer sponsor your visa?\nYes", expect: unknown}
-  - {text: "Does your employer currently sponsor your H-1B visa? Yes", expect: unknown}
-  - {text: "Does your university sponsor student visas? Yes", expect: unknown}
-  - {text: "Does your current visa support remote work? Yes", expect: unknown}
-  - {text: "Does your spouse's employer support visa applications? Yes", expect: unknown}
-  - {text: "Do you want visa sponsorship? Yes", expect: unknown}
-  - {text: "Do you seek visa support? Yes", expect: unknown}
-  - {text: "Is visa sponsorship important to you? Yes", expect: unknown}
-  - {text: "Is visa sponsorship a must for you? Yes", expect: unknown}
-  - {text: "Do you plan to apply for visa sponsorship? Yes", expect: unknown}
-  - {text: "Do you require visa sponsorship? Yes.", expect: unknown}
-  - {text: "Will you now or in the future require sponsorship for employment visa status?\nYes\nNo", expect: unknown}
-  - {text: "Do you support visa holders? Yes", expect: unknown}
+visa:
+  # Applicant-side or third-party questions: about visas, so quoted.
+  - {text: "Does your current employer sponsor your visa? Yes", quoted: true}
+  - {text: "Does your current employer sponsor your visa?\nYes", quoted: true}
+  - {text: "Does your employer currently sponsor your H-1B visa? Yes", quoted: true}
+  - {text: "Does your university sponsor student visas? Yes", quoted: true}
+  - {text: "Does your current visa support remote work? Yes", quoted: true}
+  - {text: "Does your spouse's employer support visa applications? Yes", quoted: true}
+  - {text: "Do you want visa sponsorship? Yes", quoted: true}
+  - {text: "Do you seek visa support? Yes", quoted: true}
+  - {text: "Is visa sponsorship important to you? Yes", quoted: true}
+  - {text: "Is visa sponsorship a must for you? Yes", quoted: true}
+  - {text: "Do you plan to apply for visa sponsorship? Yes", quoted: true}
+  - {text: "Do you require visa sponsorship? Yes.", quoted: true}
+  - {text: "Will you now or in the future require sponsorship for employment visa status?\nYes\nNo", quoted: true}
+  - {text: "Do you support visa holders? Yes", quoted: true}
   # Option lists.
-  - {text: "Visa sponsorship?\nYes\nNo", expect: unknown}
-  - {text: "Visa sponsorship?\n- Yes\n- No", expect: unknown}
-  - {text: "Visa sponsorship?\nYes\n\nNo", expect: unknown}
-  - {text: "Visa sponsorship?\nYes\nMaybe", expect: unknown}
-  - {text: "Visa sponsorship? Yes or No", expect: unknown}
-  - {text: "Do you offer visa support? Yes\nNo", expect: unknown}
-  - {text: "Do you offer visa support? Yes / No", expect: unknown}
-  # An offer followed by a limit or a denial.
-  - {text: "Visa sponsorship is available\nNot for this position", expect: unknown}
-  - {text: "Visa sponsorship is available\nOnly for senior roles", expect: unknown}
-  - {text: "We offer visa sponsorship\nExcluding contract roles", expect: unknown}
-  - {text: "Benefits:\n- Visa sponsorship is offered\n- Not for contractors", expect: unknown}
-  - {text: "Do you offer visa support? Yes. Only for senior roles.", expect: unknown}
-  - {text: "Do you sponsor visas? Yes, for senior roles only.", expect: unknown}
-  - {text: "Benefits:\n- Visa sponsorship\n- Not available for contractors", expect: unknown}
-  - {text: "Visa sponsorship\nUnfortunately we cannot offer it for this role.", expect: unknown}
-  - {text: "Visa sponsorship? Yes. Unfortunately we cannot sponsor contractors.", expect: unknown}
-  - {text: "Can you sponsor a visa? Unfortunately not.", expect: unknown}
+  - {text: "Visa sponsorship?\nYes\nNo", quoted: true}
+  - {text: "Visa sponsorship?\n- Yes\n- No", quoted: true}
+  - {text: "Visa sponsorship?\nYes\n\nNo", quoted: true}
+  - {text: "Visa sponsorship?\nYes\nMaybe", quoted: true}
+  - {text: "Visa sponsorship? Yes or No", quoted: true}
+  - {text: "Do you offer visa support? Yes\nNo", quoted: true}
+  - {text: "Do you offer visa support? Yes / No", quoted: true}
+  # An offer followed by a limit or a denial: the reader sees the sentence.
+  - {text: "Visa sponsorship is available\nNot for this position", quoted: true}
+  - {text: "Visa sponsorship is available\nOnly for senior roles", quoted: true}
+  - {text: "We offer visa sponsorship\nExcluding contract roles", quoted: true}
+  - {text: "Benefits:\n- Visa sponsorship is offered\n- Not for contractors", quoted: true}
+  - {text: "Do you offer visa support? Yes. Only for senior roles.", quoted: true}
+  - {text: "Do you sponsor visas? Yes, for senior roles only.", quoted: true}
+  - {text: "Benefits:\n- Visa sponsorship\n- Not available for contractors", quoted: true}
+  - {text: "Visa sponsorship\nUnfortunately we cannot offer it for this role.", quoted: true}
+  - {text: "Visa sponsorship? Yes. Unfortunately we cannot sponsor contractors.", quoted: true}
+  - {text: "Can you sponsor a visa? Unfortunately not.", quoted: true}
   # Denials.
-  - {text: "Is visa sponsorship available? No, not at this time.", expect: "no"}
-  - {text: "We do not offer visa sponsorship. Do you offer relocation? Yes.", expect: "no"}
-  - {text: "Does this role offer visa sponsorship?\n\nNo", expect: "no"}
-  - {text: "Do you sponsor visas? No.", expect: "no"}
+  - {text: "Is visa sponsorship available? No, not at this time.", quoted: true}
+  - {text: "We do not offer visa sponsorship. Do you offer relocation? Yes.", quoted: true}
+  - {text: "Does this role offer visa sponsorship?\n\nNo", quoted: true}
+  - {text: "Do you sponsor visas? No.", quoted: true}
   # Not about visas.
-  - {text: "We sponsor a seminar series and the annual lab retreat.", expect: unknown}
-  - {text: "Sponsorship available for conference attendees.", expect: unknown}
-  - {text: "Do you sponsor the annual conference? Yes.", expect: unknown}
-  - {text: "Is the role remote? Yes.", expect: unknown}
-  - {text: "Do you offer relocation? Yes.", expect: unknown}
-  # Genuine offers: the only shapes that must work.
-  - {text: "Visa sponsorship is available for this position.", expect: "yes"}
-  - {text: "We sponsor H-1B visas for this role.", expect: "yes"}
-  - {text: "- Visa sponsorship is available", expect: "yes"}
-  - {text: "Do you offer visa support? Yes.", expect: "yes"}
-  - {text: "Does Astera offer relocation and/or visa support? Yes.", expect: "yes"}
-  # Added in the hardening task's self-review: results that needed thought.
-  - {text: "Does Your Company offer visa sponsorship? Yes", expect: unknown}
-  - {text: "Do you offer visa sponsorship to your employees? Yes", expect: unknown}
-  - {text: "Visa sponsorship: Yes", expect: unknown}
-  - {text: "Do you offer visa sponsorship? Yes!\nN/A", expect: unknown}
-  - {text: "Visa sponsorship is available for this position.\nNo relocation package.", expect: unknown}
-  - {text: "We sponsor H-1B visas for this role.\nSubject to approval.", expect: unknown}
-  - {text: "Is visa sponsorship offered? No", expect: "no"}
-  - {text: "Do you need visa sponsorship? No", expect: unknown}
-  - {text: "Do we offer visa sponsorship?\nYes\nWe also offer relocation.", expect: "yes"}
-
-paid:
-  - {text: "- Salary\n- $50 gift card for referrals", expect: unknown}
-  - {text: "Compensation & Benefits\n$1,000 annual wellness allowance", expect: unknown}
-  - {text: "Compensation\nWe offer equity and a $500 home-office allowance.", expect: unknown}
-  - {text: "- Competitive salary\n- $2,000 home office allowance", expect: unknown}
-  - {text: "Salary\n$50 referral bonus", expect: unknown}
-  - {text: "Hourly\n$500 sign-on bonus", expect: unknown}
-  - {text: "Each employee receives a $500 wellness allowance once a year.", expect: unknown}
-  - {text: "We host offsites twice a year with a $1,000 travel allowance.", expect: unknown}
-  - {text: "Our app helps users save $1,200 a year.", expect: unknown}
-  - {text: "Patients save $300 a year on average.", expect: unknown}
-  - {text: "Membership is $99 a year.", expect: unknown}
-  - {text: "Volunteers donate $50 an hour of time value.", expect: unknown}
-  - {text: "The product costs $99/year.", expect: unknown}
-  - {text: "Subscription is $10/year.", expect: unknown}
-  - {text: "Tuition is $20,000/year.", expect: unknown}
-  - {text: "Our customers pay $20/month.", expect: unknown}
-  - {text: "We serve customers who pay $20/month.", expect: unknown}
-  - {text: "Annual conference fee: $500", expect: unknown}
-  - {text: "Our Series B raised $40M.", expect: unknown}
-  - {text: "Budget of $2,000 per year for learning.", expect: unknown}
-  - {text: "Pay range\nCustomers spend $2,000", expect: unknown}
-  - {text: "Benefits\n- $1,500 learning budget", expect: unknown}
-  - {text: "Relocation bonus of $5,000.", expect: unknown}
-  - {text: "A $50 registration fee applies.", expect: unknown}
-  # Genuine pay.
-  - {text: "Salary range: $90,000 - $120,000", expect: "yes"}
-  - {text: "Base salary range\n$120,000 - $150,000", expect: "yes"}
-  - {text: "Hiring range:\n$40 - $50 per hour", expect: "yes"}
-  - {text: "$45/hour", expect: "yes"}
-  - {text: "$65,000/year", expect: "yes"}
-  - {text: "Pays $20/hr.", expect: "yes"}
-  - {text: "The stipend is $3,000 a month.", expect: "yes"}
-  - {text: "The annual salary is $62,000.", expect: "yes"}
-  - {text: "Pay range: $24.50 - $31.00 per hour", expect: "yes"}
-  - {text: "The salary is funded by a grant: $60,000 per year.", expect: "yes"}
+  - {text: "We sponsor a seminar series and the annual lab retreat.", quoted: false}
+  - {text: "Sponsorship available for conference attendees.", quoted: false}
+  - {text: "Do you sponsor the annual conference? Yes.", quoted: false}
+  - {text: "Is the role remote? Yes.", quoted: false}
+  - {text: "Do you offer relocation? Yes.", quoted: false}
+  # Genuine offers.
+  - {text: "Visa sponsorship is available for this position.", quoted: true}
+  - {text: "We sponsor H-1B visas for this role.", quoted: true}
+  - {text: "- Visa sponsorship is available", quoted: true}
+  - {text: "Do you offer visa support? Yes.", quoted: true}
+  - {text: "Does Astera offer relocation and/or visa support? Yes.", quoted: true}
   # Added in the hardening task's self-review.
-  - {text: "Salary:\n$95,000", expect: unknown}
-  - {text: "Compensation:\n$80,000 - $95,000 plus equity", expect: unknown}
-  - {text: "Salary: $100,000 plus a $10,000 signing bonus", expect: unknown}
-  - {text: "Salary range: $100,000 - $120,000 plus bonus", expect: "yes"}
-  - {text: "Annual salary of $70,000, plus a $2,000 learning budget.", expect: unknown}
-  - {text: "The annual fee is $40 per month.", expect: unknown}
-  - {text: "Hourly rate: $30", expect: "yes"}
+  - {text: "Does Your Company offer visa sponsorship? Yes", quoted: true}
+  - {text: "Do you offer visa sponsorship to your employees? Yes", quoted: true}
+  - {text: "Visa sponsorship: Yes", quoted: true}
+  - {text: "Do you offer visa sponsorship? Yes!\nN/A", quoted: true}
+  - {text: "Visa sponsorship is available for this position.\nNo relocation package.", quoted: true}
+  - {text: "We sponsor H-1B visas for this role.\nSubject to approval.", quoted: true}
+  - {text: "Is visa sponsorship offered? No", quoted: true}
+  - {text: "Do you need visa sponsorship? No", quoted: true}
+  - {text: "Do we offer visa sponsorship?\nYes\nWe also offer relocation.", quoted: true}
+  # The task 0 review (2026-11-30): sentences that broke the verdict rules.
+  # A false "yes" then; each mentions visas, so each is quoted now.
+  - {text: "We sponsor conference travel; visa holders welcome.", quoted: true}
+  - {text: "We sponsor visa holders' families to attend our yearly picnic.", quoted: true}
+  - {text: "We sponsor student clubs, visa workshops and career fairs.", quoted: true}
+  - {text: "Sponsorship available: travel, visa fees, and housing for conference speakers.", quoted: true}
+  - {text: "Visa sponsorship is available at our partner company, Acme.", quoted: true}
+  - {text: "We will sponsor work visas. However, sponsorship depends on the role.", quoted: true}
+  - {text: "We will sponsor work visas. Sponsorship depends on the role.", quoted: true}
+  - {text: "We offer visa sponsorship.\nThis position is excluded.", quoted: true}
+  - {text: "We offer visa sponsorship. Limited to research roles.", quoted: true}
+  - {text: "We offer visa sponsorship for certain roles.", quoted: true}
+  - {text: "We offer visa sponsorship in some cases.", quoted: true}
+  - {text: "We sponsor H-1B visas where possible.", quoted: true}
+  - {text: "We sponsor H-1B visas for select positions.", quoted: true}
+  - {text: "We sponsor visas for engineering roles; this is a sales role.", quoted: true}
+  - {text: "We are happy to sponsor visas. Restrictions apply.", quoted: true}
+  # A false "no" then.
+  - {text: "We are unable to sponsor relocation costs.", quoted: true}  # "sponsor" with "relocation"
+  - {text: "We are unable to sponsor conference travel this year.", quoted: false}
+  - {text: "We do not sponsor individual memberships in professional societies.", quoted: false}
+  - {text: "No sponsorship packages remain for the 2027 summit.", quoted: false}
+  - {text: "Do you currently have visa sponsorship? No", quoted: true}
+  - {text: "Does visa sponsorship apply to you? No", quoted: true}
+  - {text: "Do you already have visa support from another employer? No", quoted: true}
+  - {text: "Do you support visa holders? No", quoted: true}
+  - {text: "It is not true that we do not sponsor visas.", quoted: true}
+  # True statements the verdict rules had to give up on.
+  - {text: "Does the Company offer visa sponsorship? Yes", quoted: true}
+  - {text: "Does Acme Inc. provide visa sponsorship for international candidates? Yes", quoted: true}
+  - {text: "We'll sponsor your H-1B visa.", quoted: true}
+  - {text: "We may be small, but we sponsor H-1B visas.", quoted: true}
+  - {text: "Not only do we sponsor visas, we also pay relocation.", quoted: true}
+  - {text: "We offer visa sponsorship.\nNo prior industry experience required.", quoted: true}
+  - {text: "Do you sponsor visas? No. Applicants must already be authorized to work.", quoted: true}
+  # Boilerplate is not quoted, even when it names immigration or work authorization.
+  - {text: "We are an equal opportunity employer and do not discriminate on the basis of national origin or immigration status.", quoted: false}
+  - {text: "Applicants are considered without regard to citizenship or visa status.", quoted: false}
+  - {text: "We participate in E-Verify to confirm the work authorization of every new hire.", quoted: false}
+  # Other wording on the quote list, and its edges.
+  - {text: "Candidates must have the right to work in the UK.", quoted: true}
+  - {text: "A valid work permit is required.", quoted: true}
+  - {text: "Green card holders and citizens may apply.", quoted: true}
+  - {text: "F-1 OPT and CPT students are welcome.", quoted: true}
+  - {text: "You may opt to work from the lab.", quoted: false}
+  - {text: "Eligible for TN status under USMCA.", quoted: true}
+  - {text: "Based in Nashville, TN. Join a great team.", quoted: false}
+  - {text: "취업비자 스폰서 가능합니다.", quoted: true}
+  - {text: "We sponsor employment-based green cards after one year.", quoted: true}
+  - {text: "We sponsor the annual work retreat.", quoted: true}  # "work" is enough context: a stray quote costs a line, never a false label
+
+pay:
+  - {text: "- Salary\n- $50 gift card for referrals", pay_quote: "", paid: unknown}
+  - {text: "Compensation & Benefits\n$1,000 annual wellness allowance", pay_quote: "", paid: unknown}
+  - {text: "Compensation\nWe offer equity and a $500 home-office allowance.", pay_quote: "", paid: unknown}
+  - {text: "- Competitive salary\n- $2,000 home office allowance", pay_quote: "", paid: unknown}
+  - {text: "Salary\n$50 referral bonus", pay_quote: "", paid: unknown}
+  - {text: "Hourly\n$500 sign-on bonus", pay_quote: "", paid: unknown}
+  - {text: "Each employee receives a $500 wellness allowance once a year.", pay_quote: "", paid: unknown}
+  - {text: "We host offsites twice a year with a $1,000 travel allowance.", pay_quote: "", paid: unknown}
+  - {text: "Our app helps users save $1,200 a year.", pay_quote: "", paid: unknown}
+  - {text: "Patients save $300 a year on average.", pay_quote: "", paid: unknown}
+  - {text: "Membership is $99 a year.", pay_quote: "", paid: unknown}
+  - {text: "Volunteers donate $50 an hour of time value.", pay_quote: "", paid: unknown}
+  - {text: "The product costs $99/year.", pay_quote: "", paid: unknown}
+  - {text: "Subscription is $10/year.", pay_quote: "", paid: unknown}
+  - {text: "Tuition is $20,000/year.", pay_quote: "", paid: unknown}
+  - {text: "Our customers pay $20/month.", pay_quote: "", paid: unknown}
+  - {text: "We serve customers who pay $20/month.", pay_quote: "", paid: unknown}
+  - {text: "Annual conference fee: $500", pay_quote: "", paid: unknown}
+  - {text: "Our Series B raised $40M.", pay_quote: "", paid: unknown}
+  - {text: "Budget of $2,000 per year for learning.", pay_quote: "", paid: unknown}
+  - {text: "Pay range\nCustomers spend $2,000", pay_quote: "", paid: unknown}  # the line under a heading must start with the amount
+  - {text: "Benefits\n- $1,500 learning budget", pay_quote: "", paid: unknown}
+  - {text: "Relocation bonus of $5,000.", pay_quote: "", paid: unknown}
+  - {text: "A $50 registration fee applies.", pay_quote: "", paid: unknown}
+  # Stated pay: quoted only under a pay heading.
+  - {text: "Salary range: $90,000 - $120,000", pay_quote: "$90,000 - $120,000", paid: unknown}
+  - {text: "Base salary range\n$120,000 - $150,000", pay_quote: "$120,000 - $150,000", paid: unknown}
+  - {text: "Hiring range:\n$40 - $50 per hour", pay_quote: "$40 - $50 per hour", paid: unknown}
+  - {text: "$45/hour", pay_quote: "", paid: unknown}
+  - {text: "$65,000/year", pay_quote: "", paid: unknown}
+  - {text: "Pays $20/hr.", pay_quote: "", paid: unknown}
+  - {text: "The stipend is $3,000 a month.", pay_quote: "", paid: unknown}
+  - {text: "The annual salary is $62,000.", pay_quote: "", paid: unknown}
+  - {text: "Pay range: $24.50 - $31.00 per hour", pay_quote: "$24.50 - $31.00 per hour", paid: unknown}
+  - {text: "The salary is funded by a grant: $60,000 per year.", pay_quote: "", paid: unknown}
+  # Added in the hardening task's self-review.
+  - {text: "Salary:\n$95,000", pay_quote: "$95,000", paid: unknown}
+  - {text: "Compensation:\n$80,000 - $95,000 plus equity", pay_quote: "", paid: unknown}
+  - {text: "Salary: $100,000 plus a $10,000 signing bonus", pay_quote: "", paid: unknown}
+  - {text: "Salary range: $100,000 - $120,000 plus bonus", pay_quote: "", paid: unknown}
+  - {text: "Annual salary of $70,000, plus a $2,000 learning budget.", pay_quote: "", paid: unknown}
+  - {text: "The annual fee is $40 per month.", pay_quote: "", paid: unknown}
+  - {text: "Hourly rate: $30", pay_quote: "$30", paid: unknown}
   # Found in the live run after the rule changes.
-  - {text: "Base salary for the role is commensurate with experience and can range between $150,000 - 185,000 + annual bonus opportunity.", expect: "yes"}
-  - {text: "Our estimated salary for this role is around $60,000 + bonus + equity + benefits.", expect: unknown}
+  - {text: "Base salary for the role is commensurate with experience and can range between $150,000 - 185,000 + annual bonus opportunity.", pay_quote: "", paid: unknown}
+  - {text: "Our estimated salary for this role is around $60,000 + bonus + equity + benefits.", pay_quote: "", paid: unknown}
+  # The task 0 review (2026-11-30): each was a false "paid".
+  - {text: "Our grant program awards $50,000 per year to researchers.", pay_quote: "", paid: unknown}
+  - {text: "Pay\n$500 per month phone stipend", pay_quote: "", paid: unknown}
+  - {text: "$100 monthly internet stipend", pay_quote: "", paid: unknown}
+  - {text: "Remote work stipend of $500", pay_quote: "", paid: unknown}
+  - {text: "A $1,500 annual home office stipend", pay_quote: "", paid: unknown}
+  - {text: "Housing stipend: $2,000 per month", pay_quote: "", paid: unknown}
+  - {text: "Learning stipend: $1,000 per year", pay_quote: "", paid: unknown}
+  - {text: "We pay up to $75 a month toward your phone and internet.", pay_quote: "", paid: unknown}
+  - {text: "We pay for your gym, up to $50 a month.", pay_quote: "", paid: unknown}
+  - {text: "Commuter benefit: $300 per month", pay_quote: "", paid: unknown}
+  - {text: "Childcare support of $400 per month", pay_quote: "", paid: unknown}
+  - {text: "Housing: $2,000/month provided for interns", pay_quote: "", paid: unknown}
+  - {text: "Award of $10,000 per year for the winning team.", pay_quote: "", paid: unknown}
+  - {text: "Each scholar receives a grant of $30,000 per year.", pay_quote: "", paid: unknown}
+  - {text: "We pay $5,000 to the winner of our hackathon each year.", pay_quote: "", paid: unknown}
+  - {text: "We pay $0.50 per mile for travel.", pay_quote: "", paid: unknown}
+  - {text: "Our clinicians bill $150 an hour.", pay_quote: "", paid: unknown}
+  - {text: "The hourly rate for our consultants is $300.", pay_quote: "", paid: unknown}
+  - {text: "Patients pay an hourly rate of $200 for therapy.", pay_quote: "", paid: unknown}
+  - {text: "Students pay $1,200 per month in rent near campus.", pay_quote: "", paid: unknown}
+  - {text: "Parking is $15 a day or $150 a month.", pay_quote: "", paid: unknown}
+  - {text: "Rent: $2,000/month", pay_quote: "", paid: unknown}
+  - {text: "Salary\n\nNegotiable\n\n$60,000 per year housing support", pay_quote: "", paid: unknown}
+  # A benefit word on a pay line cancels it.
+  - {text: "Pay: $2,000 per month housing allowance", pay_quote: "", paid: unknown}
+  - {text: "Compensation: $500 referral award", pay_quote: "", paid: unknown}
+  # The employer's own pay field, as the adapters write it.
+  - {text: "Workplace type: Hybrid.\nAbout the role.\nPay (from the employer's pay field): $325K – $390K", pay_quote: "$325K – $390K", paid: unknown}
+  # The unpaid rule, unchanged.
+  - {text: "This is an unpaid internship.", pay_quote: "", paid: "no"}
+  - {text: "Volunteer position in our lab.", pay_quote: "", paid: "no"}
+  - {text: "Benefits include unpaid leave of absence.", pay_quote: "", paid: unknown}
+  - {text: "Unpaid internship, with a $500 stipend.", pay_quote: "", paid: unknown}
 
 remote:
+  # The description never decides: each of these was once read from prose.
   - {location: "Boston, MA", text: "Our clinic is open 5 days a week.", expect: unknown}
   - {location: "Boston, MA", text: "Our lab runs experiments 3 days a week.", expect: unknown}
   - {location: "Boston, MA", text: "Customers use our product in the office 3 days a week.", expect: unknown}
@@ -127,9 +223,9 @@ remote:
   - {location: "Remote, USA", text: "Workplace type: Hybrid.\nSome text", expect: unknown}
   - {location: "San Francisco", text: "Workplace type: Remote.\nHybrid cloud experience needed", expect: remote}
   - {location: "Remote, USA", text: "hybrid cloud", expect: remote}
-  - {location: "Boston, MA", text: "You will work 3 days a week in the office.", expect: hybrid}
-  - {location: "Boston, MA", text: "This is a hybrid role, three days in the office", expect: hybrid}
-  - {location: "", text: "This position is fully remote within the United States.", expect: remote}
+  - {location: "Boston, MA", text: "You will work 3 days a week in the office.", expect: unknown}
+  - {location: "Boston, MA", text: "This is a hybrid role, three days in the office", expect: unknown}
+  - {location: "", text: "This position is fully remote within the United States.", expect: unknown}
   - {location: "Remote - Worldwide", text: "", expect: remote_global}
   - {location: "Hybrid - London", text: "", expect: hybrid}
   # Added in the hardening task's self-review.
@@ -139,9 +235,24 @@ remote:
   - {location: "Boston, MA", text: "Our office is open 3 days a week for those who want it.", expect: unknown}
   - {location: "Boston, MA", text: "We offer 100% remote support for clinicians.", expect: unknown}
   - {location: "Boston, MA", text: "Is this role remote? Yes, fully remote.", expect: unknown}
-  - {location: "Boston, MA", text: "You'll be in person 5 days a week at our lab.", expect: onsite}
+  - {location: "Boston, MA", text: "You'll be in person 5 days a week at our lab.", expect: unknown}
   # Found in the live run after the rule changes.
   - {location: "Mountain View, CA", text: "This role is onsite up to 3 days per week at our Mountain View office.", expect: unknown}
+  # The task 0 review (2026-11-30).
+  - {location: "Boston, MA", text: "You will support clinics that are open in person 5 days a week.", expect: unknown}
+  - {location: "Boston, MA", text: "Our classes are taught in person 3 days a week by our team.", expect: unknown}
+  - {location: "Boston, MA", text: "Our team teaches classes in person 5 days a week.", expect: unknown}
+  - {location: "Boston, MA", text: "Shifts: you will work in person 4 days a week at the hospital.", expect: unknown}
+  - {location: "Boston, MA", text: "Nurses work three 12-hour shifts, 3 days a week, in person at the hospital.", expect: unknown}
+  - {location: "Boston, MA", text: "You will be on-site at customer locations 2 days a week as needed.", expect: unknown}
+  - {location: "Boston, MA", text: "This part-time role requires working in the office 3 days a week.", expect: unknown}
+  - {location: "Boston, MA", text: "Our on-site generator keeps the lab running 5 days a week, and you will work there.", expect: unknown}
+  - {location: "Boston, MA", text: "The team is fully remote. This role is based in Boston.", expect: unknown}
+  - {location: "Boston, MA", text: "This role is remote for candidates outside Massachusetts.", expect: unknown}
+  - {location: "Remote, OR", text: "", expect: remote}
+  # The provider's own setting, with a location that says nothing or agrees.
+  - {location: "Boston, MA", text: "Workplace type: OnSite.\nThis is a fully remote position.", expect: onsite}
+  - {location: "Remote - Worldwide", text: "Workplace type: Remote.", expect: remote_global}
 
 region:
   - {location: "Delhi, IN", expect: [OTHER, [OTHER]]}
@@ -171,3 +282,20 @@ region:
   - {location: "Remote: Tel Aviv, IL", expect: [OTHER, [OTHER]]}
   - {location: "Remote - San Francisco, CA", expect: [US, [US]]}
   - {location: "Mumbai, IN; Chicago, IL", expect: [UNKNOWN, [OTHER, US]]}
+  # The task 0 review (2026-11-30): an arrangement word before or after the place.
+  - {location: "Toronto, CA - Hybrid", expect: [CA, [CA]]}
+  - {location: "Toronto, CA - Remote", expect: [CA, [CA]]}
+  - {location: "Vancouver, CA (Hybrid)", expect: [CA, [CA]]}
+  - {location: "Toronto, CA (Remote)", expect: [CA, [CA]]}
+  - {location: "Remote (Toronto, CA)", expect: [CA, [CA]]}
+  - {location: "Remote, Toronto, CA", expect: [CA, [CA]]}
+  - {location: "London, CA - Hybrid", expect: [UNKNOWN, [CA, US]]}
+  - {location: "Remote US - Toronto, CA", expect: [UNKNOWN, [CA, US]]}
+  - {location: "Waterloo, CA", expect: [UNKNOWN, [CA, US]]}
+  - {location: "Remote, CA", expect: [UNKNOWN, [CA, US]]}
+  - {location: "Remote - CA", expect: [UNKNOWN, [CA, US]]}
+  # Regression checks for the same change.
+  - {location: "Cambridge, MA - Hybrid", expect: [US, [US]]}
+  - {location: "San Francisco, CA - Hybrid", expect: [US, [US]]}
+  - {location: "Remote - US", expect: [US, [US]]}
+  - {location: "Remote - Worldwide", expect: [GLOBAL, [GLOBAL]]}

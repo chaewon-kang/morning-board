@@ -38,7 +38,9 @@ class Item:
     remote: str = "unknown"
     sponsorship: str = "unknown"
     visa_mentions: tuple[str, ...] = ()
+    visa_quotes: tuple[str, ...] = ()  # the posting's own sentences about visas, at most two
     paid: str = "unknown"
+    pay_quote: str = ""  # stated pay, quoted from the employer's pay field or a pay line
     h1b_lottery_exempt: bool = False
     raw_tags: tuple[str, ...] = ()
     source_name: str = ""  # the board's name for items that came through a board

@@ -162,8 +162,17 @@ def test_description_assembly_order():
     assert lines[1] == "Plain intro"
     assert lines.index("Duties") < lines.index("Closing") < len(lines)
     assert "One" in got.description_text and "Two" in got.description_text
-    assert lines[-1] == "$100k"
+    assert lines[-1] == "Pay (from the employer's pay field): $100k"
     assert "<" not in got.description_text
+
+
+def test_a_salary_description_is_one_last_line():
+    got = one(descriptionPlain="Body", salaryDescription="<p>Base pay:</p><ul><li>$90k - $110k</li></ul>")
+    assert got.description_text == "Body\nPay (from the employer's pay field): Base pay: $90k - $110k"
+
+
+def test_no_salary_description_is_no_line():
+    assert one(descriptionPlain="Body").description_text == "Body"
 
 
 def test_html_used_when_plain_form_missing():
@@ -173,7 +182,8 @@ def test_html_used_when_plain_form_missing():
 
 
 def test_parse_does_not_classify(first):
-    assert (first.region, first.remote, first.sponsorship, first.paid) == ("UNKNOWN", "unknown", "unknown", "unknown")
+    assert (first.region, first.remote, first.visa_quotes, first.paid, first.pay_quote) == (
+        "UNKNOWN", "unknown", (), "unknown", "")
 
 
 def test_not_json_raises():

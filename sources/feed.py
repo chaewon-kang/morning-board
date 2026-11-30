@@ -7,6 +7,7 @@ place unless the feed itself states one.
 """
 
 import calendar
+import io
 import re
 from datetime import datetime, timezone
 from xml.sax import SAXException
@@ -71,7 +72,7 @@ def _item(entry, board: Board) -> Item | None:
 
 
 def parse(body: bytes, board: Board) -> list[Item]:
-    parsed = feedparser.parse(body)
+    parsed = feedparser.parse(io.BytesIO(body))  # a stream, so a body is never taken for a file path
     if not parsed.get("version"):
         raise SourceParseError("feed answer is not RSS or Atom")
     if isinstance(parsed.get("bozo_exception"), SAXException):

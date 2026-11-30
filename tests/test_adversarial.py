@@ -1,24 +1,37 @@
-"""The standing adversarial corpus: every sentence a reviewer used to break a
-label rule, run through the real classifiers with the real rules.
+"""The standing corpus: every sentence a reviewer used to break a label rule,
+run through the real extraction with the real rules.
 
-See tests/fixtures/classifiers/adversarial.yaml. A false "yes", "paid" or
-remote value is the mistake this table exists to prevent.
+See tests/fixtures/classifiers/adversarial.yaml. Since 2026-11-30 the board
+quotes what a posting says about visas and pay; this table pins what is
+quoted, and that a quote is the posting's own words.
 """
 
+import re
 from pathlib import Path
 
 import pytest
 import yaml
 
-from morning_board.classify import classify_paid, classify_region, classify_remote, classify_sponsorship
+from morning_board.classify import classify_pay, classify_region, classify_remote, classify_visa
 
 CORPUS = yaml.safe_load((Path(__file__).parent / "fixtures" / "classifiers" / "adversarial.yaml")
                         .read_text(encoding="utf-8"))
-LISTS = ("sponsorship", "paid", "remote", "region")
+LISTS = ("visa", "pay", "remote", "region")
 
 
 def entries(name):
     return [pytest.param(e, id=f"{name}-{n}") for n, e in enumerate(CORPUS[name])]
+
+
+def collapsed(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def assert_quotes_are_the_posting_s_words(quotes, text):
+    for q in quotes:
+        assert isinstance(q, str) and q, quotes
+        body = q[:-1] if q.endswith("…") and len(q) == 241 else q
+        assert body in collapsed(text), f"{q!r} is not in {text!r}"
 
 
 def test_the_corpus_has_its_four_lists():
@@ -26,16 +39,24 @@ def test_the_corpus_has_its_four_lists():
     assert all(CORPUS[name] for name in LISTS)
 
 
-@pytest.mark.parametrize("entry", entries("sponsorship"))
-def test_sponsorship(entry, rules):
-    actual = classify_sponsorship(entry["text"], rules)[0]
-    assert actual == entry["expect"], f"text {entry['text']!r}: expected {entry['expect']}, got {actual}"
+@pytest.mark.parametrize("entry", entries("visa"))
+def test_visa(entry, rules):
+    result = classify_visa(entry["text"], rules)
+    # No verdict of any kind: two tuples of strings, the quotes and the visa types named.
+    assert isinstance(result, tuple) and len(result) == 2
+    quotes, mentions = result
+    assert isinstance(quotes, tuple) and isinstance(mentions, tuple)
+    assert not {"yes", "no", "unknown"} & set(quotes + mentions)
+    assert len(quotes) <= 2
+    assert_quotes_are_the_posting_s_words(quotes, entry["text"])
+    assert bool(quotes) == entry["quoted"], f"text {entry['text']!r}: quotes {quotes}"
 
 
-@pytest.mark.parametrize("entry", entries("paid"))
-def test_paid(entry):
-    actual = classify_paid("", entry["text"])
-    assert actual == entry["expect"], f"text {entry['text']!r}: expected {entry['expect']}, got {actual}"
+@pytest.mark.parametrize("entry", entries("pay"))
+def test_pay(entry):
+    paid, quote = classify_pay("", entry["text"])
+    assert (quote, paid) == (entry["pay_quote"], entry["paid"]), f"text {entry['text']!r}"
+    assert_quotes_are_the_posting_s_words([quote] if quote else [], entry["text"])
 
 
 @pytest.mark.parametrize("entry", entries("remote"))
