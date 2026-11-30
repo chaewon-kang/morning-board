@@ -1,6 +1,8 @@
+import json
 import shutil
 
 import pytest
+import yaml
 
 from morning_board.config import load_employers, load_fields
 from morning_board.models import ConfigError
@@ -14,8 +16,8 @@ sources: all
 """
 
 
-def test_five_seed_fields_load(repo_root):
-    assert [f.slug for f in load_fields(repo_root)] == [
+def test_five_seed_fields_load(seed_root):
+    assert [f.slug for f in load_fields(seed_root)] == [
         "academic-neuroscience",
         "health-product-planning",
         "medical-ai",
@@ -24,8 +26,8 @@ def test_five_seed_fields_load(repo_root):
     ]
 
 
-def test_seed_fields_have_expected_shape(repo_root):
-    for f in load_fields(repo_root):
+def test_seed_fields_have_expected_shape(seed_root):
+    for f in load_fields(seed_root):
         assert f.weight == {"job": 3, "opp": 2, "news": 1}
         assert f.sources == "all"
         assert f.include and f.exclude and f.require_any
@@ -33,8 +35,86 @@ def test_seed_fields_have_expected_shape(repo_root):
 
 def test_adding_a_field_needs_no_code(repo_root, tmp_path):
     shutil.copytree(repo_root / "fields", tmp_path / "fields")
+    before = len(load_fields(tmp_path))
     (tmp_path / "fields" / "sixth.yaml").write_text(GOOD, encoding="utf-8")
-    assert len(load_fields(tmp_path)) == 6
+    assert len(load_fields(tmp_path)) == before + 1
+
+
+def test_live_field_files_are_well_formed(repo_root, make_item):
+    """The live fields/ folder is the user's to change. This checks only that
+    whatever is there loads and runs; it names no field and pins no content."""
+    from datetime import datetime, timezone
+
+    from morning_board.matching import _compile, score_item
+
+    sample = make_item(title="Research Technician, Sleep Laboratory", description_text="EEG and design")
+    now = datetime(2026, 11, 27, tzinfo=timezone.utc)
+    for field in load_fields(repo_root):  # a ConfigError here names the file
+        every = [*field.include, *field.exclude, *(p for group in field.require_any for p in group)]
+        for pattern in every:
+            _compile(pattern)  # a bad "re:" pattern raises ConfigError here, not in the morning run
+        score_item(sample, field, now)  # and the whole matcher runs on it
+
+
+def test_the_fields_can_change_without_breaking_the_board(repo_root, tmp_path, make_item):
+    """Add, delete and reword a field on a copy of the live folders: everything still works."""
+    from datetime import datetime, timezone
+
+    from morning_board.classify import classify_item, load_rules
+    from morning_board.export import export_site
+    from morning_board.matching import match_all
+    from morning_board.pipeline import RunReport
+    from morning_board.validate import validate_export
+
+    root = tmp_path / "root"
+    shutil.copytree(repo_root / "fields", root / "fields")
+    shutil.copytree(repo_root / "config", root / "config")
+    live = load_fields(root)
+    assert len(live) >= 2, "the proof needs one field to delete and one to reword"
+    deleted, reworded = live[0], live[1]
+
+    # An employer that names the field about to vanish, and one that never existed.
+    with (root / "config" / "employers.yaml").open("a", encoding="utf-8") as out:
+        out.write(
+            "\n- name: Proof Lab\n  type: company\n  system: link_only\n  slug: proof-lab\n"
+            "  careers_url: https://example.org/proof\n  region: US\n"
+            f"  fields: [{deleted.slug}, never-existed]\n"
+        )
+
+    (root / "fields" / "sixth.yaml").write_text(GOOD, encoding="utf-8")  # add
+    (root / "fields" / f"{deleted.slug}.yaml").unlink()  # delete
+    path = root / "fields" / f"{reworded.slug}.yaml"  # reword: new include list, nothing else in the way
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data.update(include=["proofword"], exclude=[], require_any=[])
+    path.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+
+    fields = load_fields(root)
+    employers = load_employers(root, fields)  # the dangling slugs are harmless here
+    assert {f.slug for f in fields} == ({f.slug for f in live} - {deleted.slug}) | {"sixth"}
+    proof = next(e for e in employers if e.slug == "proof-lab")
+    assert proof.fields == (deleted.slug, "never-existed")
+
+    now = datetime(2026, 11, 27, tzinfo=timezone.utc)
+    rules = load_rules(root)
+    old_word = next((p for p in reworded.include if not p.startswith("re:")), "unmatched words")
+    titles = ["Alpha Beta", "Proofword Specialist", old_word]
+    items = [
+        classify_item(make_item(id=f"test:x:{n}", title=t, source_id="test:x"), None, rules)
+        for n, t in enumerate(titles)
+    ]
+    matches = match_all(items, fields, now)
+    by_title = {i.title: {m.field for m in matches.get(i.id, [])} for i in items}
+    assert "sixth" in by_title["Alpha Beta"]
+    assert by_title["Proofword Specialist"] == {reworded.slug}
+    assert reworded.slug not in by_title[old_word]
+    assert all(deleted.slug not in found for found in by_title.values())
+
+    report = RunReport(now, items, matches, [], {i.id: "2026-11-27" for i in items}, frozenset(), ())
+    out = tmp_path / "public"
+    export_site(report, employers, fields, out, systems={})  # no adapters, so no network
+    assert validate_export(out) == []
+    exported = json.loads((out / "meta.json").read_text(encoding="utf-8"))
+    assert [f["slug"] for f in exported["fields"]] == [f.slug for f in fields]
 
 
 @pytest.mark.parametrize(

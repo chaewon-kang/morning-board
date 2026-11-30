@@ -603,3 +603,16 @@ test("boardRows gives each board the same marker and words as a hiring system", 
     ["E", "off", "disabled: no key"],
   ]);
 });
+
+test("a remembered field that was deleted is ignored, and a new field is offered but not yet chosen", () => {
+  const grown = { ...meta, fields: [...meta.fields, { slug: "brand-new", name: "Brand new" }] };
+  const storage = memoryStorage();
+  savePrefs(storage, prefs({ fields: ["ux-design", "deleted-since"] }));
+  const back = loadPrefs(storage, grown);
+  assert.deepEqual(back.fields, ["ux-design"]);
+  assert.ok(grown.fields.some((f) => f.slug === "brand-new"));
+  // The page still builds its board from a prefs list that names a field nobody has any more.
+  const withGhost = selectCards(items, prefs({ fields: ["ux-design", "deleted-since"] }));
+  assert.deepEqual(withGhost, selectCards(items, prefs({ fields: ["ux-design"] })));
+  assert.deepEqual(selectCards(items, prefs({ fields: ["deleted-since"] })), []);
+});
