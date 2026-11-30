@@ -8,7 +8,6 @@ visas and pay, and takes the remote arrangement only from the provider's
 setting or the location line.
 """
 
-import re
 from pathlib import Path
 
 import pytest
@@ -16,6 +15,7 @@ import pytest
 import sources.ashby as ashby
 import sources.greenhouse as greenhouse
 import sources.lever as lever
+from conftest import assert_quoted_from
 from morning_board.classify import classify_item
 from morning_board.models import Employer
 
@@ -102,6 +102,7 @@ def test_every_fixture_posting_classifies(arc, eko, cognito):
 def test_every_quote_is_the_posting_s_own_words(arc, eko, cognito):
     for postings in (arc, eko, cognito):
         for item in postings.values():
-            body = re.sub(r"\s+", " ", item.description_text).strip()
-            for q in (*item.visa_quotes, *([item.pay_quote] if item.pay_quote else [])):
-                assert q.removeprefix("…").removesuffix("…") in body, (item.id, q)
+            for q in item.visa_quotes:
+                assert_quoted_from(q, item.description_text)
+            if item.pay_quote:
+                assert_quoted_from(item.pay_quote, item.description_text, after_heading=True)

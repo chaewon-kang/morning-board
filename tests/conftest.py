@@ -1,7 +1,44 @@
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
+
+# ------------------------------------------------------------ the quote property
+# A quote is the posting's own words. It carries "… " in front where it starts
+# after the start of its line, and " …" behind where it stops before the line's
+# end. A line runs from one line break or bullet to the next. Kept apart from
+# the classifier's own code on purpose.
+LEAD_MARK, TRAIL_MARK = "… ", " …"
+_LINE_BREAKS = re.compile(r"\n|[•◦▪●■‣∙]")
+_LINE_LEAD = re.compile(r"^[\s\-–—*•◦▪●■‣∙]+")
+_HEADING = re.compile(r"[A-Za-z ()']+:?\s*")  # a pay heading, or "Pay (from the employer's pay field): "
+
+
+def collapsed(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def posting_lines(text: str) -> list[str]:
+    lines = (collapsed(_LINE_LEAD.sub("", line)) for line in _LINE_BREAKS.split(text))
+    return [line for line in lines if line]
+
+
+def assert_quoted_from(quote: str, text: str, *, after_heading: bool = False) -> None:
+    """With its marks removed, `quote` is in the text; with no mark behind it
+    ends where a line ends; with no mark in front it starts where a line starts
+    (or, after_heading, where the rest of a pay line after its heading starts)."""
+    assert isinstance(quote, str) and quote, quote
+    lead, trail = quote.startswith(LEAD_MARK), quote.endswith(TRAIL_MARK)
+    core = quote[len(LEAD_MARK) if lead else 0:len(quote) - (len(TRAIL_MARK) if trail else 0)]
+    assert core and core in collapsed(text), f"{quote!r} is not in {text!r}"
+    def placed(line: str) -> bool:
+        at = line.find(core)
+        starts = at == 0 or (after_heading and _HEADING.fullmatch(line[:at]) is not None)
+        return at >= 0 and (trail or line.endswith(core)) and (lead or starts)
+
+    assert any(placed(line) for line in posting_lines(text)), f"{quote!r} leaves its line unmarked in {text!r}"
+    assert len(quote) <= 240 + len(LEAD_MARK) + len(TRAIL_MARK)
 
 
 @pytest.fixture

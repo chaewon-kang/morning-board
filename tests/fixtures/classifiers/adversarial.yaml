@@ -151,8 +151,8 @@ visa:
   - {text: "We sponsor H-1B visas regardless of nationality.", quoted: true, mentions: [H-1B]}
   - {text: "We offer H‑1B sponsorship.", quoted: true, mentions: [H-1B]}
   # Noise never pushes the real sentence out, and what is left out is counted.
-  - {text: "Our executive sponsors work closely with you. We sponsor relocation for office work. Visa sponsorship is not available for this role.", quoted: true, quotes: ["Visa sponsorship is not available for this role.", "Our executive sponsors work closely with you."]}  # rank 4 is never counted
-  - {text: "We sponsor visas for engineers. We sponsor visas via partner firms. Visa sponsorship does not apply to this position.", quoted: true, quotes: ["We sponsor visas for engineers.", "We sponsor visas via partner firms."], more: 1}
+  - {text: "Our executive sponsors work closely with you. We sponsor relocation for office work. Visa sponsorship is not available for this role.", quoted: true, quotes: ["… Visa sponsorship is not available for this role.", "Our executive sponsors work closely with you. …"]}  # rank 4 is never counted
+  - {text: "We sponsor visas for engineers. We sponsor visas via partner firms. Visa sponsorship does not apply to this position.", quoted: true, quotes: ["We sponsor visas for engineers. …", "… We sponsor visas via partner firms. …"], more: 1}
 
   # Fix round 2 (re-review): a boundary is certain only after an ordinary lowercase word.
   - {text: "We sponsor visas for staff at our Mt. Sinai site only.", quoted: true, quotes: ["We sponsor visas for staff at our Mt. Sinai site only."]}
@@ -160,12 +160,12 @@ visa:
   - {text: "H-1B sponsorship is available at our Ft. Worth office only.", quoted: true, quotes: ["H-1B sponsorship is available at our Ft. Worth office only."], mentions: [H-1B]}
   - {text: "Visa sponsorship is offered at the Gov. Center site, excluding contractors.", quoted: true, quotes: ["Visa sponsorship is offered at the Gov. Center site, excluding contractors."]}
   - {text: "We sponsor work visas for Assoc. Professors only.", quoted: true, quotes: ["We sponsor work visas for Assoc. Professors only."]}
-  - {text: "Visa sponsorship is not available for this role (incl. H-1B transfers). We hire globally.", quoted: true, quotes: ["Visa sponsorship is not available for this role (incl. H-1B transfers)."], mentions: [H-1B]}
+  - {text: "Visa sponsorship is not available for this role (incl. H-1B transfers). We hire globally.", quoted: true, quotes: ["Visa sponsorship is not available for this role (incl. H-1B transfers). …"], mentions: [H-1B]}
   - {text: "Applicants must reside in Washington, D.C. Visa sponsorship is not available.", quoted: true, quotes: ["Applicants must reside in Washington, D.C. Visa sponsorship is not available."]}
   - {text: "Sponsorship is possible for the role in Sec. 4 below. Contractors are excluded.", quoted: false}
   - {text: "Visa sponsorship is available for Sr. Engineers only, not for Jr. Staff.", quoted: true, quotes: ["Visa sponsorship is available for Sr. Engineers only, not for Jr. Staff."]}
   - {text: "We sponsor visas for roles in the U.K. and the E.U. Contractors are excluded.", quoted: true, quotes: ["We sponsor visas for roles in the U.K. and the E.U. Contractors are excluded."]}
-  - {text: "Visa sponsorship is not available. Contractors only.", quoted: true, quotes: ["Visa sponsorship is not available."]}
+  - {text: "Visa sponsorship is not available. Contractors only.", quoted: true, quotes: ["Visa sponsorship is not available. …"]}
   - {text: "We sponsor H-1B visas for full-time roles. except interns.", quoted: true, quotes: ["We sponsor H-1B visas for full-time roles. except interns."], mentions: [H-1B]}
   - {text: "Visa sponsorship may be offered (see Policy No. 12). Not for interns.", quoted: true, quotes: ["Visa sponsorship may be offered (see Policy No. 12). Not for interns."]}
   - {text: "Visa sponsorship: Yes. Except for part-time roles.", quoted: true, quotes: ["Visa sponsorship: Yes. Except for part-time roles."]}
@@ -181,18 +181,31 @@ visa:
   - {text: "Applicants on J\u20131 programs may apply.", quoted: true, quotes: ["Applicants on J\u20131 programs may apply."], mentions: [J-1]}
   - {text: "We offer H\u22121B and J\u20151 sponsorship.", quoted: true, mentions: [H-1B, J-1]}
   # Five ranks: boilerplate-shaped visa sentences wait behind real ones; sponsor-plus-context noise is never counted.
-  - {text: "We do not discriminate on the basis of race, religion, citizenship, visa status, or any other protected characteristic. Applicants must be authorized to work in the United States.", quoted: true, quotes: ["Applicants must be authorized to work in the United States.", "We do not discriminate on the basis of race, religion, citizenship, visa status, or any other protected characteristic."]}
-  - {text: "We are an equal opportunity employer and do not discriminate based on visa status. All applicants are considered regardless of visa status. Applicants must be authorized to work in the United States.", quoted: true, quotes: ["Applicants must be authorized to work in the United States.", "We are an equal opportunity employer and do not discriminate based on visa status."], more: 1}
+  - {text: "We do not discriminate on the basis of race, religion, citizenship, visa status, or any other protected characteristic. Applicants must be authorized to work in the United States.", quoted: true, quotes: ["… Applicants must be authorized to work in the United States.", "We do not discriminate on the basis of race, religion, citizenship, visa status, or any other protected characteristic. …"]}
+  - {text: "We are an equal opportunity employer and do not discriminate based on visa status. All applicants are considered regardless of visa status. Applicants must be authorized to work in the United States.", quoted: true, quotes: ["… Applicants must be authorized to work in the United States.", "We are an equal opportunity employer and do not discriminate based on visa status. …"], more: 1}
   - {text: "We participate in E-Verify; E-Verify is not a sponsorship program.", quoted: false}
   - {text: "We sponsor work authorization regardless of the applicant's country.", quoted: true}
-  - {text: "We sponsor visas. We sponsor visas. We sponsor visas.", quoted: true, quotes: ["We sponsor visas."]}
-  - {text: "Visa sponsorship is available. Visa sponsorship is available for interns. Visa sponsorship is not available for contractors. Visa interviews happen in March.", quoted: true, quotes: ["Visa sponsorship is available.", "Visa sponsorship is available for interns."], more: 2}
-  - {text: "We sponsor relocation for office work. Our sponsors work with immigration lawyers. Applicants must be authorized to work in the US without sponsorship.", quoted: true, quotes: ["Our sponsors work with immigration lawyers.", "Applicants must be authorized to work in the US without sponsorship."]}
-  - {text: "Our executive sponsors work closely with you. We sponsor the annual work retreat. Our work sponsors are great. Applicants must be authorized to work in the US.", quoted: true, quotes: ["Applicants must be authorized to work in the US.", "Our executive sponsors work closely with you."]}
+  - {text: "We sponsor visas. We sponsor visas. We sponsor visas.", quoted: true, quotes: ["We sponsor visas. …"]}
+  - {text: "Visa sponsorship is available. Visa sponsorship is available for interns. Visa sponsorship is not available for contractors. Visa interviews happen in March.", quoted: true, quotes: ["Visa sponsorship is available. …", "… Visa sponsorship is available for interns. …"], more: 2}
+  - {text: "We sponsor relocation for office work. Our sponsors work with immigration lawyers. Applicants must be authorized to work in the US without sponsorship.", quoted: true, quotes: ["… Our sponsors work with immigration lawyers. …", "… Applicants must be authorized to work in the US without sponsorship."]}
+  - {text: "Our executive sponsors work closely with you. We sponsor the annual work retreat. Our work sponsors are great. Applicants must be authorized to work in the US.", quoted: true, quotes: ["… Applicants must be authorized to work in the US.", "Our executive sponsors work closely with you. …"]}
   - {text: "Nothing about it here.", quoted: false}
   - {text: "We sponsor visas.\nWe sponsor visas.\n- We sponsor visas.", quoted: true, quotes: ["We sponsor visas."]}
-  - {text: "We sponsor the work retreat. We sponsor employment events. We sponsor relocation work.", quoted: true, quotes: ["We sponsor the work retreat.", "We sponsor employment events."]}
-  - {text: "We sponsor  visas.\nWe sponsor visas.\nWe sponsor H-1B visas. Visa help is offered.", quoted: true, quotes: ["We sponsor visas.", "We sponsor H-1B visas."], more: 1, mentions: [H-1B]}
+  - {text: "We sponsor the work retreat. We sponsor employment events. We sponsor relocation work.", quoted: true, quotes: ["We sponsor the work retreat. …", "… We sponsor employment events. …"]}
+  - {text: "We sponsor  visas.\nWe sponsor visas.\nWe sponsor H-1B visas. Visa help is offered.", quoted: true, quotes: ["We sponsor visas.", "We sponsor H-1B visas. …"], more: 1, mentions: [H-1B]}
+
+  # Fix round 3: no abbreviation list is ever complete, so a quote is marked wherever it
+  # does not reach its line's end ("… " in front, " …" behind). A wrong guess about a
+  # sentence's end can only give a shorter, marked quote.
+  - {text: "We sponsor visas, esp. H-1B for postdocs in our lab.", quoted: true, quotes: ["We sponsor visas, esp. …", "… H-1B for postdocs in our lab."], mentions: [H-1B]}
+  - {text: "Visa types we support, eg. H-1B and O-1, are listed below.", quoted: true, quotes: ["Visa types we support, eg. …", "… H-1B and O-1, are listed below."], mentions: [H-1B]}
+  - {text: "Only holders of a work permit, ie. Canadian residents, may apply.", quoted: true, quotes: ["Only holders of a work permit, ie. …"]}
+  - {text: "We sponsor one visa type, viz. H-1B for faculty.", quoted: true, quotes: ["We sponsor one visa type, viz. …", "… H-1B for faculty."], mentions: [H-1B]}
+  - {text: "We sponsor visas for the PI resp. Lab manager roles only.", quoted: true, quotes: ["We sponsor visas for the PI resp. …"]}
+  - {text: "H-1B petitions are filed in wk. Three after hire.", quoted: true, quotes: ["H-1B petitions are filed in wk. …"], mentions: [H-1B]}
+  - {text: "See the visa policy, pp. Twelve to fifteen.", quoted: true, quotes: ["See the visa policy, pp. …"]}
+  # A sentence the window cannot cut gives up its slot to the next one, and is counted.
+  - {text: "Visa-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx. Visa help. Visa also. Visa three.", quoted: true, quotes: ["… Visa also. …", "… Visa three."], more: 1}
 
 pay:
   - {text: "- Salary\n- $50 gift card for referrals", pay_quote: "", paid: unknown}
@@ -293,8 +306,8 @@ pay:
   - {title: "Engineer", text: "무급 휴가 제공", pay_quote: "", paid: unknown}  # leave, no role word
   - {title: "Engineer", text: "무급 인턴 모집", pay_quote: "무급 인턴 모집", paid: unknown}
   - {title: "Engineer", text: "Up to 5 days of paid volunteer time; volunteer basis activities encouraged.", pay_quote: "", paid: unknown}
-  - {title: "Research Intern", text: "Unpaid internship. Our clinic has a $2,000,000 annual budget.", pay_quote: "Unpaid internship.", paid: unknown}
-  - {title: "Research Intern", text: "This is an unpaid internship. Lunch is provided, valued at $15 per day.", pay_quote: "This is an unpaid internship.", paid: unknown}
+  - {title: "Research Intern", text: "Unpaid internship. Our clinic has a $2,000,000 annual budget.", pay_quote: "Unpaid internship. …", paid: unknown}
+  - {title: "Research Intern", text: "This is an unpaid internship. Lunch is provided, valued at $15 per day.", pay_quote: "This is an unpaid internship. …", paid: unknown}
   # The task 10 review (fix round 1): the pay line is quoted whole, so the words say what the figure is.
   - {text: "Salary: €45 000 - €55 000 per year", pay_quote: "€45 000 - €55 000 per year", paid: unknown}
   - {text: "Salary: $1.2M - $1.5M", pay_quote: "$1.2M - $1.5M", paid: unknown}
@@ -333,6 +346,8 @@ pay:
   # A long pay line is cut only at its end, on whitespace.
   - {text: "Salary: €45 000 - €55 000 per year depending on level and location and experience and many other things that matter to the team 45 000 - €55 000 per year depending on level and location and experience and many other things that matter to the team ", pay_quote: "€45 000 - €55 000 per year depending on level and location and experience and many other things that matter to the team 45 000 - €55 000 per year depending on level and location and experience and many other things that matter to the team", paid: unknown}
   - {text: "Salary: $90,000 - $110,000 per year depending on the level of the role and location of the candidate and experience, plus a range of other factors that our team considers during the hiring process for this role, in all locations ₩1 200 000 KRW in all locations ₩1 200 000 KRW in all locations ₩1 200 000 KRW ", pay_starts: "$90,000 - $110,000 per year depending", paid: unknown}
+  # Fix round 3: the unpaid sentence is marked like any quote.
+  - {title: "Intern", text: "This unpaid internship, esp. For students, has no pay.", pay_quote: "This unpaid internship, esp. …", paid: unknown}
 
 remote:
   # The description never decides: each of these was once read from prose.

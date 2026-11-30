@@ -9,7 +9,7 @@ ORIGINS = ("direct", "board")
 BOARD_KINDS = ("feed", "hn")
 BOARD_REGIONS = ("KR", "US", "CA", "UK")
 REMOTE = ("onsite", "hybrid", "remote", "remote_global", "unknown")
-PAID = ("no", "unknown")  # "no" only for a role stated to be unpaid; pay itself is quoted
+PAID = ("no", "unknown")  # always "unknown" now: nothing hides a job; "no" only on older boards
 
 
 class ConfigError(ValueError):

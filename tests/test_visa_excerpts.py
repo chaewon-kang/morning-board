@@ -9,13 +9,13 @@ quoted; equal-opportunity and E-Verify boilerplate must not be. How many
 to judge.
 """
 
-import re
 from collections import Counter
 from pathlib import Path
 
 import pytest
 import yaml
 
+from conftest import assert_quoted_from
 from morning_board.classify import classify_visa
 
 FIXTURE = Path(__file__).parent / "fixtures" / "classifiers" / "sponsorship.yaml"
@@ -70,9 +70,8 @@ def test_boilerplate_is_never_quoted(entries, rules):
 
 def test_every_quote_is_the_excerpt_s_own_words(entries, rules):
     for e in entries:
-        body = re.sub(r"\s+", " ", e["text"]).strip()
         for q in quotes(e, rules):
-            assert q.removeprefix("…").removesuffix("…") in body, (q, e["text"])
+            assert_quoted_from(q, e["text"])
 
 
 def test_report_how_many_unknown_excerpts_are_quoted(entries, rules, capsys):

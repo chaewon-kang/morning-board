@@ -6,12 +6,12 @@ quotes what a posting says about visas and pay; this table pins what is
 quoted, and that a quote is the posting's own words.
 """
 
-import re
 from pathlib import Path
 
 import pytest
 import yaml
 
+from conftest import assert_quoted_from
 from morning_board.classify import classify_pay, classify_region, classify_remote, classify_visa
 
 CORPUS = yaml.safe_load((Path(__file__).parent / "fixtures" / "classifiers" / "adversarial.yaml")
@@ -23,15 +23,9 @@ def entries(name):
     return [pytest.param(e, id=f"{name}-{n}") for n, e in enumerate(CORPUS[name])]
 
 
-def collapsed(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def assert_quotes_are_the_posting_s_words(quotes, text):
+def assert_quotes_are_the_posting_s_words(quotes, text, *, after_heading=False):
     for q in quotes:
-        assert isinstance(q, str) and q, quotes
-        body = q.removeprefix("…").removesuffix("…")
-        assert body in collapsed(text), f"{q!r} is not in {text!r}"
+        assert_quoted_from(q, text, after_heading=after_heading)
 
 
 def test_the_corpus_has_its_four_lists():
@@ -61,13 +55,13 @@ def test_visa(entry, rules):
 
 @pytest.mark.parametrize("entry", entries("pay"))
 def test_pay(entry):
-    paid, quote = classify_pay(entry.get("title", ""), entry["text"])
+    paid, quote = classify_pay(entry["text"])
     assert paid == entry["paid"] == "unknown", f"text {entry['text']!r}"  # nothing hides a job
     if "pay_starts" in entry:
-        assert quote.startswith(entry["pay_starts"]) and quote.endswith("…") and len(quote) <= 241, quote
+        assert quote.startswith(entry["pay_starts"]) and quote.endswith(" …") and len(quote) <= 242, quote
     else:
         assert quote == entry["pay_quote"], f"text {entry['text']!r}"
-    assert_quotes_are_the_posting_s_words([quote] if quote else [], entry["text"])
+    assert_quotes_are_the_posting_s_words([quote] if quote else [], entry["text"], after_heading=True)
 
 
 @pytest.mark.parametrize("entry", entries("remote"))
@@ -87,6 +81,6 @@ def test_region(entry, rules):
 
 def test_a_cut_pay_quote_passes_through_the_substring_helper():
     text = "Salary: $90,000 - $110,000 " + "depending on the scope of the role and the team " * 8
-    quote = classify_pay("", text)[1]
-    assert quote.endswith("…") and len(quote) <= 241
-    assert_quotes_are_the_posting_s_words([quote], text)
+    quote = classify_pay(text)[1]
+    assert quote.endswith(" …") and len(quote) <= 242
+    assert_quotes_are_the_posting_s_words([quote], text, after_heading=True)

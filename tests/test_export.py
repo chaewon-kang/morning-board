@@ -324,7 +324,7 @@ class QuotingAdapter(FakeAdapter):
 def test_an_item_carries_its_quotes_and_the_old_keys_for_old_readers(board_root, make_item, now, tmp_path):
     exported(board_root, {"greenhouse": QuotingAdapter(make_item)}, now, tmp_path)
     item = read(tmp_path, "jobs.json")["items"][0]
-    assert item["visa_quotes"] == ["We sponsor H-1B visas for this role.", "We sponsor J-1 visas too."]
+    assert item["visa_quotes"] == ["We sponsor H-1B visas for this role. …", "… We sponsor J-1 visas too. …"]
     assert item["visa_more"] == 1
     assert item["pay_quote"] == "$90,000 - $100,000"
     # A cached copy of the old page script still finds both keys; the new page ignores sponsorship.
@@ -354,15 +354,15 @@ def test_validate_accepts_a_board_from_before_quotes(tmp_path):
 
 
 def test_validate_checks_quotes_when_they_are_there(tmp_path):
-    good = previous_item("x:y:1", "x:y", visa_quotes=["We sponsor visas.", "…" + "x" * 240 + "…"], pay_quote="$1",
+    good = previous_item("x:y:1", "x:y", visa_quotes=["We sponsor visas.", "… " + "x" * 240 + " …"], pay_quote="$1",
                          visa_more=2)
     assert validate_export(write_export(tmp_path / "ok", items=[good])) == []
     cases = {
         "not-a-list": ([dict(good, visa_quotes="We sponsor visas.")], "visa_quotes"),
         "not-text": ([dict(good, visa_quotes=[3])], "visa_quotes"),
-        "too-long": ([dict(good, visa_quotes=["x" * 243])], "visa_quotes"),
+        "too-long": ([dict(good, visa_quotes=["x" * 245])], "visa_quotes"),
         "pay-not-text": ([dict(good, pay_quote=None)], "pay_quote"),
-        "pay-too-long": ([dict(good, pay_quote="x" * 243)], "pay_quote"),
+        "pay-too-long": ([dict(good, pay_quote="x" * 245)], "pay_quote"),
         "more-negative": ([dict(good, visa_more=-1)], "visa_more"),
         "more-text": ([dict(good, visa_more="2")], "visa_more"),
         "more-bool": ([dict(good, visa_more=True)], "visa_more"),

@@ -3,8 +3,9 @@
 The board quotes and never concludes from prose (QUESTIONS.md Q28). The region
 and the remote arrangement come only from the location line and the hiring
 system's own workplace setting; visas and pay are quoted as the posting words
-them. The one fact still read from prose is a plain statement that the role is
-unpaid. Vocabulary lives in config/regions.yaml and config/visa.yaml.
+them, marked "… " and " …" wherever a quote does not reach its line's ends.
+Nothing read from prose hides a job. Vocabulary lives in config/regions.yaml and
+config/visa.yaml.
 """
 
 import re
@@ -349,27 +350,44 @@ def _split(line: str) -> list[str]:
     return [s for s in (_LEAD.sub("", p) for p in out) if s]
 
 
-def _sentences(text: str) -> list[str]:
-    return [s for line in _lines(text) for s in _split(line)]
+# A unit to quote: its text, whether it starts its line, whether it ends it.
+Unit = tuple[str, bool, bool]
 
 
-def _window(unit: str, start: int, end: int, limit: int = QUOTE_LIMIT) -> str:
-    """The unit, or when it is longer than `limit` a stretch of it that holds
-    unit[start:end], cut on whitespace, with "…" at each end that was cut.
-    "" when no such cut exists."""
-    if len(unit) <= limit:
-        return unit
-    if end - start > limit:
-        return ""
-    lo = max(0, min(start - (limit - (end - start)) // 2, len(unit) - limit))
-    hi = lo + limit
-    if lo > 0 and unit[lo - 1] != " ":
-        lo = unit.find(" ", lo) + 1 or len(unit)
-    if hi < len(unit) and unit[hi] != " ":
-        hi = max(unit.rfind(" ", 0, hi), 0)
-    if lo > start or hi < end:
-        return ""
-    return ("…" if lo > 0 else "") + unit[lo:hi].strip() + ("…" if hi < len(unit) else "")
+def _units(text: str) -> list[Unit]:
+    out = []
+    for line in _lines(text):
+        parts = _split(line)
+        out += [(part, n == 0, n == len(parts) - 1) for n, part in enumerate(parts)]
+    return out
+
+
+LEAD_MARK, TRAIL_MARK = "… ", " …"
+
+
+def _quote(unit: Unit, start: int, end: int, limit: int = QUOTE_LIMIT) -> str:
+    """The unit as a quote, marked "… " in front where it starts after its
+    line's start and " …" behind where it stops before its line's end. A unit
+    longer than `limit` is cut to a stretch that holds unit[start:end], on
+    whitespace, and each cut is marked the same way. "" when no such cut exists:
+    whether a point ends a sentence is a guess, and a wrong guess can then only
+    give a shorter, marked quote, never a silent one."""
+    text, first, last = unit
+    lo, hi = 0, len(text)
+    if len(text) > limit:
+        if end - start > limit:
+            return ""
+        lo = max(0, min(start - (limit - (end - start)) // 2, len(text) - limit))
+        hi = lo + limit
+        if lo > 0 and text[lo - 1] != " ":
+            lo = text.find(" ", lo) + 1 or len(text)
+        if hi < len(text) and text[hi] != " ":
+            hi = max(text.rfind(" ", 0, hi), 0)
+        if lo > start or hi < end:
+            return ""
+    lead = lo > 0 or not first
+    trail = hi < len(text) or not last
+    return (LEAD_MARK if lead else "") + text[lo:hi].strip() + (TRAIL_MARK if trail else "")
 
 
 # ------------------------------------------------------------------- visa
@@ -414,17 +432,23 @@ def classify_visa(text: str, rules: Rules) -> tuple[tuple[str, ...], tuple[str, 
     how many sentences of ranks 0 to 3 were left out (rank 4, a sponsor with
     only a context word, takes a slot left over and is never counted).
     Nothing is concluded from them."""
-    found: list[tuple[int, str]] = []
-    for s in _sentences(text):
-        rank = _rank(s, rules)
-        if rank is not None and s not in (f for _, f in found):
-            found.append((rank, s))
+    found: list[tuple[int, Unit]] = []
+    for unit in _units(text):
+        rank = _rank(unit[0], rules)
+        if rank is not None and unit[0] not in (u[0] for _, u in found):
+            found.append((rank, unit))
     found.sort(key=lambda pair: pair[0])
-    quotes = tuple(q for q in (_window(s, *_visa_anchor(s, rules)) for _, s in found[:2]) if q)
-    more = sum(1 for rank, _ in found[2:] if rank < 4)
+    quotes: list[str] = []
+    more = 0
+    for rank, unit in found:
+        quote = _quote(unit, *_visa_anchor(unit[0], rules)) if len(quotes) < 2 else ""
+        if quote:
+            quotes.append(quote)
+        elif rank < 4:
+            more += 1  # left out, or there but not quotable: a slot it could not fill goes to the next
     plain = unicodedata.normalize("NFC", text).translate(_HYPHENS)
     mentions = tuple(name for name, p in rules.visa_types if p.search(plain))
-    return quotes, mentions, more
+    return tuple(quotes), mentions, more
 
 
 # -------------------------------------------------------------------- pay
@@ -454,10 +478,11 @@ _BENEFIT = re.compile(
 )
 
 
-def _from_start(unit: str) -> str:
-    """A pay unit: its amount opens it, so a long one is cut only at its end,
-    and one whose first word alone is too long gives no quote."""
-    return _window(unit, 0, len(unit.split(" ", 1)[0]))
+def _from_start(rest: str) -> str:
+    """The rest of a pay line, or the employer's pay field: its amount opens
+    it (the label "pay:" stands for the heading), so a long one is cut only at
+    its end, and one whose first word alone is too long gives no quote."""
+    return _quote((rest, True, True), 0, len(rest.split(" ", 1)[0]))
 
 
 def _pay_quote(text: str) -> str:
@@ -472,17 +497,17 @@ def _pay_quote(text: str) -> str:
         under = line[heading.end():] or (lines[n + 1] if n + 1 < len(lines) else "")
         if _OPENS_WITH_AMOUNT.match(under) and not _BENEFIT.search(line) and not _BENEFIT.search(under):
             return _from_start(under)
-    for s in _sentences(text):
-        if (word := _UNPAID.search(s)) and _ROLE_WORD.search(s):
-            return _window(s, *word.span())
+    for unit in _units(text):
+        if (word := _UNPAID.search(unit[0])) and _ROLE_WORD.search(unit[0]):
+            return _quote(unit, *word.span())
     return ""
 
 
-def classify_pay(title: str, text: str) -> tuple[str, str]:
-    """(paid, pay_quote). paid is always "unknown": nothing hides a job, and
-    the title, which the card shows, is not read. pay_quote is the employer's
-    own pay field, else the rest of a pay line as it stands, else the first
-    sentence where "unpaid" (or 무급) stands with a role word, else ""."""
+def classify_pay(text: str) -> tuple[str, str]:
+    """(paid, pay_quote). paid is always "unknown": nothing hides a job.
+    pay_quote is the employer's own pay field, else the rest of a pay line as
+    it stands, else the first sentence where "unpaid" (or 무급) stands with a
+    role word, else ""."""
     return "unknown", _pay_quote(text)
 
 
@@ -496,7 +521,7 @@ def classify_item(item: Item, employer: Employer | None, rules: Rules, *, prior:
     only, and not quoted for Korean postings, where no visa is needed."""
     prior = employer.region if employer else prior
     region, eligible = classify_region(item.location_raw, prior, rules)
-    paid, pay_quote = classify_pay(item.title, item.description_text)
+    paid, pay_quote = classify_pay(item.description_text)
     changes = dict(
         region=region,
         eligible_regions=eligible,

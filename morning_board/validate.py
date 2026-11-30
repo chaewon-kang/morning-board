@@ -12,7 +12,7 @@ ITEM_KEYS = (
     "origin", "h1b_lottery_exempt", "source_id", "stale", "matches",
 )
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
-QUOTE_MAX = 242  # 240 characters and a "…" at each cut end
+QUOTE_MAX = 244  # 240 characters and a mark ("… " or " …") at each end
 
 
 def is_web_url(url) -> bool:

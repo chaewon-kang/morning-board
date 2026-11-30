@@ -163,7 +163,7 @@ def test_visa_quotes(rules, text, quoted, mentions):
 
 def test_a_quote_is_one_sentence_and_nothing_is_joined(rules):
     assert classify_visa("We sponsor H-1B visas. Contract roles are not eligible for sponsorship.", rules)[0] == (
-        "We sponsor H-1B visas.",)
+        "We sponsor H-1B visas. …",)  # marked: the line goes on
     assert classify_visa("Visa sponsorship is available\nonly for senior roles", rules)[0] == (
         "Visa sponsorship is available",)
 
@@ -173,7 +173,7 @@ def test_e_g_and_i_e_do_not_end_a_sentence(rules):
     text = ("Please note that all applicants must be authorized to work in the United States for any employer "
             "as we are unable to sponsor work visas or permits (e.g. F-1 OPT, H1-B) at this time.")
     assert classify_visa(text, rules)[0] == (text,)
-    assert classify_visa("We sponsor visas, i.e. H-1B ones. Next.", rules)[0] == ("We sponsor visas, i.e. H-1B ones.",)
+    assert classify_visa("We sponsor visas, i.e. H-1B ones. Next.", rules)[0] == ("We sponsor visas, i.e. H-1B ones. …",)
 
 
 # The splitter may only err toward a longer quote: a boundary needs ". " or "! "
@@ -211,7 +211,24 @@ def test_a_doubtful_boundary_stays_joined(rules, text):
     ('We sponsor visas for "senior roles." Others apply too.', 'We sponsor visas for "senior roles."'),
 ])
 def test_a_certain_boundary_ends_a_quote(rules, text, first):
-    assert classify_visa(text, rules)[0][0] == first
+    assert classify_visa(text, rules)[0][0] == first + " …"  # the line goes on, so the quote is marked
+
+
+@pytest.mark.parametrize("text,quotes", [
+    ("We sponsor visas, esp. H-1B for postdocs in our lab.", ("We sponsor visas, esp. …", "… H-1B for postdocs in our lab.")),
+    ("Contractors are excluded. We sponsor visas.", ("… We sponsor visas.",)),
+    ("Contractors are excluded. We sponsor visas. Apply now.", ("… We sponsor visas. …",)),
+    ("Benefits\n- We sponsor visas.\n- Relocation help", ("We sponsor visas.",)),  # a whole bullet: no mark
+])
+def test_a_quote_is_marked_wherever_its_line_goes_on(rules, text, quotes):
+    # Fix round 3: no list of abbreviations is ever complete, so a wrong guess about a
+    # sentence's end may only give a shorter quote that says so.
+    assert classify_visa(text, rules)[0] == quotes
+
+
+def test_a_slot_the_window_cannot_fill_goes_to_the_next_sentence_and_is_counted(rules):
+    text = "Visa-" + "x" * 300 + ". Visa help. Visa also. Visa three."
+    assert classify_visa(text, rules) == (("… Visa also. …", "… Visa three."), (), 1)
 
 
 def test_quotes_order_and_what_is_left_out_is_counted(rules):
@@ -219,15 +236,15 @@ def test_quotes_order_and_what_is_left_out_is_counted(rules):
             "We sponsor H-1B visas. We sponsor H-1B visas. Our visa team is small.")
     # sponsor with a visa term, then visa, then other terms; the duplicate is dropped before counting.
     # (The text says "this country.": after "US." or "States." no sentence ends, since the word is not lowercase.)
-    assert classify_visa(text, rules)[0::2] == (("We sponsor H-1B visas.", "Visa questions are welcome."), 2)
+    assert classify_visa(text, rules)[0::2] == (("… We sponsor H-1B visas. …", "… Visa questions are welcome. …"), 2)
     assert classify_visa("Applicants must be authorized to work. A work permit is needed.", rules)[0::2] == (
-        ("Applicants must be authorized to work.", "A work permit is needed."), 0)
+        ("Applicants must be authorized to work. …", "… A work permit is needed."), 0)
 
 
 def test_sponsor_with_only_a_context_word_comes_last(rules):
     text = "We sponsor relocation for office work. A work permit is needed. We sponsor the work retreat."
     assert classify_visa(text, rules)[0::2] == (
-        ("A work permit is needed.", "We sponsor relocation for office work."), 0)  # rank 4 is never counted
+        ("… A work permit is needed. …", "We sponsor relocation for office work. …"), 0)  # rank 4 is never counted
 
 
 def test_boilerplate_shaped_visa_sentences_wait_behind_real_ones(rules):
@@ -235,8 +252,8 @@ def test_boilerplate_shaped_visa_sentences_wait_behind_real_ones(rules):
             "All applicants are considered regardless of visa status. "
             "Applicants must be authorized to work in the United States.")
     assert classify_visa(text, rules)[0::2] == ((
-        "Applicants must be authorized to work in the United States.",
-        "We are an equal opportunity employer and do not discriminate based on visa status."), 1)
+        "… Applicants must be authorized to work in the United States.",
+        "We are an equal opportunity employer and do not discriminate based on visa status. …"), 1)
 
 
 def test_a_quote_is_collapsed_unbulleted_and_cut_at_whitespace(rules):
@@ -244,22 +261,22 @@ def test_a_quote_is_collapsed_unbulleted_and_cut_at_whitespace(rules):
         "Visa sponsorship available",)
     long = "Visa sponsorship is available " + "and so on " * 40
     (quote,) = classify_visa(long, rules)[0]
-    assert len(quote) <= 241 and quote.endswith("on…") and long.startswith(quote[:-1])
+    assert len(quote) <= 242 and quote.endswith(" on …") and long.startswith(quote[:-2])
     digits = "Visa sponsorship applies to codes " + "1234567890" * 30
     (quote,) = classify_visa(digits, rules)[0]
-    assert quote == "Visa sponsorship applies to codes…"  # never inside a number
+    assert quote == "Visa sponsorship applies to codes …"  # never inside a number
 
 
 def test_a_long_unit_is_a_window_around_the_wording_that_matched(rules):
     padding = " ".join(f"word{n}" for n in range(60))
     end = f"{padding} We are unable to sponsor visas for this role."
     (quote,) = classify_visa(end, rules)[0]
-    assert quote.startswith("…") and quote.endswith("We are unable to sponsor visas for this role.")
-    assert len(quote) <= 241 and quote[1:] in end and end[end.index(quote[1:]) - 1] == " "
+    assert quote.startswith("… ") and quote.endswith("We are unable to sponsor visas for this role.")
+    assert len(quote) <= 242 and quote[2:] in end and end[end.index(quote[2:]) - 1] == " "
     middle = f"{padding} we cannot sponsor visas here {padding}"
     (quote,) = classify_visa(middle, rules)[0]
-    assert quote.startswith("…") and quote.endswith("…") and "we cannot sponsor visas here" in quote
-    assert len(quote) <= 242 and quote[1:-1] in middle
+    assert quote.startswith("… ") and quote.endswith(" …") and "we cannot sponsor visas here" in quote
+    assert len(quote) <= 244 and quote[2:-2] in middle
 
 
 def test_a_unit_that_cannot_be_cut_on_whitespace_gives_no_quote(rules):
@@ -319,7 +336,7 @@ def test_every_term_and_visa_type_reads_through_any_hyphen(rules, hyphen):
     ("Intern", "무급 근무입니다.", "무급 근무입니다."),
 ])
 def test_nothing_hides_a_job_and_the_unpaid_sentence_needs_a_role_word(title, text, quote):
-    assert classify_pay(title, text) == ("unknown", quote)
+    assert classify_pay(text) == ("unknown", quote)
 
 
 @pytest.mark.parametrize("text,quote", [
@@ -342,33 +359,33 @@ def test_nothing_hides_a_job_and_the_unpaid_sentence_needs_a_role_word(title, te
     ("Pays $20/hr.", ""),
 ])
 def test_pay_quote(text, quote):
-    assert classify_pay("Analyst", text) == ("unknown", quote)
+    assert classify_pay(text) == ("unknown", quote)
 
 
 def cut_at_a_space(quote: str, source: str) -> bool:
-    """A cut quote: at most 241 characters, ending in "…", its head a prefix of
+    """A cut quote: at most 242 characters, ending in " …", its head a prefix of
     the source that stops just before a space."""
-    head = quote[:-1]
-    return (quote.endswith("…") and len(quote) <= 241 and source.startswith(head)
+    head = quote[:-2]
+    return (quote.endswith(" …") and len(quote) <= 242 and source.startswith(head)
             and source[len(head)] == " " and not head.endswith(" "))
 
 
 def test_the_employer_s_pay_field_comes_first_and_is_quoted_verbatim():
     text = "Body\nSalary: $1 - $2 per hour\nPay (from the employer's pay field): $100K – $120K • Offers Equity"
-    assert classify_pay("Analyst", text) == ("unknown", "$100K – $120K • Offers Equity")
+    assert classify_pay(text) == ("unknown", "$100K – $120K • Offers Equity")
     long = "Pay (from the employer's pay field): " + "The range is wide. " * 20
-    quote = classify_pay("Analyst", long)[1]
+    quote = classify_pay(long)[1]
     assert cut_at_a_space(quote, long[len("Pay (from the employer's pay field): "):])
 
 
 def test_a_long_pay_line_is_cut_only_at_its_end_and_at_a_space():
     # The amount opens the unit, so the window starts there (fix round 2: no first-sentence step).
     first = "Salary: $90,000 - $110,000 per year. " + "The range depends on the level and the location. " * 6
-    quote = classify_pay("Analyst", first)[1]
+    quote = classify_pay(first)[1]
     assert quote.startswith("$90,000 - $110,000 per year. The range") and cut_at_a_space(quote, first[8:])
-    assert classify_pay("Analyst", "Pay: $" + "1" * 300)[1] == ""  # the amount alone is too long to quote
+    assert classify_pay("Pay: $" + "1" * 300)[1] == ""  # the amount alone is too long to quote
     long = "Salary: $90,000 - $110,000 " + "depending on the scope of the role " * 10
-    quote = classify_pay("Analyst", long)[1]
+    quote = classify_pay(long)[1]
     assert cut_at_a_space(quote, long[len("Salary: "):])
 
 
@@ -503,12 +520,12 @@ DOTMATICS = (
     bullets("Registration fee of $50 applies to the seminar", "Hourly schedule is flexible"),
 ])
 def test_two_bullets_never_make_a_pay_quote(text):
-    assert classify_pay("Account Manager", text) == ("unknown", "")
+    assert classify_pay(text) == ("unknown", "")
 
 
 def test_one_bullet_alone_can_state_pay():
     text = bullets("Health cover", "Salary: $60,000 - $70,000", "Annual retreat")
-    assert classify_pay("Analyst", text) == ("unknown", "$60,000 - $70,000")
+    assert classify_pay(text) == ("unknown", "$60,000 - $70,000")
 
 
 @pytest.mark.parametrize("html,expected", [
@@ -521,7 +538,7 @@ def test_one_bullet_alone_can_state_pay():
     ("<p>Annual company retreat</p><p>$1,500 learning budget</p>", ""),
 ])
 def test_a_pay_heading_counts_with_the_line_under_it(html, expected):
-    assert classify_pay("Analyst", html_to_text(html)) == ("unknown", expected)
+    assert classify_pay(html_to_text(html)) == ("unknown", expected)
 
 
 # ------------------------------------------- remote, hybrid, on-site badge
