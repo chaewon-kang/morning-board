@@ -252,15 +252,23 @@ export function payLine(item) {
   return isStr(item.pay_quote) && item.pay_quote !== "" ? `pay: ${quoted(item.pay_quote)}` : "";
 }
 
-// The visa lines of a card: each quote on its own line; else the visa types the
-// posting names; else "not mentioned". None for a Korean posting, where no visa is needed.
+// The visa lines of a card: each quote on its own line, then how many more visa
+// sentences the posting has; else the visa types the posting names; else no line
+// at all, since a missing line means only that the board found no such wording.
+// None for a Korean posting, where no visa is needed.
 export function visaLines(item) {
   if (item.region === "KR") return [];
   const quotes = visaQuotes(item);
-  if (quotes.length) return quotes.map((q) => ({ text: `visa: ${quoted(q)}`, quoted: true }));
+  if (quotes.length) {
+    const lines = quotes.map((q) => ({ text: `visa: ${quoted(q)}`, quoted: true }));
+    const more = item.visa_more;
+    if (Number.isInteger(more) && more > 0) {
+      lines.push({ text: `+ ${more} more visa ${more === 1 ? "sentence" : "sentences"} in the posting`, quoted: false });
+    }
+    return lines;
+  }
   const mentions = visaMentions(item);
-  if (mentions.length) return [{ text: `visa: mentions ${mentions.join(", ")}`, quoted: false }];
-  return [{ text: "visa: not mentioned", quoted: false }];
+  return mentions.length ? [{ text: `visa: mentions ${mentions.join(", ")}`, quoted: false }] : [];
 }
 
 const TAG_WORDS = { KR: "Korea", US: "US", CA: "CA", UK: "UK", GLOBAL: "remote · global" };

@@ -69,8 +69,12 @@ def _check_item(item, slugs: set[str], where: str) -> list[str]:
     quotes = item.get("visa_quotes", [])
     if not isinstance(quotes, list) or any(not isinstance(q, str) or len(q) > QUOTE_MAX for q in quotes):
         problems.append(f"{where}: visa_quotes must be a list of strings of at most {QUOTE_MAX} characters")
-    if "pay_quote" in item and not isinstance(item["pay_quote"], str):
-        problems.append(f"{where}: pay_quote must be a string")
+    pay = item.get("pay_quote", "")
+    if not isinstance(pay, str) or len(pay) > QUOTE_MAX:
+        problems.append(f"{where}: pay_quote must be a string of at most {QUOTE_MAX} characters")
+    more = item.get("visa_more", 0)
+    if not isinstance(more, int) or isinstance(more, bool) or more < 0:
+        problems.append(f"{where}: visa_more must be a whole number, 0 or more")
     matches = item.get("matches", [])
     if not isinstance(matches, list):
         problems.append(f"{where}: matches must be a list")

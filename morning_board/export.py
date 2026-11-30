@@ -34,6 +34,7 @@ def _item_dict(item: Item, report: RunReport) -> dict:
         "sponsorship": "unknown",  # constant, for a cached copy of the page from before quotes
         "visa_mentions": list(item.visa_mentions),
         "visa_quotes": list(item.visa_quotes),
+        "visa_more": item.visa_more,
         "paid": item.paid,
         "pay_quote": item.pay_quote,
         "origin": item.origin,
@@ -61,10 +62,11 @@ def _exported_items(report: RunReport) -> list[dict]:
 
 def _carried_dict(old: dict) -> dict:
     """Yesterday's item in today's shape: a board published before source_name
-    or the quotes existed gets them empty, and its verdicts are not carried."""
+    or the quotes existed gets them empty, and its verdicts are not carried
+    (an old "no" for pay was read from prose, which never hides a job now)."""
     return {
-        "source_name": "", "visa_quotes": [], "pay_quote": "", **old,
-        "sponsorship": "unknown", "paid": "no" if old.get("paid") == "no" else "unknown",
+        "source_name": "", "visa_quotes": [], "visa_more": 0, "pay_quote": "", **old,
+        "sponsorship": "unknown", "paid": "unknown",
     }
 
 

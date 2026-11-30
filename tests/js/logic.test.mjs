@@ -355,24 +355,47 @@ test("the visa line quotes the posting, one line per quote, in typographic quote
   assert.deepEqual(visaTexts(byId("greenhouse:example-03:3")), [
     "visa: “We sponsor H-1B visas for this role.”",
     "visa: “Visa questions are welcome during the first call.”",
+    "+ 1 more visa sentence in the posting",
   ]);
 });
 
-test("with no quote the visa line names the visa types mentioned, else says not mentioned", () => {
+test("a full pair of quotes says how many visa sentences it left out", () => {
+  const base = byId("greenhouse:example-03:3");
+  assert.deepEqual(visaLines({ ...base, visa_more: 3 }).at(-1), {
+    text: "+ 3 more visa sentences in the posting", quoted: false,
+  });
+  for (const odd of [0, -1, "2", true, 1.5, undefined]) {
+    assert.equal(visaLines({ ...base, visa_more: odd }).length, 2, String(odd));
+  }
+  // No quotes, no count: the line would have nothing to follow.
+  assert.deepEqual(visaTexts({ ...base, visa_quotes: [], visa_mentions: [], visa_more: 2 }), []);
+});
+
+test("with no quote the visa line names the visa types mentioned, and otherwise there is no line", () => {
   assert.deepEqual(visaLines(byId("greenhouse:example-02:2")), [{ text: "visa: mentions H-1B, J-1", quoted: false }]);
-  assert.deepEqual(visaLines(byId("greenhouse:example-13:13")), [{ text: "visa: not mentioned", quoted: false }]);
-  assert.deepEqual(visaTexts(boardItem), ["visa: not mentioned"]);
+  // Never "not mentioned": no line means the board found no such wording, not that the employer said no.
+  assert.deepEqual(visaLines(byId("greenhouse:example-13:13")), []);
+  assert.deepEqual(visaLines(boardItem), []);
+  for (const item of allItems) {
+    for (const line of visaLines(item)) assert.ok(!/not mentioned/.test(line.text), line.text);
+  }
+});
+
+test("the page says once what a missing visa or pay line means", () => {
+  const html = readFileSync(new URL("../../public/index.html", import.meta.url), "utf8");
+  assert.ok(html.includes("A visa or pay line is shown only when the board found such wording in the posting. "
+    + "No line means none was found, not that the employer said no."));
 });
 
 test("a Korean posting carries no visa line", () => {
-  const kr = { ...byId("greenhouse:example-12:12"), visa_quotes: ["비자 지원 가능"], visa_mentions: ["E-7"] };
+  const kr = { ...byId("greenhouse:example-12:12"), visa_quotes: ["비자 지원 가능"], visa_mentions: ["E-7"], visa_more: 1 };
   assert.deepEqual(visaLines(kr), []);
 });
 
 test("odd quote data never breaks the visa line", () => {
   const base = byId("greenhouse:example-13:13");
-  assert.deepEqual(visaTexts({ ...base, visa_quotes: "We sponsor visas." }), ["visa: not mentioned"]);
-  assert.deepEqual(visaTexts({ ...base, visa_quotes: [3] }), ["visa: not mentioned"]);
+  assert.deepEqual(visaTexts({ ...base, visa_quotes: "We sponsor visas." }), []);
+  assert.deepEqual(visaTexts({ ...base, visa_quotes: [3] }), []);
   assert.deepEqual(visaTexts({ ...base, visa_quotes: ["", "a", "b", "c"] }), ["visa: “a”", "visa: “b”"]);
 });
 
@@ -382,11 +405,11 @@ test("the pay line quotes the stated pay, and is absent when nothing is stated",
   assert.equal(payLine({ ...byId("greenhouse:example-01:1"), pay_quote: 5 }), "");
 });
 
-test("a board from before quotes renders: no pay line, visa not mentioned", () => {
+test("a board from before quotes renders: no pay line, and a visa line only for a mention", () => {
   const old = byId("greenhouse:example-09:9");
-  assert.ok(!("visa_quotes" in old) && !("pay_quote" in old));
+  assert.ok(!("visa_quotes" in old) && !("pay_quote" in old) && !("visa_more" in old));
   assert.equal(payLine(old), "");
-  assert.deepEqual(visaTexts(old), ["visa: not mentioned"]);
+  assert.deepEqual(visaTexts(old), []);
   assert.deepEqual(visaTexts({ ...old, visa_mentions: ["J-1"] }), ["visa: mentions J-1"]);
 });
 

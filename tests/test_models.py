@@ -66,7 +66,7 @@ def test_item_rejects_bad_values(make_item, bad):
 
 def test_an_item_holds_quotes_and_no_sponsorship_verdict(make_item):
     item = make_item()
-    assert (item.visa_quotes, item.pay_quote, item.paid) == ((), "", "unknown")
+    assert (item.visa_quotes, item.visa_more, item.pay_quote, item.paid) == ((), 0, "", "unknown")
     assert not hasattr(item, "sponsorship")
 
 
