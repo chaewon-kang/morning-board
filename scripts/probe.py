@@ -23,10 +23,13 @@ sys.path.insert(0, str(ROOT))
 from morning_board.http import MAX_REDIRECTS, USER_AGENT  # noqa: E402
 
 MAX_TARGETS = 60
-HEAD_CHARS = 30_000
+HEAD_CHARS = 120_000
+MAX_HEAD_CHARS = 1_000_000
 MAX_BODY_BYTES = 5_000_000  # a research probe has no use for more than this of one answer
 MIN_INTERVAL = 2.0
 TIMEOUT = 20.0
+_OVERRIDE = re.compile(r"\s+\|\s+head=(\S*)\s*$")
+_RESULT_FILE = re.compile(r"\d\d\.json")
 _CHARSET = re.compile(r"charset\s*=\s*[\"']?([\w.:-]+)", re.IGNORECASE)
 
 
@@ -52,14 +55,26 @@ def is_textual(content_type: str) -> bool:
     return kind.startswith("text/") or "xml" in kind or "json" in kind
 
 
-def decode_head(body: bytes, content_type: str) -> str:
+def parse_target(line: str, default_head: int = HEAD_CHARS) -> tuple[str, int]:
+    """Split `ADDRESS | head=N` into the address and the head length (a bad N is ignored)."""
+    match = _OVERRIDE.search(line)
+    if not match:
+        return line.strip(), default_head
+    value = match.group(1)
+    head = default_head
+    if value.isascii() and value.isdigit() and int(value) > 0:
+        head = min(int(value), MAX_HEAD_CHARS)
+    return line[: match.start()].strip(), head
+
+
+def decode_head(body: bytes, content_type: str, head_chars: int = HEAD_CHARS) -> str:
     match = _CHARSET.search(content_type)
     charset = match.group(1) if match else "utf-8"
     try:
         text = body.decode(charset, errors="replace")
     except LookupError:
         text = body.decode("utf-8", errors="replace")
-    return text[:HEAD_CHARS]
+    return text[:head_chars]
 
 
 def write_json(path: Path, data) -> None:
@@ -74,19 +89,22 @@ def blank(url: str, error: str | None) -> dict:
         "content_type": "",
         "final_url": "",
         "bytes": 0,
+        "truncated": False,
         "body_head": "",
         "error": error,
     }
 
 
-def fetch_one(client: httpx.Client, url: str) -> dict:
+def fetch_one(client: httpx.Client, url: str, head_chars: int, max_body: int) -> dict:
     record = blank(url, None)
     try:
         with client.stream("GET", url) as response:
             body = b""
+            truncated = False
             for chunk in response.iter_bytes():
                 body += chunk
-                if len(body) >= MAX_BODY_BYTES:
+                if len(body) > max_body:
+                    body, truncated = body[:max_body], True
                     break
         content_type = response.headers.get("content-type", "")
         record.update(
@@ -94,7 +112,8 @@ def fetch_one(client: httpx.Client, url: str) -> dict:
             content_type=content_type,
             final_url=str(response.url),
             bytes=len(body),
-            body_head=decode_head(body, content_type) if is_textual(content_type) else "",
+            truncated=truncated,
+            body_head=decode_head(body, content_type, head_chars) if is_textual(content_type) else "",
         )
     except Exception as exc:  # noqa: BLE001 - a failure is data here, whatever its type
         record["status"] = None
@@ -110,18 +129,37 @@ def run_probe(
     clock: Callable[[], float] = time.monotonic,
     sleep: Callable[[float], None] = time.sleep,
     min_interval: float = MIN_INTERVAL,
+    head_chars: int = HEAD_CHARS,
+    max_body: int = MAX_BODY_BYTES,
 ) -> list[dict]:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.iterdir():  # an earlier run's own files only; nothing else, nothing outside
+        if old.is_file() and (_RESULT_FILE.fullmatch(old.name) or old.name == "index.json"):
+            old.unlink()
     last_request: dict[str, float] = {}
     index: list[dict] = []
-    for n, url in enumerate(targets, start=1):
+    for n, line in enumerate(targets, start=1):
+        url, head = parse_target(line, head_chars)
         if n > MAX_TARGETS:
-            index.append({"n": n, "url": url, "status": None, "bytes": 0, "error": f"skipped: over the limit of {MAX_TARGETS}"})
+            index.append(
+                {"n": n, "url": url, "status": None, "bytes": 0, "truncated": False,
+                 "error": f"skipped: over the limit of {MAX_TARGETS}"}
+            )
             continue
-        host = urlsplit(url).hostname if url.startswith(("http://", "https://")) else None
-        if not host:
-            record = blank(url, "refused: not http(s)")
+        error = None
+        host = None
+        if not url.startswith(("http://", "https://")):
+            error = "refused: not http(s)"
+        else:
+            try:
+                host = urlsplit(url).hostname
+            except ValueError:
+                pass
+            if not host:
+                error = "refused: invalid address"
+        if error:
+            record = blank(url, error)
         else:
             last = last_request.get(host)
             if last is not None:
@@ -129,10 +167,13 @@ def run_probe(
                 if remaining > 0:
                     sleep(remaining)
             last_request[host] = clock()
-            record = fetch_one(client, url)
+            record = fetch_one(client, url, head, max_body)
             last_request[host] = clock()
         write_json(out_dir / f"{n:02d}.json", record)
-        index.append({"n": n, "url": url, "status": record["status"], "bytes": record["bytes"], "error": record["error"]})
+        index.append(
+            {"n": n, "url": url, "status": record["status"], "bytes": record["bytes"],
+             "truncated": record["truncated"], "error": record["error"]}
+        )
     write_json(out_dir / "index.json", index)
     return index
 

@@ -45,7 +45,8 @@ def test_text_answer_is_recorded_with_its_head(tmp_path):
     assert rec["body_head"] == body
     assert rec["bytes"] == len(body)
     assert seen[0].headers["user-agent"] == USER_AGENT
-    assert index == [{"n": 1, "url": rec["url"], "status": 200, "bytes": rec["bytes"], "error": None}]
+    assert rec["truncated"] is False
+    assert index == [{"n": 1, "url": rec["url"], "status": 200, "bytes": rec["bytes"], "truncated": False, "error": None}]
     assert read(out, "index.json") == index
 
 
@@ -121,10 +122,58 @@ def test_xml_json_and_html_are_textual(tmp_path, ctype):
     assert read(out, "01.json")["body_head"] == "<a>é</a>"
 
 
-def test_head_is_cut_at_30000_characters(tmp_path):
-    _, out, _ = probe(tmp_path, ["https://a.example/big"], text_reply("x" * 50000))
+def test_head_is_cut_at_120000_characters_by_default(tmp_path):
+    _, out, _ = probe(tmp_path, ["https://a.example/big"], text_reply("x" * 150000))
     rec = read(out, "01.json")
-    assert len(rec["body_head"]) == 30000 and rec["bytes"] == 50000
+    assert len(rec["body_head"]) == 120000 and rec["bytes"] == 150000
+
+
+def test_a_line_can_ask_for_a_longer_head_up_to_a_million(tmp_path):
+    targets = ["https://a.example/one | head=130000", "https://b.example/two | head=5000000", "https://c.example/three"]
+    index, out, seen = probe(tmp_path, targets, text_reply("x" * 1_200_000))
+    assert len(read(out, "01.json")["body_head"]) == 130000
+    assert len(read(out, "02.json")["body_head"]) == 1_000_000
+    assert len(read(out, "03.json")["body_head"]) == 120000
+    assert index[0]["url"] == "https://a.example/one" and str(seen[0].url) == "https://a.example/one"
+
+
+@pytest.mark.parametrize("suffix", [" | head=abc", " | head=", " | head=0", " | head=-5", " | head=1.5"])
+def test_a_malformed_head_override_is_ignored(tmp_path, suffix):
+    _, out, seen = probe(tmp_path, ["https://a.example/x" + suffix], text_reply("x" * 150000))
+    assert len(read(out, "01.json")["body_head"]) == 120000
+    assert str(seen[0].url) == "https://a.example/x"
+
+
+def test_a_body_over_the_cap_is_cut_and_marked(tmp_path):
+    client = make_client(transport=httpx.MockTransport(text_reply("y" * 100)))
+    index = run_probe(["https://a.example/big"], tmp_path / "out", client, sleep=lambda s: None, max_body=60)
+    assert index[0]["truncated"] is True and index[0]["bytes"] == 60
+    rec = read(tmp_path / "out", "01.json")
+    assert rec["truncated"] is True and len(rec["body_head"]) == 60
+    exact = make_client(transport=httpx.MockTransport(text_reply("z" * 60)))
+    row = run_probe(["https://a.example/exact"], tmp_path / "out2", exact, sleep=lambda s: None, max_body=60)[0]
+    assert row["truncated"] is False and row["bytes"] == 60
+
+
+def test_a_malformed_address_is_refused_and_the_others_go_on(tmp_path):
+    index, out, seen = probe(tmp_path, ["https://a.example/1", "https://[x", "https://b.example/2"], text_reply())
+    assert len(seen) == 2 and len(index) == 3
+    bad = read(out, "02.json")
+    assert bad["status"] is None and bad["error"] == "refused: invalid address"
+    assert read(out, "03.json")["status"] == 200 and (out / "index.json").exists()
+
+
+def test_stale_results_are_removed_but_nothing_else(tmp_path):
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "07.json").write_text("{}", encoding="utf-8")
+    (out / "index.json").write_text("[]", encoding="utf-8")
+    (out / "notes.txt").write_text("keep", encoding="utf-8")
+    (out / "1.json").write_text("keep", encoding="utf-8")
+    probe(tmp_path, ["https://a.example/1", "https://b.example/2"], text_reply())
+    assert not (out / "07.json").exists()
+    assert (out / "notes.txt").read_text(encoding="utf-8") == "keep" and (out / "1.json").exists()
+    assert len(read(out, "index.json")) == 2
 
 
 def test_targets_file_skips_comments_and_blanks(tmp_path):
@@ -152,7 +201,7 @@ def test_more_than_sixty_addresses_are_not_all_requested(tmp_path):
     index, out, seen = probe(tmp_path, targets, text_reply())
     assert len(seen) == MAX_TARGETS == 60
     assert len(index) == 62
-    assert index[60] == {"n": 61, "url": targets[60], "status": None, "bytes": 0, "error": "skipped: over the limit of 60"}
+    assert index[60] == {"n": 61, "url": targets[60], "status": None, "bytes": 0, "truncated": False, "error": "skipped: over the limit of 60"}
     assert not (out / "61.json").exists()
     assert read(out, "index.json") == index
 
