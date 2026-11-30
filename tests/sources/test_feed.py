@@ -161,22 +161,79 @@ def test_an_explicit_location_element_is_kept_and_the_body_is_never_mined():
     assert mined.location_raw == ""
 
 
-def test_the_body_is_kept_for_matching_but_never_exported(items, repo_root):
-    from morning_board.classify import classify_item, load_rules
-    from morning_board.export import _exported_items
-    from morning_board.models import Match
-    from morning_board.pipeline import RunReport
+# The whole-project review's input: a post that does hold visa and pay wording.
+TELLING_POST = entry(
+    title="EEG Technician", link="https://neurostars.org/t/eeg-technician/1",
+    extra="<description><![CDATA[<p>We study sleep with EEG.</p>"
+          "<p>Visa sponsorship is available for this position.</p>"
+          "<p>Salary: $41,600 per year</p>]]></description>",
+)
+SLEEP_FIELD = """\
+name: Sleep
+include: [eeg, technician]
+exclude: []
+require_any: []
+weight: {job: 1, opp: 1, news: 1}
+sources: all
+"""
 
-    assert items[0].description_text
-    labelled = classify_item(items[0], None, load_rules(repo_root), prior=BOARD.region)
+
+class FeedAnswer:
+    """Stands in for the polite client and records what was asked."""
+
+    def __init__(self, body: bytes):
+        self.body, self.asked = body, []
+
+    def get(self, url):
+        self.asked.append(url)
+        return self.body
+
+
+def run_and_export(tmp_path, repo_root, boards_yaml: str) -> dict:
+    """The daily run's own path: run_daily, then export_site, then the check."""
+    from fetch import main
+
+    root = tmp_path / "root"
+    (root / "config").mkdir(parents=True)
+    (root / "fields").mkdir()
+    for name in ("regions.yaml", "visa.yaml"):
+        (root / "config" / name).write_bytes((repo_root / "config" / name).read_bytes())
+    (root / "fields" / "sleep.yaml").write_text(SLEEP_FIELD, encoding="utf-8")
+    (root / "config" / "employers.yaml").write_text("[]\n", encoding="utf-8")
+    (root / "config" / "boards.yaml").write_text(boards_yaml, encoding="utf-8")
+    http = FeedAnswer(rss(TELLING_POST))
     now = datetime(2026, 11, 30, tzinfo=timezone.utc)
-    matches = {labelled.id: [Match(labelled.id, "neuro", 1.0, ("neuroimaging",))]}
-    report = RunReport(now, [labelled], matches, [], {labelled.id: "2026-11-30"}, frozenset(), ())
-    exported = _exported_items(report)
-    text = json.dumps(exported)
-    assert "multivariate" not in text and "recruiting a post-doctoral" not in text
-    assert "description_text" not in exported[0]
-    assert exported[0]["source_name"] == "NeuroStars" and exported[0]["org"] == ""
+    assert main(["--out", "out"], root=root, http=http, now=now, systems=SYSTEMS) == 0
+    assert http.asked == ["https://neurostars.org/tag/jobs.rss"]
+    return {name: (root / "out" / name).read_text(encoding="utf-8") for name in ("jobs.json", "meta.json")}
+
+
+NEUROSTARS = """\
+- id: neurostars
+  name: NeuroStars
+  kind: feed
+  url: https://neurostars.org/tag/jobs.rss
+  origin: board
+"""
+
+
+def test_the_body_is_kept_for_matching_but_none_of_it_is_exported(tmp_path, repo_root):
+    """A board's posts are not quoted (excerpts is false unless the board says
+    true): the card gets the count of visa sentences, a label, and no words of the post."""
+    files = run_and_export(tmp_path, repo_root, NEUROSTARS)
+    for text in files.values():
+        for words in ("We study sleep", "Visa sponsorship is available", "41,600", "per year", "description_text"):
+            assert words not in text, words
+    (item,) = json.loads(files["jobs.json"])["items"]
+    assert (item["visa_quotes"], item["pay_quote"], item["visa_more"]) == ([], "", 1)
+    assert item["source_name"] == "NeuroStars" and item["org"] == ""
+
+
+def test_a_board_that_allows_excerpts_is_quoted(tmp_path, repo_root):
+    files = run_and_export(tmp_path, repo_root, NEUROSTARS + "  excerpts: true\n")
+    (item,) = json.loads(files["jobs.json"])["items"]
+    assert item["visa_quotes"] == ["Visa sponsorship is available for this position."]
+    assert (item["pay_quote"], item["visa_more"]) == ("$41,600 per year", 0)
 
 
 def test_one_hostile_entry_does_not_stop_its_siblings():

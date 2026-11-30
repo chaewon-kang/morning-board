@@ -250,6 +250,10 @@ The research note, [docs/research/step-2-sources.md](docs/research/step-2-source
 
 **The user's to reverse:** yes. Reading a board's terms and finding no ban is the way to promote it; SOURCES.md says what is still unknown for each.
 
+**Amended after the whole-project review (2026-11-30): a board's posts are not quoted.** NeuroStars was accepted on the condition that a card shows only a post's title, its link and the board's own labels, because its posts are licensed CC BY-NC-SA 3.0. The quotation change (Q28) had begun quoting visa and pay sentences from board posts too, and two NeuroStars cards showed a pay excerpt. Now a board's posts are quoted only when its entry in `config/boards.yaml` says `excerpts: true`; NeuroStars says `false`. Its cards show the number of visa sentences found ("2 visa sentences in the posting, not quoted") and the visa types named, which are labels, not the post's words.
+
+**The user's to choose:** the user may allow short attributed excerpts from NeuroStars posts by setting `excerpts: true` on its entry. The licence allows sharing with credit, for non-commercial use, under the same licence. This is not legal advice.
+
 ### Q30 — Why is Hacker News link-only, and what would allowing it bring?
 
 **Decision (2026-11-30):** link-only. The Y Combinator Terms of Use, which cover the site and, as far as the probe could tell (an inference), "all subdomains", ban robots, scraping and data gathering and say any use not "specifically authorized" is prohibited. The official API's own page states no terms and no limit beyond "There is currently no rate limit." Because the terms are unclear for the API, the bar says link-only. Scraping the site's pages is rejected outright.

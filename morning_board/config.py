@@ -162,6 +162,8 @@ def _parse_board(entry, where: str) -> Board:
         raise ConfigError(f"{where}: 'id' must be lower-case words joined by hyphens")
     if not entry["name"].strip():
         raise ConfigError(f"{where}: 'name' must not be empty")
+    if not isinstance(entry.get("excerpts", False), bool):
+        raise ConfigError(f"{where}: 'excerpts' must be true or false")
     if entry["kind"] not in BOARD_KINDS:
         raise ConfigError(f"{where}: 'kind' must be one of {BOARD_KINDS}")
     if entry["kind"] == "feed" and not entry.get("url", "").startswith(("http://", "https://")):

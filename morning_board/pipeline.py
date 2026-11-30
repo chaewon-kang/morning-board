@@ -153,7 +153,8 @@ def run_daily(
                             lambda item, employer=employer: classify_item(item, employer, rules)))
     for board in load_boards(root):
         targets.append((systems.get(board.kind), board, board.kind,
-                        lambda item, board=board: classify_item(item, None, rules, prior=board.region)))
+                        lambda item, board=board: classify_item(item, None, rules, prior=board.region,
+                                                                excerpts=board.excerpts)))
 
     for module, target, system, classify in targets:
         source_id = f"{module.SYSTEM if module else system}:{target.slug}"

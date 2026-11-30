@@ -426,18 +426,31 @@ def _visa_anchor(sentence: str, rules: Rules) -> tuple[int, int]:
     return min(spans) if spans else (0, 0)
 
 
-def classify_visa(text: str, rules: Rules) -> tuple[tuple[str, ...], tuple[str, ...], int]:
-    """(quotes, visa_mentions, more). At most two sentences about visas, as
-    written, best ranked first and in the posting's order within a rank, and
-    how many sentences of ranks 0 to 3 were left out (rank 4, a sponsor with
-    only a context word, takes a slot left over and is never counted).
-    Nothing is concluded from them."""
+def _visa_units(text: str, rules: Rules) -> list[tuple[int, Unit]]:
+    """Each distinct unit about visas with its rank, best ranked first and in
+    the posting's order within a rank."""
     found: list[tuple[int, Unit]] = []
     for unit in _units(text):
         rank = _rank(unit[0], rules)
         if rank is not None and unit[0] not in (u[0] for _, u in found):
             found.append((rank, unit))
     found.sort(key=lambda pair: pair[0])
+    return found
+
+
+def visa_count(text: str, rules: Rules) -> int:
+    """How many sentences about visas the posting has, of ranks 0 to 3: what
+    a card says in place of quotes it may not show."""
+    return sum(1 for rank, _ in _visa_units(text, rules) if rank < 4)
+
+
+def classify_visa(text: str, rules: Rules) -> tuple[tuple[str, ...], tuple[str, ...], int]:
+    """(quotes, visa_mentions, more). At most two sentences about visas, as
+    written, best ranked first and in the posting's order within a rank, and
+    how many sentences of ranks 0 to 3 were left out (rank 4, a sponsor with
+    only a context word, takes a slot left over and is never counted).
+    Nothing is concluded from them."""
+    found = _visa_units(text, rules)
     quotes: list[str] = []
     more = 0
     for rank, unit in found:
@@ -513,12 +526,19 @@ def classify_pay(text: str) -> tuple[str, str]:
 
 # ------------------------------------------------------------------- item
 
-def classify_item(item: Item, employer: Employer | None, rules: Rules, *, prior: str | None = None) -> Item:
+def classify_item(item: Item, employer: Employer | None, rules: Rules, *, prior: str | None = None,
+                  excerpts: bool = True) -> Item:
     """A labelled copy of `item`. The employer's region is the prior for the
     place; its lottery-exempt flag is copied. With no employer, `prior` (an
     employer's own feed region) is the prior; with neither there is none, so
     a posting without a place stays UNKNOWN. Visa wording is read for jobs
-    only, and not quoted for Korean postings, where no visa is needed."""
+    only, and not quoted for Korean postings, where no visa is needed.
+
+    With `excerpts` false (a board whose posts may not be shown, such as one
+    under a licence that asks for it) nothing of the text is quoted: no pay
+    quote and no visa quote, only `visa_more`, the count of visa sentences
+    found, and the names of the visa types mentioned. A count and a name are
+    labels, not the post's words."""
     prior = employer.region if employer else prior
     region, eligible = classify_region(item.location_raw, prior, rules)
     paid, pay_quote = classify_pay(item.description_text)
@@ -527,7 +547,7 @@ def classify_item(item: Item, employer: Employer | None, rules: Rules, *, prior:
         eligible_regions=eligible,
         remote=classify_remote(item.location_raw, item.description_text),
         paid=paid,
-        pay_quote=pay_quote,
+        pay_quote=pay_quote if excerpts else "",
     )
     if employer:
         changes["h1b_lottery_exempt"] = employer.h1b_lottery_exempt
@@ -535,5 +555,7 @@ def classify_item(item: Item, employer: Employer | None, rules: Rules, *, prior:
         quotes, mentions, more = classify_visa(item.description_text, rules)
         changes["visa_mentions"] = mentions
         if region != "KR":
+            if not excerpts:
+                quotes, more = (), visa_count(item.description_text, rules)
             changes.update(visa_quotes=quotes, visa_more=more)
     return replace(item, **changes)

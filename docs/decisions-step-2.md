@@ -13,7 +13,7 @@ The last section lists the small defects that are still open. The whole-project 
 
 ## Boards
 
-5. **A board's posts are shown as title, link and the board's own labels only, with the board named on the card.** NeuroStars posts are licensed CC BY-NC-SA 3.0, so no post body is republished (the body is read for matching and never exported). *Cost:* none known.
+5. **A board's posts are shown as title, link and the board's own labels only, with the board named on the card.** NeuroStars posts are licensed CC BY-NC-SA 3.0, so no post body is republished (the body is read for matching and never exported). *Cost:* none known. *Broken and mended:* the quotation change (entry 9) quoted visa and pay sentences from board posts too, until the whole-project review found it; entry 21 restores the condition.
 6. **A board's source id is `<kind>:<id>`, and a board exposes `slug`.** The health check and the carry-over of yesterday's postings then work for boards exactly as for employers. *Cost:* the export code depends on that form (see the open findings).
 7. **An empty employer is valid all the way through, and a board never lends a place.** A board post often names neither. The card says "employer not stated", and the place is unknown unless the post gives one. *Cost:* such cards say less.
 
@@ -38,6 +38,12 @@ The last section lists the small defects that are still open. The whole-project 
 18. **Only the session that leads the work pushes**, to `main` and to probe branches. Workers never push. *Why:* a push is outward-facing. *Cost:* a little waiting.
 19. **How the first session coordinated its work.** Work continued in place on the branch `step-1`, one writer in the tree at a time, with reviews overlapping the next task, so a fix could land on top of a later commit. Commits use the repository's no-reply identity with the writing assistant named in the trailer, as in step 1. Tests run as `uv run python -m pytest` and a Node test glob, together as `npm test`, with no `__init__.py` under `tests/`. *Cost:* none beyond the late fixes.
 20. **The question about labels (entry 9) was put to the user, and the work went ahead on option A in the meantime.** That is the rule in HANDOVER.md: decide, record, proceed, unless the step is irreversible or outward-facing. *Cost:* the user may find the page changed; QUESTIONS.md Q28 records it and the user may reverse it.
+
+## After the whole-project review
+
+The review and what was done about each of its findings are in [review-step-2.md](review-step-2.md). These are the rulings its fix wave made.
+
+21. **A board's posts are not quoted unless the board's entry allows it.** A board carries `excerpts`, false unless `config/boards.yaml` says `true`; NeuroStars says `false`. For such a board's posts the card shows no visa quote and no pay quote, only the number of visa sentences found ("2 visa sentences in the posting, not quoted") and the visa types named: a count and a name are labels, not the post's words. Employers' own postings are quoted as before. *Why:* entry 5's condition, which the quotation change had broken. *Cost:* a NeuroStars card shows no pay or visa wording; the reader opens the post. The user may allow short attributed excerpts (QUESTIONS.md Q29).
 
 ## Small findings still open
 

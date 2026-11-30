@@ -10,7 +10,7 @@ export const DEFAULT_PREFS = Object.freeze({
   fields: null, // null means every field
   regions: PLACES,
   directOnly: false,
-  visaOnly: false, // only cards that quote or name something about visas
+  visaOnly: false, // only cards that show a visa line
   remoteOnly: false,
   showOther: false,
   titleOnly: true, // only cards with a keyword in the title
@@ -61,7 +61,7 @@ const visaMentions = (item) => (strList(item.visa_mentions) ? item.visa_mentions
 
 function passesJobFilters(item, prefs) {
   if (prefs.directOnly && item.origin !== "direct") return false;
-  if (prefs.visaOnly && !visaQuotes(item).length && !visaMentions(item).length) return false;
+  if (prefs.visaOnly && !visaLines(item).length) return false; // exactly the cards that show a visa line
   if (prefs.remoteOnly && item.remote !== "remote" && item.remote !== "remote_global") return false;
   return true;
 }
@@ -256,19 +256,22 @@ export function payLine(item) {
 // sentences the posting has; else the visa types the posting names; else no line
 // at all, since a missing line means only that the board found no such wording.
 // None for a Korean posting, where no visa is needed.
+// With no quote but a count (a board whose posts are not quoted, or a sentence too long
+// to quote), the card says how many visa sentences the posting has, then any visa types named.
 export function visaLines(item) {
   if (item.region === "KR") return [];
   const quotes = visaQuotes(item);
+  const more = Number.isInteger(item.visa_more) && item.visa_more > 0 ? item.visa_more : 0;
+  const sentences = more === 1 ? "sentence" : "sentences";
   if (quotes.length) {
     const lines = quotes.map((q) => ({ text: `visa: ${quoted(q)}`, quoted: true }));
-    const more = item.visa_more;
-    if (Number.isInteger(more) && more > 0) {
-      lines.push({ text: `+ ${more} more visa ${more === 1 ? "sentence" : "sentences"} in the posting`, quoted: false });
-    }
+    if (more) lines.push({ text: `+ ${more} more visa ${sentences} in the posting`, quoted: false });
     return lines;
   }
+  const lines = more ? [{ text: `${more} visa ${sentences} in the posting, not quoted`, quoted: false }] : [];
   const mentions = visaMentions(item);
-  return mentions.length ? [{ text: `visa: mentions ${mentions.join(", ")}`, quoted: false }] : [];
+  if (mentions.length) lines.push({ text: `visa: mentions ${mentions.join(", ")}`, quoted: false });
+  return lines;
 }
 
 const TAG_WORDS = { KR: "Korea", US: "US", CA: "CA", UK: "UK", GLOBAL: "remote · global" };

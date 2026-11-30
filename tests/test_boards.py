@@ -123,6 +123,44 @@ def test_prior_is_used_without_an_employer_and_ignored_with_one(rules, make_item
     assert classify_item(item, us, rules, prior="UK").region == "US"
 
 
+# ------------------------------------------------------------------ excerpts
+
+TELLING = ("We study sleep with EEG.\nVisa sponsorship is available for this position.\n"
+           "We sponsor H-1B visas.\nSalary: $41,600 per year")
+
+
+def test_a_board_without_excerpts_gives_a_count_and_no_words(rules, make_item):
+    item = make_item(org="", location_raw="", origin="board", source_id="feed:b", description_text=TELLING)
+    out = classify_item(item, None, rules, excerpts=False)
+    assert (out.visa_quotes, out.pay_quote, out.visa_more) == ((), "", 2)
+    assert out.visa_mentions == ("H-1B",)  # a label, not the post's words
+    quoted = classify_item(item, None, rules)  # an employer's own posting: unchanged
+    assert len(quoted.visa_quotes) == 2 and quoted.pay_quote == "$41,600 per year" and quoted.visa_more == 0
+
+
+def test_the_count_leaves_out_the_noise_rank_and_korean_postings(rules, make_item):
+    noise = make_item(description_text="Our executive sponsors support remote work.", location_raw="")
+    assert classify_item(noise, None, rules).visa_quotes  # rank 4: quoted when a slot is free
+    assert classify_item(noise, None, rules, excerpts=False).visa_more == 0  # but never counted
+    kr = make_item(description_text=TELLING, location_raw="Seoul, South Korea")
+    out = classify_item(kr, None, rules, excerpts=False)
+    assert (out.region, out.visa_quotes, out.visa_more) == ("KR", (), 0)
+
+
+def test_excerpts_is_false_unless_a_board_says_true(tmp_path):
+    (plain,) = load_boards(write_boards(tmp_path, entry()))
+    assert plain.excerpts is False
+    (allowed,) = load_boards(write_boards(tmp_path, entry(excerpts=True)))
+    assert allowed.excerpts is True
+    with pytest.raises(ConfigError, match="boards.yaml.*excerpts"):
+        load_boards(write_boards(tmp_path, entry(excerpts="yes")))
+
+
+def test_neurostars_posts_are_not_quoted(repo_root):
+    (neurostars,) = [b for b in load_boards(repo_root) if b.id == "neurostars"]
+    assert neurostars.excerpts is False
+
+
 # ------------------------------------------------------------------ export
 
 def health(source_id, status="ok", reason=""):

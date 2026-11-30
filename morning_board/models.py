@@ -38,7 +38,7 @@ class Item:
     remote: str = "unknown"
     visa_mentions: tuple[str, ...] = ()
     visa_quotes: tuple[str, ...] = ()  # the posting's own sentences about visas, at most two
-    visa_more: int = 0  # further sentences about visas in the posting, not quoted
+    visa_more: int = 0  # sentences about visas in the posting, not quoted (every one, for a board without excerpts)
     paid: str = "unknown"
     pay_quote: str = ""  # stated pay, quoted from the employer's pay field or a pay line
     h1b_lottery_exempt: bool = False
@@ -100,6 +100,7 @@ class Board:
     why: str = ""
     verified: str = ""
     verified_result: str = ""
+    excerpts: bool = False  # may a post's own words (visa and pay sentences) be shown? Only if the board says so
 
     @property
     def slug(self) -> str:

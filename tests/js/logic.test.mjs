@@ -367,8 +367,37 @@ test("a full pair of quotes says how many visa sentences it left out", () => {
   for (const odd of [0, -1, "2", true, 1.5, undefined]) {
     assert.equal(visaLines({ ...base, visa_more: odd }).length, 2, String(odd));
   }
-  // No quotes, no count: the line would have nothing to follow.
-  assert.deepEqual(visaTexts({ ...base, visa_quotes: [], visa_mentions: [], visa_more: 2 }), []);
+  // No quotes but a count: the sentences were found and not quoted, and the card says so.
+  assert.deepEqual(visaTexts({ ...base, visa_quotes: [], visa_mentions: [], visa_more: 2 }),
+    ["2 visa sentences in the posting, not quoted"]);
+});
+
+test("visa sentences found but not quoted are counted on the card, before any visa types named", () => {
+  const base = byId("greenhouse:example-13:13");
+  assert.deepEqual(visaLines({ ...base, visa_quotes: [], visa_mentions: [], visa_more: 1 }), [
+    { text: "1 visa sentence in the posting, not quoted", quoted: false },
+  ]);
+  assert.deepEqual(visaTexts({ ...boardItem, visa_quotes: [], visa_mentions: ["H-1B"], visa_more: 2 }), [
+    "2 visa sentences in the posting, not quoted", "visa: mentions H-1B",
+  ]);
+  for (const odd of [0, -1, "2", true, 1.5, undefined]) {
+    assert.deepEqual(visaTexts({ ...base, visa_quotes: [], visa_mentions: [], visa_more: odd }), [], String(odd));
+  }
+});
+
+test("'mentions visas only' keeps exactly the cards that show a visa line", () => {
+  const base = byId("greenhouse:example-13:13");
+  const odd = [
+    { ...base, id: "x:count", visa_quotes: [], visa_mentions: [], visa_more: 1 },
+    { ...base, id: "x:kr", region: "KR", eligible_regions: ["KR"], visa_quotes: ["비자 지원"], visa_mentions: ["E-7"], visa_more: 1 },
+    { ...base, id: "x:none", visa_quotes: [], visa_mentions: [], visa_more: 0 },
+  ];
+  const everything = [...allItems, ...odd];
+  const shown = new Set(ids(selectCards(everything, prefs({ visaOnly: true, showOther: true }))));
+  for (const card of selectCards(everything, prefs({ showOther: true }))) {
+    assert.equal(shown.has(card.id), visaLines(card).length > 0, card.id);
+  }
+  assert.ok(shown.has("x:count") && !shown.has("x:kr") && !shown.has("x:none"));
 });
 
 test("with no quote the visa line names the visa types mentioned, and otherwise there is no line", () => {
