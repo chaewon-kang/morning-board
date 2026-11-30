@@ -65,7 +65,7 @@ These would make the project a failure even if it technically works:
 
 **A. GitHub first, small and real — chosen.** Put the project on GitHub at once. A daily job fetches from a first batch of verified employer hiring pages and 사람인, and publishes a simple page with field and place switches. Then grow in steps. *Trade-off:* the first version is small and jobs-only. But it is live before the development machine is gone, and every source is tested where it will really run.
 
-**B. The brief's order, local first.** Build the full foundation locally, then sources, page, feedback and insights, with GitHub last. *Trade-off:* the most thorough base. But the local network blocks university sources, so they cannot be tested there, and the development machine is gone before the project reaches GitHub.
+**B. The brief's order, local first.** Build the full foundation locally, then sources, page, feedback and insights, with GitHub last. *Trade-off:* the most thorough base. But university sources could not be reached from the first development network, so they cannot be tested there, and the development machine is gone before the project reaches GitHub.
 
 **C. Source list first, board second.** Research a checked list of hiring pages and hand it over as a page to use by hand; build the board afterwards. *Trade-off:* useful within a day, but the user keeps clicking through pages until the board exists.
 

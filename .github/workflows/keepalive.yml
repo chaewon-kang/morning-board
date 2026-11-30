@@ -1,9 +1,10 @@
 name: Keep the schedule awake
 
 # GitHub pauses the scheduled workflows of a public repository after 60 days
-# without repository activity. Once a week this enables the daily workflow
-# again through GitHub's API, which keepalive workflows use to reset that
-# 60-day pause; enabling a workflow that is already enabled changes nothing
+# without repository activity. Once a week this enables the daily workflow,
+# and itself, again through GitHub's API, which keepalive workflows use to
+# reset that 60-day pause; this workflow is scheduled too, so the same rule
+# could pause it. Enabling a workflow that is already enabled changes nothing
 # else. If it ever stops working, the page itself says "This board was last
 # updated <n> days ago" once the board is more than 36 hours old.
 on:
@@ -19,8 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Enable the daily workflow again
-        run: gh workflow enable daily.yml
+      - name: Enable the daily workflow and this one again
+        run: |
+          gh workflow enable daily.yml
+          gh workflow enable keepalive.yml
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

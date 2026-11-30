@@ -108,13 +108,14 @@ def test_yesterdays_board_tells_404_from_a_failed_download():
     assert "|| rm -f" not in script  # a failed download is no longer mistaken for "no board yet"
 
 
-def test_keepalive_only_reenables_the_daily_workflow():
+def test_keepalive_only_reenables_the_daily_workflow_and_itself():
     wf = load(KEEPALIVE)
     assert "schedule" in triggers(wf) and "workflow_dispatch" in triggers(wf)
     assert permissions(wf) == {"actions": "write"}
     assert not any("uses" in s for s in steps(wf))  # no third-party action
     (step,) = steps(wf)
-    assert step["run"].strip() == "gh workflow enable daily.yml"
+    # Itself too: a scheduled keepalive is paused by the same 60-day rule.
+    assert step["run"].strip().splitlines() == ["gh workflow enable daily.yml", "gh workflow enable keepalive.yml"]
     assert step["env"] == {"GH_TOKEN": "${{ github.token }}", "GH_REPO": "${{ github.repository }}"}
 
 
