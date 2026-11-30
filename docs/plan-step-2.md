@@ -159,8 +159,8 @@ def classify_item(item, employer, rules, *, prior: str | None = None) -> Item   
 **Files:**
 - Modify: `config/employers.yaml`, `SOURCES.md`
 
-- [ ] **Step 1:** From section 3 of the research file, add the employers whose identity was shown by their own board content. Korean employers get `region: KR`. Skip any whose postings are only in continental Europe.
-- [ ] **Step 2:** `uv run python scripts/verify_employers.py --write` until it exits 0; an entry that is not `ok` becomes link-only or is removed. `tests/test_employers.py` passes unchanged. `npm test`. Commit.
+- [x] **Step 1:** From section 3 of the research file, add the employers whose identity was shown by their own board content. Korean employers get `region: KR`. Skip any whose postings are only in continental Europe.
+- [x] **Step 2:** `uv run python scripts/verify_employers.py --write` until it exits 0; an entry that is not `ok` becomes link-only or is removed. `tests/test_employers.py` passes unchanged. `npm test`. Commit.
 
 ### Task 8: Carried over from the step 1 review
 

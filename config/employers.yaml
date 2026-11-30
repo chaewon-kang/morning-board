@@ -1000,3 +1000,175 @@
   why: Medical imaging AI in Seoul.
   verified: '2026-11-27'
   verified_result: 'link-only: page answered 200'
+- name: Faculty
+  type: company
+  system: ashby
+  slug: faculty
+  careers_url: https://jobs.ashbyhq.com/faculty
+  region: UK
+  fields:
+  - medical-ai
+  - health-product-planning
+  - ux-design
+  h1b_lottery_exempt: false
+  why: London applied-AI company that works with health and public-sector clients; data science, engineering and product roles.
+  verified: '2026-11-30'
+  verified_result: 'ok: 92 postings'
+- name: Cohere
+  type: company
+  system: ashby
+  slug: cohere
+  careers_url: https://jobs.ashbyhq.com/cohere
+  region: CA
+  fields:
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Toronto-based enterprise language-model company; mostly engineering and research, not health.
+  verified: '2026-11-30'
+  verified_result: 'ok: 122 postings'
+- name: TwelveLabs
+  type: company
+  system: ashby
+  slug: twelve-labs
+  careers_url: https://jobs.ashbyhq.com/twelve-labs
+  region: KR
+  fields:
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Video-understanding AI company with a Seoul office; English-language engineering and product roles, not health.
+  verified: '2026-11-30'
+  verified_result: 'ok: 9 postings'
+- name: Sendbird
+  type: company
+  system: greenhouse
+  slug: sendbird
+  careers_url: https://job-boards.greenhouse.io/sendbird
+  region: KR
+  fields:
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Chat and messaging software company with a Seoul office; engineering, product and design roles, not health.
+  verified: '2026-11-30'
+  verified_result: 'ok: 4 postings'
+- name: Coupang
+  type: company
+  system: greenhouse
+  slug: coupang
+  careers_url: https://job-boards.greenhouse.io/coupang
+  region: KR
+  fields:
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Seoul-headquartered online retailer; a very large board, mostly not health.
+  verified: '2026-11-30'
+  verified_result: 'ok: 666 postings'
+- name: Isomorphic Labs
+  type: company
+  system: greenhouse
+  slug: isomorphiclabs
+  careers_url: https://job-boards.greenhouse.io/isomorphiclabs
+  region: UK
+  fields:
+  - medical-ai
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: London AI drug-discovery company; machine-learning and computational-biology research roles.
+  verified: '2026-11-30'
+  verified_result: 'ok: 38 postings'
+- name: The Allen Institute for Artificial Intelligence (Ai2)
+  type: research_institute
+  system: greenhouse
+  slug: thealleninstitute
+  careers_url: https://job-boards.greenhouse.io/thealleninstitute
+  region: US
+  fields:
+  - medical-ai
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Nonprofit AI research institute in Seattle, separate from the Allen Institute for Brain Science; research engineering and ML roles.
+  verified: '2026-11-30'
+  verified_result: 'ok: 21 postings'
+- name: Waabi
+  type: company
+  system: lever
+  slug: waabi
+  careers_url: https://jobs.lever.co/waabi
+  region: CA
+  fields:
+  - ux-design
+  h1b_lottery_exempt: false
+  why: Toronto autonomous-driving AI company; machine-learning research and engineering, not health.
+  verified: '2026-11-30'
+  verified_result: 'ok: 80 postings'
+- name: Lancaster University
+  type: university
+  system: link_only
+  slug: lancaster-university
+  careers_url: https://hr-jobs.lancaster.ac.uk/
+  region: UK
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: UK university; academic, research and professional-services vacancies on its own jobs site.
+  verified: '2026-11-30'
+  verified_result: 'link-only: jobs site answered 200 from a hosted runner on 2026-11-30; terms not read'
+- name: London School of Hygiene & Tropical Medicine
+  type: university
+  system: link_only
+  slug: london-school-of-hygiene-tropical-medicine
+  careers_url: https://jobs.lshtm.ac.uk/
+  region: UK
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: UK university; academic, research and professional-services vacancies on its own jobs site.
+  verified: '2026-11-30'
+  verified_result: 'link-only: jobs site answered 200 from a hosted runner on 2026-11-30; terms not read'
+- name: Royal Holloway, University of London
+  type: university
+  system: link_only
+  slug: royal-holloway-university-of-london
+  careers_url: https://jobs.royalholloway.ac.uk/
+  region: UK
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: UK university; academic, research and professional-services vacancies on its own jobs site.
+  verified: '2026-11-30'
+  verified_result: 'link-only: jobs site answered 200 from a hosted runner on 2026-11-30; terms not read'
+- name: University of Brighton
+  type: university
+  system: link_only
+  slug: university-of-brighton
+  careers_url: https://jobs.brighton.ac.uk/
+  region: UK
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: UK university; academic, research and professional-services vacancies on its own jobs site.
+  verified: '2026-11-30'
+  verified_result: 'link-only: jobs site answered 200 from a hosted runner on 2026-11-30; terms not read'
+- name: University of Derby
+  type: university
+  system: link_only
+  slug: university-of-derby
+  careers_url: https://jobs.derby.ac.uk/
+  region: UK
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: UK university; academic, research and professional-services vacancies on its own jobs site.
+  verified: '2026-11-30'
+  verified_result: 'link-only: jobs site answered 200 from a hosted runner on 2026-11-30; terms not read'
+- name: University of Surrey
+  type: university
+  system: link_only
+  slug: university-of-surrey
+  careers_url: https://jobs.surrey.ac.uk/
+  region: UK
+  fields:
+  - academic-neuroscience
+  h1b_lottery_exempt: false
+  why: UK university; academic, research and professional-services vacancies on its own jobs site.
+  verified: '2026-11-30'
+  verified_result: 'link-only: jobs site answered 200 from a hosted runner on 2026-11-30; terms not read'

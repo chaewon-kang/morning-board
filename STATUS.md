@@ -2,7 +2,7 @@
 
 ## Current task
 
-Step 1 is built and the board is published by GitHub's daily workflow. 47 employers are read directly (Greenhouse 24, Ashby 18, Lever 5) and 29 are linked only. The first upload was on 2026-11-30.
+Step 1 is built and the board is published by GitHub's daily workflow. 55 employers are read directly (Greenhouse 28, Ashby 21, Lever 6) and 35 are linked only. The first upload was on 2026-11-30.
 
 A new session or a new machine starts from [docs/HANDOVER.md](docs/HANDOVER.md).
 
