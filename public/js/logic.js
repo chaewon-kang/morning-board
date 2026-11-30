@@ -1,7 +1,6 @@
 // Pure logic for the Morning Board page. No DOM access: imported by app.js and by the tests.
 
 export const PLACES = Object.freeze(["KR", "US", "CA", "UK", "GLOBAL"]);
-export const PLACE_LABELS = { KR: "Korea", US: "US", CA: "Canada", UK: "UK", GLOBAL: "Remote" };
 const PREFS_KEY = "morning-board:prefs";
 const DAY_MS = 86400000;
 const KST_OFFSET_MS = 9 * 3600000; // Korea keeps no daylight saving time.
@@ -19,6 +18,8 @@ export const DEFAULT_PREFS = Object.freeze({
 const isStr = (v) => typeof v === "string";
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const strList = (v) => Array.isArray(v) && v.every(isStr);
+// A table lookup by a value from the data: own keys only, so "constructor" finds nothing.
+const lookup = (table, key) => (isStr(key) && Object.hasOwn(table, key) ? table[key] : undefined);
 
 function goodMatch(m) {
   return isObj(m) && isStr(m.field) && typeof m.score === "number" && Number.isFinite(m.score)
@@ -111,11 +112,13 @@ export function rankCards(cards, limit = 10) {
   return [...chosen].sort(byScoreThenId);
 }
 
-// Milliseconds since the epoch, or NaN. A plain date ("2026-11-26") is read as that day in Seoul.
+// Milliseconds since the epoch, or NaN. A plain date ("2026-11-26") is read as that day in Seoul;
+// a timestamp with no offset is read as UTC, never in the browser's own zone.
 function toMs(iso) {
   if (!isStr(iso)) return NaN;
   if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return Date.parse(`${iso}T00:00:00+09:00`);
   if (!/^\d{4}-\d{2}-\d{2}T/.test(iso)) return NaN;
+  if (/T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(iso)) return Date.parse(`${iso}Z`);
   return Date.parse(iso);
 }
 
@@ -193,7 +196,8 @@ export function badges(item) {
   const out = [];
   if (item.origin === "direct") out.push({ text: "direct from employer" });
   else if (item.origin === "board") out.push({ text: "via job board · not verified" });
-  if (REMOTE_WORDS[item.remote]) out.push({ text: REMOTE_WORDS[item.remote] });
+  const remote = lookup(REMOTE_WORDS, item.remote);
+  if (remote) out.push({ text: remote });
   if (item.paid === "yes") out.push({ text: "paid" });
   else if (item.paid === "unknown") out.push({ text: "pay not stated" });
   if (item.region !== "KR") {
@@ -212,7 +216,7 @@ const TAG_WORDS = { KR: "Korea", US: "US", CA: "CA", UK: "UK", GLOBAL: "remote �
 
 export function regionTag(item) {
   const where = places(item);
-  const known = PLACES.filter((r) => where.has(r)).map((r) => TAG_WORDS[r]);
+  const known = PLACES.filter((r) => where.has(r)).map((r) => lookup(TAG_WORDS, r));
   if (known.length) return known.join(" · ");
   if (where.has("OTHER")) return "elsewhere";
   return "place unclear";
@@ -229,18 +233,43 @@ export function sourceState(source) {
   }
 }
 
-export function employerNote(entry) {
-  const reason = isStr(entry.reason) ? entry.reason : "";
-  const count = Number(entry.count) || 0;
-  switch (entry.status) {
-    case "ok": return `${count} on the board`;
-    case "empty": return "no postings listed";
-    case "failed": return "could not be read today";
-    case "stale": return `could not be read today · ${count} from an earlier run`;
-    default:
-      if (reason.includes("page not confirmed")) return "page not confirmed";
-      if (reason.includes("careers page not located")) return "careers page not located";
-      if (reason.includes("adapter pending")) return "not read yet";
-      return "link only";
+const SOURCE_NAMES = { greenhouse: "Greenhouse", lever: "Lever", ashby: "Ashby", saramin: "사람인" };
+
+export function sourceName(id) {
+  return lookup(SOURCE_NAMES, id) || (isStr(id) ? id : "");
+}
+
+function linkOnlyNote(reason) {
+  const text = isStr(reason) ? reason : "";
+  if (text.includes("page not confirmed")) return "page not confirmed";
+  if (text.includes("careers page not located")) return "careers page not located";
+  if (text.includes("adapter pending")) return "not read yet";
+  return "link only";
+}
+
+// Employers in three groups, each sorted by name: read today (ok, empty); could not be
+// read today (failed, stale, or any state the page does not know); linked only.
+export function groupEmployers(employers) {
+  const groups = { read: [], unread: [], linked: [] };
+  for (const e of Array.isArray(employers) ? employers : []) {
+    if (!isObj(e) || !isStr(e.name) || e.name === "") continue;
+    const row = (note) => ({ name: e.name, url: e.careers_url, note });
+    if (e.status === "ok") groups.read.push(row(`${Number(e.count) || 0} on the board`));
+    else if (e.status === "empty") groups.read.push(row("no postings today"));
+    else if (e.status === "link-only") groups.linked.push(row(linkOnlyNote(e.reason)));
+    else if (e.status === "failed") groups.unread.push(row("could not be read"));
+    else if (e.status === "stale") groups.unread.push(row("showing postings from an earlier run"));
+    else groups.unread.push(row("state unknown"));
   }
+  for (const list of Object.values(groups)) list.sort((a, b) => a.name.localeCompare(b.name));
+  return groups;
+}
+
+// "24 read today · 2 could not be read · 54 linked only", leaving out any part that is zero.
+export function employerSummary(groups) {
+  return [
+    [groups.read.length, "read today"],
+    [groups.unread.length, "could not be read"],
+    [groups.linked.length, "linked only"],
+  ].filter(([n]) => n > 0).map(([n, words]) => `${n} ${words}`).join(" · ");
 }

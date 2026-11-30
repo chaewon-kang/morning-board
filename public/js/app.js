@@ -2,11 +2,10 @@
 // Every piece of fetched text goes in with textContent; links only through safeUrl.
 import {
   selectCards, rankCards, hiddenCount, ageLabel, safeUrl, loadPrefs, savePrefs,
-  badges, regionTag, kstStamp, sourceState, employerNote,
+  badges, regionTag, kstStamp, sourceState, sourceName, groupEmployers, employerSummary,
 } from "./logic.js";
 
-const THEME_KEY = "morning-board:theme";
-const SOURCE_NAMES = { greenhouse: "Greenhouse", lever: "Lever", ashby: "Ashby", saramin: "사람인" };
+const THEME_KEY = "morning-board:theme"; // also read by theme.js before first paint
 const $ = (id) => document.getElementById(id);
 
 function storage() {
@@ -58,13 +57,8 @@ function showThemeButton() {
   button.setAttribute("aria-label", `Switch to the ${other} theme`);
 }
 
+// theme.js has already applied any remembered theme; this only keeps the toggle.
 function setupTheme() {
-  try {
-    const saved = storage()?.getItem(THEME_KEY);
-    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
-  } catch {
-    // Unreadable storage: follow the system.
-  }
   showThemeButton();
   $("theme").addEventListener("click", () => {
     const next = currentTheme() === "dark" ? "light" : "dark";
@@ -84,7 +78,6 @@ function setupTheme() {
 // ------------------------------------------------------------------ state
 
 const state = {
-  meta: null,
   items: [],
   prefs: null,
   fieldNames: new Map(),
@@ -220,13 +213,12 @@ function renderSources(meta) {
   list.replaceChildren();
   for (const source of Array.isArray(meta.sources) ? meta.sources : []) {
     if (!source || typeof source !== "object") continue;
-    const id = text(source.id);
     const { level, text: words } = sourceState(source);
     // A disabled source was not asked, so it has no check time to show.
     const when = level === "off" ? "" : kstStamp(source.checked_at, state.now);
     list.append(el("li", { className: "source" },
       el("span", { className: `marker marker-${level}`, "aria-hidden": "true" }, level === "off" ? "○" : "●"),
-      el("span", { className: "source-name" }, SOURCE_NAMES[id] || id),
+      el("span", { className: "source-name" }, sourceName(source.id)),
       when ? el("span", { className: "source-time" }, `${when} KST`) : null,
       el("span", { className: `source-state state-${level}` }, words),
     ));
@@ -234,19 +226,17 @@ function renderSources(meta) {
 }
 
 function renderEmployers(meta) {
-  const rows = (Array.isArray(meta.employers) ? meta.employers : [])
-    .filter((e) => e && typeof e === "object" && text(e.name));
-  const byName = (a, b) => a.name.localeCompare(b.name);
-  const read = rows.filter((e) => e.status !== "link-only").sort(byName);
-  const linked = rows.filter((e) => e.status === "link-only").sort(byName);
+  const groups = groupEmployers(meta.employers);
   const entry = (e) => el("li", {},
-    link(e.name, e.careers_url),
-    el("span", { className: "employer-note" }, employerNote(e)),
+    link(e.name, e.url),
+    el("span", { className: "employer-note" }, e.note),
   );
-  $("employers-read").replaceChildren(...read.map(entry));
-  $("employers-linked").replaceChildren(...linked.map(entry));
-  $("employers").querySelector("summary").textContent =
-    `Employers · ${read.length} read today, ${linked.length} linked only`;
+  for (const name of ["read", "unread", "linked"]) {
+    $(`employers-${name}`).replaceChildren(...groups[name].map(entry));
+    $(`employers-${name}-group`).hidden = groups[name].length === 0;
+  }
+  const summary = employerSummary(groups);
+  $("employers").querySelector("summary").textContent = summary ? `Employers · ${summary}` : "Employers";
 }
 
 // ------------------------------------------------------------------ loading
@@ -283,7 +273,6 @@ async function start() {
     return;
   }
 
-  state.meta = meta;
   state.items = jobs.items;
   for (const f of Array.isArray(meta.fields) ? meta.fields : []) {
     if (f && typeof f.slug === "string") state.fieldNames.set(f.slug, text(f.name) || f.slug);

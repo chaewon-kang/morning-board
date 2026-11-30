@@ -8,6 +8,7 @@
 <meta name="description" content="A personal job board, read once a day.">
 <title>Morning Board</title>
 <link rel="stylesheet" href="styles.css">
+<script src="js/theme.js"></script>
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -69,10 +70,18 @@
   </section>
   <details id="employers" class="employers">
     <summary>Employers</summary>
-    <h3 class="footer-sub">Read today</h3>
-    <ul id="employers-read" class="employer-list"></ul>
-    <h3 class="footer-sub">Linked only, not read by the board</h3>
-    <ul id="employers-linked" class="employer-list"></ul>
+    <div id="employers-read-group">
+      <p class="footer-sub">Read today</p>
+      <ul id="employers-read" class="employer-list"></ul>
+    </div>
+    <div id="employers-unread-group" hidden>
+      <p class="footer-sub">Could not be read today</p>
+      <ul id="employers-unread" class="employer-list"></ul>
+    </div>
+    <div id="employers-linked-group">
+      <p class="footer-sub">Linked only, not read by the board</p>
+      <ul id="employers-linked" class="employer-list"></ul>
+    </div>
   </details>
 </footer>
 

@@ -239,12 +239,20 @@ button {
 .employer-list a { color: var(--ink); }
 .employer-note::before { content: "·"; margin: 0 0.4em; }
 
+/* ---------------------------------------------------------------- touch
+   A finger needs about 36px; the chip keeps its look and only grows taller. */
+@media (max-width: 30rem), (pointer: coarse) {
+  .chip { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0.25rem 0.8rem; }
+  .chips { gap: 0.45rem; }
+  .chips-fields { min-height: 2.25rem; }
+}
+
 /* ---------------------------------------------------------------- phone */
 @media (max-width: 30rem) {
   .masthead { padding-top: 1.75rem; }
   .masthead h1 { font-size: 1.75rem; }
   .row { grid-template-columns: 1fr; gap: 0.3rem; }
   .row-label { padding-top: 0; }
-  .chips-fields { min-height: 4.4rem; }
+  .chips-fields { min-height: 4.95rem; } /* two rows of 36px chips and their gap */
   .card-title { font-size: 1.1rem; }
 }

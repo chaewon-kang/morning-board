@@ -15,7 +15,9 @@ import {
   regionTag,
   kstStamp,
   sourceState,
-  employerNote,
+  groupEmployers,
+  employerSummary,
+  sourceName,
 } from "../../public/js/logic.js";
 
 const read = (name) =>
@@ -360,17 +362,60 @@ test("sourceState puts each state into words", () => {
   assert.deepEqual(sourceState({ status: "weird" }), { level: "amber", text: "unknown" });
 });
 
-test("employerNote is short and honest", () => {
-  const note = (status, reason, count = 0) => employerNote({ status, reason, count });
-  assert.equal(note("link-only", "link-only: page not confirmed (connection failed)"), "page not confirmed");
-  assert.equal(note("link-only", "link-only: homepage only, page not confirmed (403)"), "page not confirmed");
-  assert.equal(note("link-only", "link-only: homepage answered 200, careers page not located"), "careers page not located");
-  assert.equal(note("link-only", "link-only: readable board, adapter pending (ashby)"), "not read yet");
-  assert.equal(note("link-only", "link-only: page answered 200"), "link only");
-  assert.equal(note("link-only", "ok: 200 careers page"), "link only");
-  assert.equal(note("ok", "", 3), "3 on the board");
-  assert.equal(note("ok", "", 1), "1 on the board");
-  assert.equal(note("empty", ""), "no postings listed");
-  assert.equal(note("failed", "timeout"), "could not be read today");
-  assert.equal(note("stale", "server error", 1), "could not be read today · 1 from an earlier run");
+test("groupEmployers: read, could not be read, linked only, each with an honest note", () => {
+  const odd = { ...meta.employers[1], name: "Example Odd Lab", status: "partial" };
+  const groups = groupEmployers([...meta.employers, odd]);
+  const view = (list) => list.map((e) => [e.name, e.note]);
+  assert.deepEqual(view(groups.read), [
+    ["Example Design Studio", "1 on the board"],
+    ["Example Diagnostics Co", "1 on the board"],
+    ["Example Genomics Works", "1 on the board"],
+    ["Example Health Models", "1 on the board"],
+    ["Example Imaging Institute", "2 on the board"],
+    ["Example Pathology Group", "1 on the board"],
+    ["Example Quiet Lab", "no postings today"],
+    ["Example Records Lab", "2 on the board"],
+    ["Example Sleep Lab", "2 on the board"],
+    ["Example Staffing Board", "1 on the board"],
+    ["Example University Hospital Lab", "1 on the board"],
+  ]);
+  assert.deepEqual(view(groups.unread), [
+    ["Example Cell Atlas", "showing postings from an earlier run"],
+    ["Example Odd Lab", "state unknown"],
+    ["Example Slow Lab", "could not be read"],
+  ]);
+  assert.deepEqual(view(groups.linked), [["Example Pending Lab", "link only"]]);
+  assert.equal(groups.read[0].url, "https://example.org/design");
+  assert.equal(employerSummary(groups), "11 read today · 3 could not be read · 1 linked only");
+  assert.equal(employerSummary(groupEmployers(meta.employers.filter((e) => e.status === "ok"))), "10 read today");
+});
+
+test("groupEmployers skips malformed rows and reads link-only reasons", () => {
+  const linked = (reason) => groupEmployers([{ name: "L", status: "link-only", reason }]).linked[0].note;
+  assert.equal(linked("link-only: page not confirmed (connection failed)"), "page not confirmed");
+  assert.equal(linked("link-only: homepage only, page not confirmed (403)"), "page not confirmed");
+  assert.equal(linked("link-only: homepage answered 200, careers page not located"), "careers page not located");
+  assert.equal(linked("link-only: readable board, adapter pending (ashby)"), "not read yet");
+  assert.equal(linked("link-only: page answered 200"), "link only");
+  assert.equal(linked(undefined), "link only");
+  const groups = groupEmployers([null, "x", { status: "ok" }, { name: 3 }]);
+  assert.deepEqual(groups, { read: [], unread: [], linked: [] });
+  assert.deepEqual(groupEmployers("nope"), { read: [], unread: [], linked: [] });
+});
+
+test("lookups keyed by data never reach the object prototype", () => {
+  assert.equal(sourceName("constructor"), "constructor");
+  assert.equal(sourceName("toString"), "toString");
+  assert.equal(sourceName("greenhouse"), "Greenhouse");
+  assert.equal(sourceName("saramin"), "사람인");
+  const item = { ...byId("greenhouse:example-01:1"), remote: "constructor" };
+  assert.deepEqual(badges(item).map((b) => b.text), ["direct from employer", "pay not stated", "visa not stated"]);
+});
+
+test("a timestamp with no offset is read as UTC", () => {
+  // 20:00 UTC on the 26th is 05:00 on the 27th in Seoul, whatever the machine's zone.
+  assert.equal(kstStamp("2026-11-26T20:00:00", "2026-11-27T01:00:00Z"), "05:00");
+  assert.equal(kstStamp("2026-11-26T20:00", "2026-11-27T01:00:00Z"), "05:00");
+  assert.equal(ageLabel("2026-11-26T20:00:00.5", "2026-11-27T01:00:00+00:00"), "today");
+  assert.equal(ageLabel("2026-11-26T14:00:00", "2026-11-26T15:30:00"), "1d");
 });
