@@ -1,0 +1,9 @@
+{
+  "url": "https://www.higheredjobs.com/robots.txt",
+  "status": 200,
+  "content_type": "text/plain",
+  "final_url": "https://www.higheredjobs.com/robots.txt",
+  "bytes": 150,
+  "body_head": "# /robots.txt file for https://www.higheredjobs.com/\r\n\r\nUser-agent: *\r\nDisallow: /ClickThru\r\nDisallow: /clickthru\r\nDisallow: /js\r\nDisallow: /jscript\r\n",
+  "error": null
+}

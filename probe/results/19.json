@@ -1,0 +1,9 @@
+{
+  "url": "https://jobs.royalholloway.ac.uk/robots.txt",
+  "status": 200,
+  "content_type": "text/plain",
+  "final_url": "https://jobs.royalholloway.ac.uk/robots.txt",
+  "bytes": 434,
+  "body_head": "User-agent: *\r\nDisallow: /WebResource.axd\r\n\r\nUser-agent: Jooblebot  # Jooblebot - scrapes job adverts and re-publishes on own site - details here https://jooble.org/jooble-bot\r\nUser-agent: 8LEGS      # 8legs.com - scrapes job adverts\r\nUser-agent: PiplBot    # Piplbot - search engine for finding people. https://pipl.com/bot/\r\nUser-agent: ExaBot     # Exabot - unknown source - 403 forbidden at http://www.exabot.com/\r\nDisallow: /\r\n\r\n",
+  "error": null
+}

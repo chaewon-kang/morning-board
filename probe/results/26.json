@@ -1,0 +1,9 @@
+{
+  "url": "https://www.ibric.org/robots.txt",
+  "status": 200,
+  "content_type": "text/plain; charset=utf-8",
+  "final_url": "https://www.ibric.org/robots.txt",
+  "bytes": 1608,
+  "body_head": "crawl-delay:1\n\nUser-agent: *\nDisallow: /_custom/\nDisallow: /_fox/\nDisallow: /api/\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: AhrefsBot\nDisallow: /\n\nUser-agent: SemrushBot\nDisallow: /\n\nUser-agent: SemrushBot-BA\nDisallow: /\n\nUser-agent: MBCrawler\nDisallow: /\n\nUser-agent: Turnitin\nDisallow: /\n\nUser-agent: SEOkicks\nDisallow: /\n\nUser-agent: DuckDuckBot\nDisallow: /\n\nUser-agent: BLEXBot\nDisallow: /\n\nUser-agent: Barkrowler\nDisallow: /\n\nUser-agent: AliyunSecBot\nDisallow: /\n\nUser-agent: StartmeBot\nDisallow: /\n\n#DaumWebMasterTool:0c3cc84da60ded049ad959eeb18eff56246026d958209aebee64e50ef5f386ef:rXy/qtyQGnrhNP1ayl0Zig==\n\nUser-agent: Amazonbot\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Claude-User\nDisallow: /\n\nUser-agent: Claude-SearchBot\nDisallow: /\n\nUser-agent: Perplexity-User\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: ChatGPT-User\nDisallow: /\n\nUser-agent: Amzn-SearchBot\nDisallow: /\n\nUser-agent: bingbot\nDisallow: /\n\nUser-agent: MSNBot-Media\nDisallow: /\n\nUser-agent: Slurp\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: PetalBot\nDisallow: /\n\nUser-agent: uptimerobot\nDisallow: /\n\nUser-agent: viberbot\nDisallow: /\n\nUser-agent: YaK\nDisallow: /\n\nUser-agent: Yandex\nDisallow: /\n\nUser-agent: velenpublicwebcrawler\nDisallow: /\n\nUser-agent: DataForSeoBot\nDisallow: /\n\nUser-agent: meta-externalagent\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /\n\nUser-agent: trendictionbot\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: Bytespider\nUser-agent: bytespider\nDisallow: /",
+  "error": null
+}

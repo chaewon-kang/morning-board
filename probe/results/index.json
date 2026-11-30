@@ -1,0 +1,254 @@
+[
+  {
+    "n": 1,
+    "url": "https://neurostars.org/tag/jobs.rss",
+    "status": 200,
+    "bytes": 130368,
+    "error": null
+  },
+  {
+    "n": 2,
+    "url": "https://neurostars.org/robots.txt",
+    "status": 200,
+    "bytes": 989,
+    "error": null
+  },
+  {
+    "n": 3,
+    "url": "https://neurostars.org/tos",
+    "status": 200,
+    "bytes": 27852,
+    "error": null
+  },
+  {
+    "n": 4,
+    "url": "https://hn.algolia.com/robots.txt",
+    "status": 404,
+    "bytes": 207,
+    "error": null
+  },
+  {
+    "n": 5,
+    "url": "https://news.ycombinator.com/robots.txt",
+    "status": 200,
+    "bytes": 243,
+    "error": null
+  },
+  {
+    "n": 6,
+    "url": "https://www.ycombinator.com/legal/",
+    "status": 200,
+    "bytes": 229765,
+    "error": null
+  },
+  {
+    "n": 7,
+    "url": "https://hn.algolia.com/api",
+    "status": 200,
+    "bytes": 2383,
+    "error": null
+  },
+  {
+    "n": 8,
+    "url": "https://www.jobs.ac.uk/robots.txt",
+    "status": 200,
+    "bytes": 129,
+    "error": null
+  },
+  {
+    "n": 9,
+    "url": "https://www.jobs.ac.uk/feeds",
+    "status": 404,
+    "bytes": 37780,
+    "error": null
+  },
+  {
+    "n": 10,
+    "url": "https://www.jobs.ac.uk/feeds/subject-areas/biological-sciences",
+    "status": 404,
+    "bytes": 37780,
+    "error": null
+  },
+  {
+    "n": 11,
+    "url": "https://www.jobs.ac.uk/feeds/subject-areas/computer-sciences",
+    "status": 404,
+    "bytes": 37780,
+    "error": null
+  },
+  {
+    "n": 12,
+    "url": "https://www.jobs.ac.uk/feeds/subject-areas/health-and-medical",
+    "status": 404,
+    "bytes": 37780,
+    "error": null
+  },
+  {
+    "n": 13,
+    "url": "https://www.jobs.ac.uk/legal/terms-and-conditions",
+    "status": 404,
+    "bytes": 37780,
+    "error": null
+  },
+  {
+    "n": 14,
+    "url": "https://hr-jobs.lancaster.ac.uk/RSS",
+    "status": 200,
+    "bytes": 63948,
+    "error": null
+  },
+  {
+    "n": 15,
+    "url": "https://hr-jobs.lancaster.ac.uk/robots.txt",
+    "status": 200,
+    "bytes": 434,
+    "error": null
+  },
+  {
+    "n": 16,
+    "url": "https://jobs.lshtm.ac.uk/RSS",
+    "status": 200,
+    "bytes": 31910,
+    "error": null
+  },
+  {
+    "n": 17,
+    "url": "https://jobs.lshtm.ac.uk/robots.txt",
+    "status": 200,
+    "bytes": 434,
+    "error": null
+  },
+  {
+    "n": 18,
+    "url": "https://jobs.royalholloway.ac.uk/RSS/",
+    "status": 200,
+    "bytes": 82854,
+    "error": null
+  },
+  {
+    "n": 19,
+    "url": "https://jobs.royalholloway.ac.uk/robots.txt",
+    "status": 200,
+    "bytes": 434,
+    "error": null
+  },
+  {
+    "n": 20,
+    "url": "https://jobs.brighton.ac.uk/RSS",
+    "status": 200,
+    "bytes": 98276,
+    "error": null
+  },
+  {
+    "n": 21,
+    "url": "https://jobs.brighton.ac.uk/robots.txt",
+    "status": 200,
+    "bytes": 434,
+    "error": null
+  },
+  {
+    "n": 22,
+    "url": "https://jobs.derby.ac.uk/RSS",
+    "status": 200,
+    "bytes": 129311,
+    "error": null
+  },
+  {
+    "n": 23,
+    "url": "https://jobs.derby.ac.uk/robots.txt",
+    "status": 200,
+    "bytes": 434,
+    "error": null
+  },
+  {
+    "n": 24,
+    "url": "https://jobs.surrey.ac.uk/RSS/rss.aspx",
+    "status": 200,
+    "bytes": 122762,
+    "error": null
+  },
+  {
+    "n": 25,
+    "url": "https://jobs.surrey.ac.uk/robots.txt",
+    "status": 200,
+    "bytes": 434,
+    "error": null
+  },
+  {
+    "n": 26,
+    "url": "https://www.ibric.org/robots.txt",
+    "status": 200,
+    "bytes": 1608,
+    "error": null
+  },
+  {
+    "n": 27,
+    "url": "https://www.ibric.org/bric/rss/biojob-recruit.do",
+    "status": 200,
+    "bytes": 46930,
+    "error": null
+  },
+  {
+    "n": 28,
+    "url": "https://www.ibric.org/bric/guide/rss.do",
+    "status": 200,
+    "bytes": 74274,
+    "error": null
+  },
+  {
+    "n": 29,
+    "url": "https://api.smartrecruiters.com/v1/companies/smartrecruiters/postings?limit=1",
+    "status": 200,
+    "bytes": 1824,
+    "error": null
+  },
+  {
+    "n": 30,
+    "url": "https://apply.workable.com/robots.txt",
+    "status": 200,
+    "bytes": 78,
+    "error": null
+  },
+  {
+    "n": 31,
+    "url": "https://www.higheredjobs.com/robots.txt",
+    "status": 200,
+    "bytes": 150,
+    "error": null
+  },
+  {
+    "n": 32,
+    "url": "https://neurojobs.sfn.org/robots.txt",
+    "status": 202,
+    "bytes": 0,
+    "error": null
+  },
+  {
+    "n": 33,
+    "url": "https://www.nature.com/robots.txt",
+    "status": 200,
+    "bytes": 2780,
+    "error": null
+  },
+  {
+    "n": 34,
+    "url": "https://www.hibrain.net/robots.txt",
+    "status": 403,
+    "bytes": 919,
+    "error": null
+  },
+  {
+    "n": 35,
+    "url": "https://www.jobkorea.co.kr/robots.txt",
+    "status": 200,
+    "bytes": 4974,
+    "error": null
+  },
+  {
+    "n": 36,
+    "url": "https://broadinstitute.wd1.myworkdayjobs.com/robots.txt",
+    "status": 429,
+    "bytes": 28467,
+    "error": null
+  }
+]

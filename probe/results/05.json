@@ -1,0 +1,9 @@
+{
+  "url": "https://news.ycombinator.com/robots.txt",
+  "status": 200,
+  "content_type": "text/plain; charset=utf-8",
+  "final_url": "https://news.ycombinator.com/robots.txt",
+  "bytes": 243,
+  "body_head": "User-Agent: *\nCrawl-delay: 30\nDisallow: /collapse?\nDisallow: /context?\nDisallow: /fave?\nDisallow: /flag?\nDisallow: /hide?\nDisallow: /login\nDisallow: /logout\nDisallow: /r?\nDisallow: /reply?\nDisallow: /submitlink?\nDisallow: /vote?\nDisallow: /x?\n",
+  "error": null
+}

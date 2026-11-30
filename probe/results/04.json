@@ -1,0 +1,9 @@
+{
+  "url": "https://hn.algolia.com/robots.txt",
+  "status": 404,
+  "content_type": "text/html; charset=utf-8",
+  "final_url": "https://hn.algolia.com/robots.txt",
+  "bytes": 207,
+  "body_head": "<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n",
+  "error": null
+}
