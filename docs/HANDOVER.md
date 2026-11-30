@@ -46,6 +46,28 @@ If this project uses the Superpowers plugin in your Claude Code installation, in
 - **Before every commit:** `npm test`. Commit small and often, message = what changed + why, in the journal's field-notebook voice.
 - **After the brainstorm, do not stop to ask the user questions.** Decide, record the decision and its reason in `STATUS.md` or `QUESTIONS.md`, and proceed. The exception is anything irreversible or outward-facing that the user has not already approved.
 
+## Changing fields
+
+- **On the page**, the field buttons switch fields on and off for that browser only. Nothing is saved anywhere else.
+- **In the repository**, each field is one file in `fields/`, and the file name (without `.yaml`) is the field's short name. This can all be done on github.com in a browser.
+  - To add a field, add a file. The smallest valid one has every required key, and the lists may be empty:
+
+    ```yaml
+    name: Example field
+    include: []
+    exclude: []
+    require_any: []
+    weight: {job: 3, opp: 2, news: 1}
+    sources: all
+    ```
+
+    `include` lists the words that make a posting match (a field with none matches nothing), `exclude` the title words that rule one out, and `require_any` is a list of word lists, of which each must have a word in the posting. A word starting with `re:` is a regular expression. Copy a file that is already there to see real ones.
+  - To remove a field, delete its file. An employer in `config/employers.yaml` that still names it in its `fields:` list does no harm.
+  - To reword a field, edit its lists.
+- A change saved to `main` rebuilds the board within minutes.
+- A malformed file stops that day's run and the last good board stays up. The failed run names the file.
+- The tests use a frozen copy of the five first fields in `tests/fixtures/fields/`, so editing the live files never needs a test change. The one test that reads the live folder only checks that every file loads and every pattern in it runs.
+
 ## What is deliberately not in this repository
 
 - The user's CV and the user's own words about why they want this board. The design document carries the substance in neutral wording. If the CV matters for a task, ask the user to share it again; never commit it.

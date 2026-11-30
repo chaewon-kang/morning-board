@@ -11,7 +11,7 @@ A new session or a new machine starts from [docs/HANDOVER.md](docs/HANDOVER.md).
 Work through these in order. Remove an item when it is done.
 
 1. **Confirm that a scheduled run succeeds** (21:00 UTC daily), through the public API `https://api.github.com/repos/<owner>/<repository>/actions/runs` (look for a run whose `event` is `schedule`). Then tick Task 13 Step 6 and the first acceptance item in `docs/plan.md`.
-2. **Build design step 2 (breadth).** The plan is [docs/plan-step-2.md](docs/plan-step-2.md); work through its tasks in order and tick them off there. Task 10 (quote the posting instead of judging it) is done; Tasks 4, 5 and 6 were not built (reasons in the plan). Its first task is a small GitHub-run probe that reads robots rules and feeds from a hosted runner. The source research is in [docs/research/step-2-sources.md](docs/research/step-2-sources.md).
+2. **Build design step 2 (breadth).** The plan is [docs/plan-step-2.md](docs/plan-step-2.md); work through its tasks in order and tick them off there. Task 10 (quote the posting instead of judging it) is done; Task 11 froze the seed fields in `tests/fixtures/fields/`, so the user can add, delete and reword the live fields without a test turning red (how-to in HANDOVER.md, "Changing fields"); Tasks 4, 5 and 6 were not built (reasons in the plan). Its first task is a small GitHub-run probe that reads robots rules and feeds from a hosted runner. The source research is in [docs/research/step-2-sources.md](docs/research/step-2-sources.md).
 
 ## Decisions
 

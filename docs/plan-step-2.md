@@ -184,6 +184,12 @@ Done as part of Task 0 (label rules hardening).
 - [x] The sponsorship score factor and the "hide no sponsorship" filter are gone; "mentions visas only" is new. The export keeps `schema: 1`, a constant `sponsorship: "unknown"`, and reads yesterday's board. The region reader sets arrangement words aside and keeps a bare "CA" open.
 - [x] The adversarial corpus became an extraction corpus with the task 0 review's sentences added; the 41 real excerpts are asked only whether the ones about visas are quoted (`tests/test_visa_excerpts.py`). Decision: `QUESTIONS.md` Q28.
 
+### Task 11: Let the field files change without turning the checks red
+
+- [x] The five seed fields are frozen in `tests/fixtures/fields/` (`seed_root` fixture); every test that names a field or pins its words, weights, `sources` or count reads the copy, not the live `fields/`.
+- [x] One test checks that the live folder is well-formed (every file loads, every pattern compiles and runs) without naming a field. One proof on a copy of `fields/` and `config/` adds, deletes and rewords a field, with an employer still naming the deleted slug, and the board matches, exports and validates. The page's handling of a vanished remembered field has a test.
+- [x] `docs/HANDOVER.md` has a "Changing fields" section.
+
 ### Task 9: Records and acceptance
 
 - [ ] **Step 1:** `STATUS.md`: current state, open items, and under "Waiting on the user" the exact steps to request a 사람인 API key (from the research file's Korea section) and the note that USAJOBS needs a free key requested by e-mail and lists mostly citizens-only roles. `QUESTIONS.md`: record the Hacker News `VISA` convention as a decision the user may reverse, and which boards were accepted or refused. `JOURNAL.md`: a dated entry.
