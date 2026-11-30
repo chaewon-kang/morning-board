@@ -9,7 +9,7 @@ quote_terms:
   - \bh[- ]?1-?b\b
   - \bj-?1\b
   - (?-i:\bOPT\b)(?![- ]?(?i:out|in)\b)
-  - (?-i:\bCPT\b)
+  - \bcurricular practical training\b  # not the bare "CPT", which on a health board is mostly the billing code
   - (?-i:\bTN-?1\b)|(?-i:\bTN)[ -](?:visas?|status|nonimmigrant|professional|classification)\b
   - \be-3\b
   - \bo-1\b

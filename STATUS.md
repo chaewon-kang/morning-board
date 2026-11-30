@@ -60,5 +60,5 @@ GitHub disables scheduled workflows in a public repository after 60 days with no
 - If the previous board cannot be downloaded for any reason other than a 404, the daily job stops and the published board stays as it is.
 - The page shows by default only cards with a keyword in the title; the others are counted under the list and one click shows them (QUESTIONS.md Q27).
 - Visa and pay are quotations of the posting's own words, not verdicts (QUESTIONS.md Q28); the remote badge comes only from the provider's workplace setting and the location line. "Unknown" is common and honest.
-- A visa quote can be noise: in the live run of 2026-11-30, 5 of 43 quoted cards were quoted only for "CPT" used as the medical billing code, and 1 for "executive sponsors" with the word "work"; the vocabulary is in `config/visa.yaml`.
+- A visa quote can be noise: in the live run of 2026-11-30, 1 of 43 quoted cards was quoted for "executive sponsors" beside the word "work", which is accepted. Four more were quoted only for "CPT" used as the medical billing code; the bare "CPT" was then replaced by "curricular practical training". The vocabulary is in `config/visa.yaml`.
 - The whole-project review of 2026-11-30 and its minor findings that are still open are in [docs/review-step-1.md](docs/review-step-1.md).

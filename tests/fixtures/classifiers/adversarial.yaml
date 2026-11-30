@@ -125,7 +125,14 @@ visa:
   - {text: "Based in Nashville, TN. Join a great team.", quoted: false}
   - {text: "취업비자 스폰서 가능합니다.", quoted: true}
   - {text: "We sponsor employment-based green cards after one year.", quoted: true}
-  - {text: "We sponsor the annual work retreat.", quoted: true}  # "work" is enough context: a stray quote costs a line, never a false label
+  - {text: "We sponsor the annual work retreat.", quoted: true}
+  # The live run of 2026-11-30: CPT as the medical billing code is not about visas.
+  - {text: "Familiarity with clinical terminologies and coding systems (e.g., ICD-10, CPT, LOINC, RxNorm) and standard health data structures.", quoted: false}
+  - {text: "Healthcare data standards: ICD-10, CPT, NDC, LOINC, NPI", quoted: false}
+  - {text: "Working fluency in CPT/ICD-10 coding logic, claims adjudication, and payer-specific billing rules across commercial and government payers.", quoted: false}
+  # Student work permission is still quoted: through OPT, or spelled out.
+  - {text: "Students on F-1 OPT/CPT are welcome to apply.", quoted: true}
+  - {text: "Interns may work under Curricular Practical Training.", quoted: true}  # "work" is enough context: a stray quote costs a line, never a false label
 
 pay:
   - {text: "- Salary\n- $50 gift card for referrals", pay_quote: "", paid: unknown}
