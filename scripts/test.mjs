@@ -1,7 +1,7 @@
 // Runs the Python tests, then the JS tests. Runs both even if the first fails.
 import { spawnSync } from "node:child_process";
 
-// "python -m pytest" because pytest.exe can be blocked by Windows application control.
+// "python -m pytest": a form that works on every platform.
 // shell: true lets Windows resolve uv.exe/uv.cmd; the arguments are fixed strings.
 const steps = [
   ["pytest", "uv run python -m pytest -q"],

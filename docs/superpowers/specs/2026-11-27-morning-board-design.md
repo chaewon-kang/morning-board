@@ -53,7 +53,7 @@ These would make the project a failure even if it technically works:
 
 - **Hosting (decided):** GitHub Actions fetches daily; GitHub Pages serves the page. Free account, so the repository and the page are public. The user accepted that anyone with the link can see the job list.
 - **Development machine:** Windows and temporary; it will not be available after a few days. `git`, Python 3.12, `uv`, Node and npm are installed. `gh` and `make` are not.
-- **Development network:** connections to `myworkdayjobs.com` are blocked there, so requests to it fail. Greenhouse's API and GitHub are reachable. Do not bypass certificate checks. Live checks of blocked sources happen on GitHub's runners, and web research goes through the search tools.
+- **Development network:** `myworkdayjobs.com` could not be reached from the first development network. Greenhouse's API and GitHub are reachable. Do not bypass TLS checks. Live checks of sources that could not be reached happen on GitHub's runners, and web research goes through the search tools.
 - **GitHub:** the user has an account. No repository exists for this project. The user must create it, because the GitHub command-line tool is not installed.
 - **Source rules (brief):** public pages only, respect robots rules and terms, polite identified client, rate limits, cached raw responses. Never LinkedIn or Indeed.
 - **Working rules ([CLAUDE.md](../../../CLAUDE.md)):** `npm test` before every commit; small commits; journal voice.

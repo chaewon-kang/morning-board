@@ -14,6 +14,7 @@ This file is for whoever picks the project up next: a new Claude session, on any
 8. [SOURCES.md](../SOURCES.md): every source accepted, linked only, or rejected, and why.
 9. [docs/decisions-step-1.md](decisions-step-1.md): rulings made while step 1 was built, with what each costs if wrong.
 10. [docs/research/step-2-sources.md](research/step-2-sources.md): the source research for step 2.
+11. [docs/review-step-1.md](review-step-1.md): the whole-project review of step 1, what was fixed, and its minor findings that are still open.
 
 ## What the project is, in four lines
 
@@ -31,7 +32,7 @@ This file is for whoever picks the project up next: a new Claude session, on any
    git config user.name "<GitHub user name>"
    git config user.email "<id>+<GitHub user name>@users.noreply.github.com"
    ```
-   The exact address is shown on GitHub under Settings → Emails, next to "Keep my email addresses private". The repository is public, so a commit made with a personal or work address publishes that address for good. Every existing commit uses the no-reply address; `git log -1 --format=%ae` shows it. Check yours with `git config user.email` before the first commit.
+   The exact address is shown on GitHub under Settings → Emails, next to "Keep my email addresses private". The repository is public, so a commit made with a personal or work address publishes that address for good. Every existing commit uses the no-reply address; `git log -1 --format=%ae` shows it. Check yours with `git config user.email` before the first commit. The test suite checks it too: `tests/test_privacy.py::test_commit_identity_is_a_noreply_address` fails when the configured address is not a GitHub no-reply address, so `npm test` stops a commit with the wrong identity before it exists.
 4. Run `uv sync`, then `npm test`. Both test suites must pass before any change.
 5. Optional, to see the board locally: `uv run python fetch.py`, then `uv run python -m http.server 8787 -d public`, and open `http://127.0.0.1:8787/`.
 
@@ -41,7 +42,7 @@ If this project uses the Superpowers plugin in your Claude Code installation, in
 
 - **Privacy.** The user's CV, anything under `private/`, `.env`, caches and feedback exports are never committed. Public files carry no name, contact details or employer of the user; write "the user". The privacy test in `tests/test_privacy.py` enforces part of this; the rest is on you.
 - **Never label on a guess.** A posting is never marked "sponsorship stated", "paid", or given a region unless its own text supports it. "Unknown" is an honest answer. A false "sponsorship stated" is the worst mistake this board can make.
-- **Sources.** Public pages and official APIs only; polite requests; never LinkedIn or Indeed; never work around a block or a certificate error. A source whose terms are unclear is linked, not read.
+- **Sources.** Public pages and official APIs only; polite requests; never LinkedIn or Indeed; never work around a block or a failed TLS check. A source whose terms are unclear is linked, not read.
 - **Before every commit:** `npm test`. Commit small and often, message = what changed + why, in the journal's field-notebook voice.
 - **After the brainstorm, do not stop to ask the user questions.** Decide, record the decision and its reason in `STATUS.md` or `QUESTIONS.md`, and proceed. The exception is anything irreversible or outward-facing that the user has not already approved.
 
@@ -61,6 +62,6 @@ If this project uses the Superpowers plugin in your Claude Code installation, in
 
 These were limits of the first development machine and its network, not of the project. They may not apply to you.
 
-- That network blocked or intercepted many job-site and university hosts. Checks of such hosts were left for a GitHub runner or recorded as "not confirmed".
-- That machine blocked `pytest.exe`, which is why tests run as `uv run python -m pytest`. That form works everywhere, so keep it.
+- Many job-site and university hosts could not be reached from the first development network. Checks of such hosts were left for a GitHub runner or recorded as "not confirmed".
+- Tests run as `uv run python -m pytest`, a form that works on every platform; keep it.
 - The GitHub command-line tool was not installed there; run results were read through the public API instead.

@@ -1,6 +1,8 @@
 import re
 import subprocess
 
+import pytest
+
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 
@@ -54,6 +56,15 @@ def test_tracked_text_has_no_stray_email_addresses():
     # every e-mail address in tracked files outside tests/fixtures/ must end with an allowed domain
     allowed = ("users.noreply.github.com", "noreply@anthropic.com", "example.com")
     assert stray_emails(git_ls_files(), allowed, skip_prefix="tests/fixtures/") == []
+
+
+def test_commit_identity_is_a_noreply_address():
+    # The repository is public: a commit made with a personal or work address
+    # publishes that address for good. A hosted runner has no identity set.
+    configured = subprocess.run(["git", "config", "user.email"], capture_output=True, text=True).stdout.strip()
+    if not configured:
+        pytest.skip("no commit identity is configured here")
+    assert configured.endswith("@users.noreply.github.com"), "set a GitHub no-reply address before committing"
 
 
 def test_stray_email_detector_catches_a_real_looking_address(tmp_path, monkeypatch):

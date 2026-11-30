@@ -331,8 +331,8 @@
   - academic-neuroscience
   - neurotech
   - ux-design
-  h1b_lottery_exempt: false
-  why: Nonprofit science and engineering incubator in Emeryville; has design roles.
+  h1b_lottery_exempt: true
+  why: Nonprofit science and engineering incubator in Emeryville; has design roles. Its own posting states it is exempt from the H-1B cap as a nonprofit organization.
   verified: '2026-11-30'
   verified_result: 'ok: 42 postings'
 - name: Cognito Therapeutics
@@ -662,7 +662,7 @@
   h1b_lottery_exempt: true
   why: Neuroscience, imaging and research software.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: HHMI
   type: research_institute
   system: link_only
@@ -674,7 +674,7 @@
   h1b_lottery_exempt: true
   why: Lab technician roles in HHMI labs.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: Salk Institute
   type: research_institute
   system: link_only
@@ -686,7 +686,7 @@
   h1b_lottery_exempt: true
   why: Neuroscience institute; its careers page mentions immigration services.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: Broad Institute
   type: research_institute
   system: link_only
@@ -811,7 +811,7 @@
   h1b_lottery_exempt: true
   why: Neuroscience and imaging, including the McGovern Institute.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: Washington University in St. Louis
   type: university
   system: link_only
@@ -924,7 +924,7 @@
   h1b_lottery_exempt: false
   why: Research technician and data roles in London.
   verified: '2026-11-27'
-  verified_result: 'link-only: page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: page not confirmed (connection failed)'
 - name: Sainsbury Wellcome Centre
   type: research_institute
   system: link_only
@@ -961,7 +961,7 @@
   h1b_lottery_exempt: false
   why: Neuroscience and medical AI in Seoul.
   verified: '2026-11-27'
-  verified_result: 'link-only: homepage only, page not confirmed (connection failed, certificate not verifiable from this machine)'
+  verified_result: 'link-only: homepage only, page not confirmed (connection failed)'
 - name: KAIST
   type: university
   system: link_only
