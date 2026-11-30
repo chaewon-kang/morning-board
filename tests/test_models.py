@@ -20,7 +20,17 @@ def test_html_to_text_neutralizes_markup():
 
 def test_html_to_text_plain_html():
     html = "<p>EEG &amp; fMRI</p><script>alert(1)</script><style>p{}</style><p>two</p>"
-    assert html_to_text(html) == "EEG & fMRI two"
+    assert html_to_text(html) == "EEG & fMRI\ntwo"
+
+
+def test_html_to_text_keeps_block_boundaries_as_newlines():
+    html = "<p>Intro <b>bold</b>\n  text</p><ul><li>One</li><li>Two<br>Three</li></ul><div></div><p>End</p>"
+    assert html_to_text(html) == "Intro bold text\nOne\nTwo\nThree\nEnd"
+
+
+def test_html_to_text_keeps_block_boundaries_in_escaped_html():
+    html = "&lt;ul&gt;&lt;li&gt;First &amp;amp; one&lt;/li&gt;\n&lt;li&gt;Second&lt;/li&gt;&lt;/ul&gt;"
+    assert html_to_text(html) == "First & one\nSecond"
 
 
 def test_html_to_text_escaped_script_block_is_dropped():

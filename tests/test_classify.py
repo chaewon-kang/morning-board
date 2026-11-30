@@ -11,6 +11,7 @@ from morning_board.classify import (
     load_rules,
 )
 from morning_board.models import ConfigError, Employer
+from morning_board.text import html_to_text
 
 
 @pytest.mark.parametrize("loc,prior,expected", [
@@ -291,3 +292,186 @@ def test_bad_pattern_names_the_file(tmp_path, repo_root):
     path.write_text(path.read_text(encoding="utf-8").replace("positive:", "positive:\n  - '(unclosed'", 1), encoding="utf-8")
     with pytest.raises(ConfigError, match="visa.yaml"):
         load_rules(tmp_path)
+
+
+# ------------------------------------------- lists: one item is one sentence
+# Real postings are mostly lists. Each list item is its own sentence, so a
+# "same sentence" rule never joins two neighbouring bullets.
+
+def bullets(*items):
+    return html_to_text("<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>")
+
+
+def test_two_bullets_never_make_a_sponsorship_yes(rules):
+    text = bullets("We sponsor team offsites and conference travel",
+                   "Visa and relocation questions are handled case by case")
+    assert classify_sponsorship(text, rules)[0] == "unknown"
+
+
+def test_one_bullet_alone_can_state_sponsorship(rules):
+    text = bullets("Visa sponsorship is available for this role", "Travel is not required")
+    assert classify_sponsorship(text, rules)[0] == "yes"
+
+
+def test_a_line_that_runs_on_keeps_its_hedge(rules):
+    # A sentence broken across a line, or ending in a colon over a list, is still one statement.
+    assert classify_sponsorship("Visa sponsorship is available\nonly for senior roles", rules)[0] == "unknown"
+    assert classify_sponsorship("Visa sponsorship is available:\n- Senior roles only", rules)[0] == "unknown"
+    text = html_to_text("<p>We are able to sponsor work visas</p><p>(not available for interns)</p>")
+    assert classify_sponsorship(text, rules)[0] == "unknown"
+
+
+# The Dotmatics wording that was labelled paid (Greenhouse sends its HTML escaped).
+DOTMATICS = (
+    "&lt;ul&gt;\n&lt;li&gt;Own the full sales cycle for small to mid-sized expansion opportunities within "
+    "named accounts (typically &amp;lt;$50K ARR)&lt;/li&gt;\n&lt;li&gt;Conduct needs assessments, build "
+    "business cases, and deliver compelling proposals for both renewal and expansion motions&lt;/li&gt;\n"
+    "&lt;li&gt;Achieve or exceed quarterly and annual retention and expansion quotas&lt;/li&gt;\n&lt;/ul&gt;"
+)
+
+
+@pytest.mark.parametrize("text", [
+    html_to_text(DOTMATICS),
+    bullets("$1,500 learning budget", "Annual company retreat"),
+    bullets("Registration fee of $50 applies to the seminar", "Hourly schedule is flexible"),
+])
+def test_two_bullets_never_make_paid(text):
+    assert classify_paid("Account Manager", text) == "unknown"
+
+
+def test_one_bullet_alone_can_state_pay():
+    assert classify_paid("Analyst", bullets("Health cover", "Salary: $60,000 - $70,000", "Annual retreat")) == "yes"
+
+
+@pytest.mark.parametrize("html,expected", [
+    ("<p><strong>Base salary range</strong></p><p>$120,000 - $150,000 USD</p>", "yes"),
+    ("<h3>Pay range</h3><p>$24 - $30</p>", "yes"),
+    ("<p>The salary range for Redwood City, CA:</p><ul><li>Director: $265,400 - $340,200</li></ul>", "yes"),
+    ("<p>Senior analyst: $125,000 – $145,000 a year</p>", "yes"),
+    ("<p>Tuition is $9,000 a year</p>", "unknown"),
+    ("<p>Annual company retreat</p><p>$1,500 learning budget</p>", "unknown"),
+])
+def test_a_pay_heading_counts_with_the_line_under_it(html, expected):
+    assert classify_paid("Analyst", html_to_text(html)) == expected
+
+
+# ------------------------------------------------- questions are not offers
+
+@pytest.mark.parametrize("text,expected", [
+    ("Is visa sponsorship available? No, not at this time.", "no"),
+    ("Is visa sponsorship available for this role?", "unknown"),
+    ("Do you want visa sponsorship? Yes", "unknown"),
+    ("Do you seek visa support? Yes", "unknown"),
+    ("Is visa sponsorship important to you? Yes", "unknown"),
+    ("Is visa sponsorship a must for you? Yes", "unknown"),
+    ("Do you plan to apply for visa sponsorship? Yes", "unknown"),
+    ("Visa sponsorship?\nYes\nNo", "unknown"),
+    ("Visa sponsorship?\n- Yes\n- No", "unknown"),
+    ("Does Astera offer relocation and/or visa support? Yes.", "yes"),
+    ("Do you offer visa support? Yes.", "yes"),
+])
+def test_only_an_employer_side_question_answered_counts(rules, text, expected):
+    assert classify_sponsorship(text, rules)[0] == expected
+
+
+@pytest.mark.parametrize("text", [
+    "Do you offer visa sponsorship? Not currently.",
+    "Is visa sponsorship available? No, except for senior roles.",
+    "Can we sponsor your visa? Yes",
+    "Will you sponsor my visa? Yes",
+])
+def test_more_questions_that_are_not_an_offer(rules, text):
+    assert classify_sponsorship(text, rules)[0] == "unknown"
+
+
+# ------------------------------------------------------- prices are not pay
+
+@pytest.mark.parametrize("text,expected", [
+    ("The product costs $99/year.", "unknown"),
+    ("Subscription is $10/year.", "unknown"),
+    ("Tuition is $20,000/year.", "unknown"),
+    ("Our customers pay $20/month.", "unknown"),
+    ("Our budget is $2,000 per year for books.", "unknown"),
+    ("$65,000/year", "yes"),
+    ("Pays $20/hr.", "yes"),
+    ("The salary is funded by a grant: $60,000 per year.", "yes"),
+])
+def test_price_context_cancels_weak_pay_wording(text, expected):
+    assert classify_paid("Coordinator", text) == expected
+
+
+# ------------------------------------------- remote, hybrid, on-site badge
+# Order: the provider's workplace type, then the location, then a clear
+# statement about the role in the description. Incidental words decide nothing.
+
+@pytest.mark.parametrize("loc,text,expected", [
+    # The reviewer's real cards: the location says Remote, an incidental word said hybrid.
+    ("United States - Remote", "We are building hybrid care delivery for patients.", "remote"),
+    ("Remote US", "Experience with hybrid tables and lakehouse formats.", "remote"),
+    ("Remote USA", "This is a hybrid seller-operator role for our growth team.", "remote"),
+    ("Remote (USA)", "This is a hybrid role — deeper SQL than a typical analyst.", "remote"),
+    ("Boston, MA - Remote; New York, NY - Remote",
+     "A team in Tel Aviv operating in a flexible hybrid model.", "remote"),
+    ("United States - Remote", "The company offers a hybrid work model for most positions.", "remote"),
+    # The provider's line wins over every other word.
+    ("Boston, MA", "Workplace type: Remote.\nOur hybrid team meets in person quarterly.", "remote"),
+    ("Remote - US", "Workplace type: Hybrid.\nWork from our Boston office.", "hybrid"),
+    ("", "Workplace type: OnSite.\nThis is a fully remote position.", "onsite"),
+    ("", "Workplace type: onsite.", "onsite"),
+    ("", "Workplace type: On-site.", "onsite"),
+    ("Remote - Worldwide", "Workplace type: Remote.", "remote_global"),
+    # The location decides when the provider is silent.
+    ("Remote, USA", "Experience with hybrid cloud infrastructure.", "remote"),
+    ("Boston, MA - Hybrid", "This is a fully remote position.", "hybrid"),
+    ("Boston, MA - Hybrid; United States - Remote", "", "unknown"),
+    # The description decides only through a clear statement about the role.
+    ("Boston, MA", "This is a hybrid role, three days in the office.", "hybrid"),
+    ("Boston, MA", "Experience with remote sensing.", "unknown"),
+    ("Boston, MA", "Experience with remote monitoring devices.", "unknown"),
+    ("Boston, MA", "Hybrid cloud experience is a plus.", "unknown"),
+    ("Boston, MA", "Occasional on-site visits to customers.", "unknown"),
+    ("Boston, MA", "We also have in-person office hubs available.", "unknown"),
+    ("Boston, MA", "You will spend real time onsite in clinics.", "unknown"),
+    ("Boston, MA", "We value progress in office productivity.", "unknown"),
+    ("Boston, MA", "We hold in-person events and onsites twice a year.", "unknown"),
+    ("Boston, MA", "This role is on-site five days a week.", "onsite"),
+    ("Boston, MA", "This position is fully remote; work from anywhere.", "remote_global"),
+    ("Boston, MA", "This position is fully remote; work from anywhere in the US.", "remote"),
+    ("Remote - US", "Work from anywhere.", "remote"),
+    ("Boston, MA", "This is not a fully remote role.", "unknown"),
+    ("Philadelphia, PA", "We operate on a hybrid model with in-office work required three days a week.", "hybrid"),
+    ("Boston, MA", "This position will require at least 1 day per week in office in Boston.", "hybrid"),
+    ("Palo Alto, CA", "Work onsite in our Palo Alto office 5 days per week.", "onsite"),
+    ("Hyderabad, India", "This job requires daily onsite work at our headquarters.", "onsite"),
+    ("Boston, MA", "We hold a 3 day onsite twice a year.", "unknown"),
+    ("NYC", "This is a full-time, hybrid position within our NYC office.", "hybrid"),
+    ("NY office", "In this hybrid role, you'll have a defined work location.", "hybrid"),
+])
+def test_remote_precedence(loc, text, expected):
+    assert classify_remote(loc, text) == expected
+
+
+# ------------------------------------- a foreign city with a two-letter code
+
+@pytest.mark.parametrize("loc,expected", [
+    ("Toronto, CA", ("CA", ("CA",))),
+    ("Vancouver, CA", ("CA", ("CA",))),
+    ("Tel Aviv, IL", ("OTHER", ("OTHER",))),
+    ("Amsterdam, NL", ("OTHER", ("OTHER",))),
+    ("Bangalore, IN", ("OTHER", ("OTHER",))),
+    ("Berlin, DE", ("OTHER", ("OTHER",))),
+    ("Lima, PE", ("OTHER", ("OTHER",))),
+    ("San Francisco, CA", ("US", ("US",))),
+    ("Chicago, IL", ("US", ("US",))),
+    ("Indianapolis, IN", ("US", ("US",))),
+    ("Cambridge, MA", ("US", ("US",))),
+    ("Birmingham, AL", ("US", ("US",))),
+    ("Paris, TX", ("US", ("US",))),
+    ("St. John's, NL", ("CA", ("CA",))),
+])
+def test_city_with_a_colliding_country_code(rules, loc, expected):
+    assert classify_region(loc, None, rules) == expected
+
+
+def test_vancouver_ca_is_canada_even_for_a_us_employer(rules):
+    assert classify_region("Vancouver, CA", "US", rules) == ("CA", ("CA",))

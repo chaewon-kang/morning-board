@@ -407,6 +407,51 @@ ambiguous:
   santiago: [OTHER]
   valencia: [OTHER, US]
 
+# Country codes that are also a US state or Canadian province code, each with
+# major cities of that country. "<city>, <code>" with a city listed here is
+# that country ("Toronto, CA" is Canada, "Tel Aviv, IL" is Israel); any other
+# "<city>, <code>" keeps the state or province reading ("Chicago, IL").
+# A city is listed only if no well-known place of that name lies in the
+# colliding state or province. Matched on the casefolded city.
+code_cities:
+  CA:
+    region: CA
+    cities: [toronto, vancouver, montreal, montréal, ottawa, calgary, edmonton, winnipeg, halifax, mississauga,
+             kitchener, burnaby, markham, saskatoon, quebec city]
+  IL:
+    region: OTHER
+    cities: [tel aviv, tel aviv-yafo, jerusalem, haifa, herzliya, ramat gan, petah tikva, rehovot, beersheba]
+  NL:
+    region: OTHER
+    cities: [amsterdam, rotterdam, the hague, utrecht, eindhoven, leiden, delft, groningen]
+  IN:
+    region: OTHER
+    cities: [bangalore, bengaluru, mumbai, new delhi, hyderabad, chennai, pune, gurgaon, gurugram, noida, kolkata]
+  DE:
+    region: OTHER
+    cities: [berlin, munich, münchen, hamburg, frankfurt, cologne, köln, stuttgart, düsseldorf, leipzig]
+  ID:
+    region: OTHER
+    cities: [jakarta, surabaya, bandung, yogyakarta]
+  AR:
+    region: OTHER
+    cities: [buenos aires, córdoba, cordoba, rosario, mendoza]
+  CO:
+    region: OTHER
+    cities: [bogotá, bogota, medellín, medellin, cali, barranquilla, cartagena]
+  MA:
+    region: OTHER
+    cities: [casablanca, rabat, marrakesh, marrakech, tangier]
+  PA:
+    region: OTHER
+    cities: [panama city]
+  PE:
+    region: OTHER
+    cities: [lima, arequipa, cusco]
+  SK:
+    region: OTHER
+    cities: [bratislava, košice, kosice]
+
 # Wording that means "anywhere in the world". Regular expressions on casefolded
 # text. Applies only when no place at all is named, so "anywhere in the US" is
 # the US.

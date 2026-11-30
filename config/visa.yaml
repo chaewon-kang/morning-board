@@ -52,10 +52,18 @@ negative:
   - \b(?:u\.?s\.?|us) citizens? (?:or|and) (?:u\.?s\.? )?(?:lawful )?permanent residents? only
   - \bmust be an? (?:u\.?s\.? )?citizen\b
 
-# Question-and-answer lists ("Visa sponsorship? Yes"). The question must itself
-# be about visa sponsorship or visa support, put from the employer's side, and
-# the answer must directly follow it. Run on one question line, casefolded.
+# Question-and-answer lists ("Visa sponsorship? Yes"). The question must be
+# put from the employer's side in one of these forms (each anchored at the
+# start of the question), must be about visa sponsorship or visa support
+# (qa_topic), and the answer must directly follow it. Run on one question,
+# casefolded. Any other question gives nothing: "Is visa sponsorship
+# important to you? Yes" is the applicant's answer, not the employer's.
 qa_questions:
+  - ^(?:do you|does [\w&.' -]{1,40}?) (?:offer|provide|sponsor|support)\b
+  - ^(?:is|are) visa (?:sponsorship|support) (?:available|offered|provided)\b
+  - ^visa (?:sponsorship|support)$
+
+qa_topic:
   - \bvisa (?:sponsorship|support)\b
   - \bsponsor\w*\s+(?:[\w-]+\s+){0,2}visas?\b
   - \bsupport\w*\s+(?:[\w-]+\s+){0,2}visas?\b

@@ -1,6 +1,5 @@
 name: Neurotech
 include:
-  - biosignal
   - 're:biosignals?'
   - EEG
   - BCI

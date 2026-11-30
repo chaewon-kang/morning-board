@@ -18,23 +18,27 @@ def norm(s: str) -> str:
 
 
 _LEFTOVER = re.compile(r"<[a-zA-Z/!]|&(?:#\d+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);")
+_BREAK = ""  # a private-use character marks a block boundary while whitespace is collapsed
 
 
 def _strip_once(html: str) -> str:
-    tree = HTMLParser(_BLOCK_TAG.sub(" ", html))
+    tree = HTMLParser(_BLOCK_TAG.sub(_BREAK, html))
     for node in tree.css("script, style"):
         node.decompose()
     text = tree.body.text(separator="") if tree.body else ""
-    return _SPACES.sub(" ", unicodedata.normalize("NFC", text)).strip()
+    text = _SPACES.sub(" ", unicodedata.normalize("NFC", text))
+    lines = (line.strip() for line in text.split(_BREAK))
+    return "\n".join(line for line in lines if line)
 
 
 def html_to_text(html: str) -> str:
     """Plain text from HTML: entities unescaped, tags and script/style content
-    dropped, one space between blocks. Some APIs (Greenhouse) send their HTML
+    dropped, one line per block (paragraph, list item, line break), single
+    spaces inside a line. Some APIs (Greenhouse) send their HTML
     entity-escaped; if markup or entities survive the first pass the text is
-    run through once more (never more than twice). Plain text with a lone
-    '<' or '&' comes through unchanged."""
+    run through once more (never more than twice), keeping the first pass's
+    line breaks. Plain text with a lone '<' or '&' comes through unchanged."""
     text = _strip_once(html)
     if _LEFTOVER.search(text):
-        text = _strip_once(text)
+        text = _strip_once(text.replace("\n", "<br>"))
     return text
