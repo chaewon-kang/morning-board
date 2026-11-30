@@ -65,8 +65,10 @@
 
 - [x] **Step 1:** Write failing tests with `httpx.MockTransport`: a 200 text answer is recorded with its head; a 404 is recorded with status 404; a transport error is recorded with `status` null; a binary answer has an empty `body_head`; comment and blank lines in the targets file are skipped; an address that is not http(s) is recorded as refused without a request. In `tests/test_workflows.py`: `probe.yml` triggers only on `probe/**`, its only permission is `contents: write`, it uses no action outside the six already allowed, and it has no Pages step.
 - [x] **Step 2:** Run the tests. Expected: FAIL. Implement. Run again. Expected: PASS. `npm test`. Commit and push to `main`.
-- [ ] **Step 3:** First real probe. On a branch `probe/2026-11-30-sources`, write `probe/targets.txt` from section 5 of the research file, limited to: the `robots.txt`, terms page and feed addresses of jobs.ac.uk, the UK university feeds (Lancaster, Derby, Royal Holloway, Brighton, LSHTM, Surrey), BRIC BioJob, NeuroStars terms, Hacker News guidelines and the Algolia API page. Push the branch, wait for the run (public API: `/actions/runs?branch=<branch>`), `git fetch` the branch, and read `probe/results/`.
-- [ ] **Step 4:** Record in `SOURCES.md`, per source: what the robots rules and terms say (quote the lines that matter), the feed's item fields, and the verdict under the bar: accepted as a board, accepted as an employer's own feed, link-only, or rejected. Commit on `main`.
+- [x] **Step 3:** First real probe. On a branch `probe/2026-11-30-sources`, write `probe/targets.txt` from section 5 of the research file, limited to: the `robots.txt`, terms page and feed addresses of jobs.ac.uk, the UK university feeds (Lancaster, Derby, Royal Holloway, Brighton, LSHTM, Surrey), BRIC BioJob, NeuroStars terms, Hacker News guidelines and the Algolia API page. Push the branch, wait for the run (public API: `/actions/runs?branch=<branch>`), `git fetch` the branch, and read `probe/results/`.
+- [x] **Step 4:** Record in `SOURCES.md`, per source: what the robots rules and terms say (quote the lines that matter), the feed's item fields, and the verdict under the bar: accepted as a board, accepted as an employer's own feed, link-only, or rejected. Commit on `main`.
+
+Two probes ran on 2026-11-30, with a longer address list than Step 3 names: `probe/2026-11-30-sources` (36 addresses) and `probe/2026-11-30-terms` (6, the Hacker News terms and the BRIC guide in full). Their verdicts are in `SOURCES.md`, "Probe verdicts".
 
 ### Task 2: Boards as a kind of source
 
@@ -193,16 +195,20 @@ Done as part of Task 0 (label rules hardening).
 
 ### Task 9: Records and acceptance
 
-- [ ] **Step 1:** `STATUS.md`: current state, open items, and under "Waiting on the user" the exact steps to request a 사람인 API key (from the research file's Korea section) and the note that USAJOBS needs a free key requested by e-mail and lists mostly citizens-only roles. `QUESTIONS.md`: record the Hacker News `VISA` convention as a decision the user may reverse, and which boards were accepted or refused. `JOURNAL.md`: a dated entry.
-- [ ] **Step 2:** Push. Confirm on GitHub that Checks and Daily board succeed, and from the published `meta.json` that each board is healthy from GitHub's runner.
+- [x] `SOURCES.md` holds the probe verdicts per source, with the robots and terms evidence. `docs/decisions-step-2.md` gathers the rulings of step 2 and the small findings still open. `QUESTIONS.md` Q29 to Q32 say which boards were accepted and refused, why Hacker News is link-only, why Tasks 5 and 6 were not built, and what 사람인 and USAJOBS need. (The Hacker News `VISA` convention was never built, so it is not a decision; Q30 says what it would be.)
+- [x] `STATUS.md` is rewritten for a new session, with the exact steps to request a 사람인 key and a USAJOBS key. `docs/HANDOVER.md` is complete for another computer or another Claude account. `JOURNAL.md` has a dated entry.
+- [x] Checks and Daily board succeeded on GitHub for the published commit `66fdcd0` (read from the public API on 2026-11-30), and the published `meta.json` shows the NeuroStars row `ok` with 17 items.
+- [ ] After the records are pushed, confirm Checks and Daily board again for that commit.
 
 ## Step 2 acceptance
 
-- [ ] At least one board is published and healthy, and its cards read "via <board> · not verified".
-- [ ] A posting present both directly and on a board appears once, as direct.
-- [ ] Every accepted board has its robots and terms evidence in `SOURCES.md`; every refused one has its reason.
-- [ ] The published board has postings for Korea.
-- [ ] `STATUS.md` names the next step; nothing personal is in the repository or on the page.
+Checked on 2026-11-30 against the published board at `https://<owner>.github.io/<repository>/data/` and the run list of the public API.
+
+- [x] At least one board is published and healthy, and its cards read "via <board> · not verified". `meta.json` has one `boards` row: NeuroStars, status `ok`, 17 items. `jobs.json` has 17 items whose `origin` is `board`, all with `source_name` NeuroStars; the page's badge rule (`originBadge` in `public/js/logic.js`) turns that into "via NeuroStars · not verified". The live page itself was not opened.
+- [ ] A posting present both directly and on a board appears once, as direct. **Not ticked:** Task 5 was not built. NeuroStars names no employers, so no such posting could arise yet.
+- [x] Every accepted board has its robots and terms evidence in `SOURCES.md`; every refused one has its reason. `SOURCES.md`, "Probe verdicts", covers each board the probes asked about; boards that were not probed are in the research note.
+- [x] The published board has postings for Korea. 16 items in `jobs.json` have region `KR` (Coupang 13, TwelveLabs 2, Sendbird 1).
+- [x] `STATUS.md` names the next step; nothing personal is in the repository or on the page. `STATUS.md` names step 3 as the next step. The privacy test passes in `npm test`, and the files written in this task were read for names, contact details and employers of the user: none.
 
 ## Not in this step
 
