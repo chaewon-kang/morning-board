@@ -1,0 +1,50 @@
+[
+  {
+    "n": 1,
+    "url": "https://www.ycombinator.com/legal/",
+    "status": 200,
+    "bytes": 229765,
+    "truncated": false,
+    "error": null
+  },
+  {
+    "n": 2,
+    "url": "https://news.ycombinator.com/newsfaq.html",
+    "status": 200,
+    "bytes": 9171,
+    "truncated": false,
+    "error": null
+  },
+  {
+    "n": 3,
+    "url": "https://news.ycombinator.com/newsguidelines.html",
+    "status": 200,
+    "bytes": 5864,
+    "truncated": false,
+    "error": null
+  },
+  {
+    "n": 4,
+    "url": "https://raw.githubusercontent.com/HackerNews/API/master/README.md",
+    "status": 200,
+    "bytes": 12878,
+    "truncated": false,
+    "error": null
+  },
+  {
+    "n": 5,
+    "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=3",
+    "status": 200,
+    "bytes": 21221,
+    "truncated": false,
+    "error": null
+  },
+  {
+    "n": 6,
+    "url": "https://www.ibric.org/bric/guide/rss.do",
+    "status": 200,
+    "bytes": 74280,
+    "truncated": false,
+    "error": null
+  }
+]
