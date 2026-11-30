@@ -1059,7 +1059,7 @@
   fields:
   - ux-design
   h1b_lottery_exempt: false
-  why: Seoul-headquartered online retailer; a very large board, mostly not health.
+  why: Online retailer whose board lists many Korea-based roles; mostly engineering, product and design, not health.
   verified: '2026-11-30'
   verified_result: 'ok: 666 postings'
 - name: Isomorphic Labs
@@ -1085,7 +1085,7 @@
   - medical-ai
   - ux-design
   h1b_lottery_exempt: false
-  why: Nonprofit AI research institute in Seattle, separate from the Allen Institute for Brain Science; research engineering and ML roles.
+  why: AI research institute with roles in Seattle, separate from the Allen Institute for Brain Science; research engineering and ML roles.
   verified: '2026-11-30'
   verified_result: 'ok: 21 postings'
 - name: Waabi
