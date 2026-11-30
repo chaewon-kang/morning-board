@@ -32,6 +32,7 @@ Work through these in order. Remove an item when it is done.
 - `selectolax`: HTML to plain text.
 - `python-dateutil`: date parsing.
 - `pytest`: tests.
+- `feedparser`: RSS and Atom parsing for the feed adapter (boards such as NeuroStars).
 
 ## Waiting on the user
 

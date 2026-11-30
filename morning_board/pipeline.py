@@ -1,4 +1,4 @@
-"""One daily run: fetch every fetchable employer, label what came back, score it.
+"""One daily run: fetch every fetchable employer, then every board, label what came back, score it.
 
 One broken source never sinks the run. A failed employer keeps yesterday's
 postings, honestly marked stale; an employer that truly lists nothing loses them.
@@ -13,14 +13,14 @@ from datetime import date, datetime
 from pathlib import Path
 
 from morning_board.classify import classify_item, load_rules
-from morning_board.config import load_employers, load_fields
+from morning_board.config import load_boards, load_employers, load_fields
 from morning_board.http import PoliteHttp
 from morning_board.matching import HALF_LIFE_DAYS, match_all
 from morning_board.models import Item, Match, SourceHealth
 from morning_board.validate import is_web_url
 from sources.base import check
 
-BREAKER_FAILURES = 3  # employers of one system in a row whose host failed
+BREAKER_FAILURES = 3  # employers of one system (boards of one kind) in a row whose host failed
 RUN_BUDGET_SECONDS = 8 * 60  # the job's limit is 20 minutes; this leaves room to publish
 STALE_DAYS = 7  # a carried posting stale for longer is dropped: the seven-day grace of QUESTIONS.md Q12
 SCORE_PLACES = 3  # decimal places of an exported score
@@ -143,25 +143,36 @@ def run_daily(
     carried: list[dict] = []
     dropped_bad_link = 0
 
+    # (adapter, target, system or kind, classifier). Employers come first, then boards;
+    # an employer with no adapter is link-only and left out, a board with none is reported.
+    targets = []
     for employer in employers:
         module = systems.get(employer.system)
-        if module is None:  # link-only, or a system with no adapter yet
+        if module is not None:
+            targets.append((module, employer, employer.system,
+                            lambda item, employer=employer: classify_item(item, employer, rules)))
+    for board in load_boards(root):
+        targets.append((systems.get(board.kind), board, board.kind,
+                        lambda item, board=board: classify_item(item, None, rules, prior=board.region)))
+
+    for module, target, system, classify in targets:
+        source_id = f"{module.SYSTEM if module else system}:{target.slug}"
+        if only is not None and only not in (source_id, f"{system}:{target.slug}"):
             continue
-        source_id = f"{module.SYSTEM}:{employer.slug}"
-        if only is not None and only not in (source_id, f"{employer.system}:{employer.slug}"):
-            continue
-        if troubles.get(employer.system, 0) >= BREAKER_FAILURES:
+        if module is None:
+            fetched, status = [], SourceHealth(source_id, "failed", 0, now, f"no adapter for kind {system}")
+        elif troubles.get(system, 0) >= BREAKER_FAILURES:
             fetched, status = [], SourceHealth(source_id, "failed", 0, now, "host unavailable")
         elif clock() - started >= budget_seconds:
             fetched, status = [], SourceHealth(source_id, "failed", 0, now, "run budget used up")
         else:
-            fetched, status = check(module, employer, http, now)
-            troubles[employer.system] = troubles.get(employer.system, 0) + 1 if status.host_trouble else 0
+            fetched, status = check(module, target, http, now)
+            troubles[system] = troubles.get(system, 0) + 1 if status.host_trouble else 0
         labelled: list[Item] = []
         if status.status != "failed":
             try:
-                labelled = [classify_item(item, employer, rules) for item in fetched]
-            except Exception as exc:  # one employer's odd posting must not sink the run
+                labelled = [classify(item) for item in fetched]
+            except Exception as exc:  # one source's odd posting must not sink the run
                 reason = f"unexpected {type(exc).__name__} in classification"
                 status = replace(status, status="failed", count=0, reason=reason)
         if status.status == "failed":

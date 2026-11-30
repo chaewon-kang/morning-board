@@ -264,3 +264,140 @@ def test_a_match_from_an_older_board_counts_as_a_title_hit(board_root, systems, 
     report = run(board_root, systems, now, make_previous(old, kept))
     hits = {c["id"]: c["matches"][0]["title_hit"] for c in report.carried}
     assert hits == {"fake:bad:1": True, "fake:bad:2": False}
+
+
+# ------------------------------------------------------------------ boards
+
+BOARD_YAML = (
+    "- {{id: {id}, name: Test Board, kind: {kind}, url: 'https://board.example.org/{id}.rss', "
+    "origin: board, why: test}}\n"
+)
+
+
+def with_boards(board_root, *entries):
+    """entries: id, or (id, kind)."""
+    text = ""
+    for entry in entries:
+        board_id, kind = entry if isinstance(entry, tuple) else (entry, "feed")
+        text += BOARD_YAML.format(id=board_id, kind=kind)
+    (board_root / "config" / "boards.yaml").write_text(text or "[]\n", encoding="utf-8")
+
+
+class FeedFake:
+    """Stands in for sources.feed: behaviour by the first word of the board id."""
+
+    SYSTEM = "feed"
+    KIND = "job"
+    METHOD = "rss"
+
+    def __init__(self, make_item):
+        self.make_item = make_item
+        self.requested = []
+
+    def fetch(self, board, http):
+        from morning_board.http import HttpError
+
+        self.requested.append(board.id)
+        if board.id.startswith("down"):
+            raise HttpError(board.url, None, "transport error ConnectTimeout")
+        if board.id.startswith("html"):
+            from sources.base import SourceParseError
+
+            raise SourceParseError("feed answer is not RSS or Atom")
+        return [self.make_item(id=f"feed:{board.id}:1", title="Product Designer", org="", origin="board",
+                               source_name=board.name, location_raw="", url=f"https://board.example.org/{board.id}/1",
+                               source_id=f"feed:{board.id}", description_text="Secret body.")]
+
+
+def board_run(board_root, make_item, now, previous=None, **kw):
+    adapter = FeedFake(make_item)
+    systems = {"greenhouse": HostAdapter(make_item), "feed": adapter}
+    return adapter, run_daily(board_root, now, http=None, previous=previous, systems=systems, **kw)
+
+
+def test_a_healthy_board_item_appears_with_its_source_name_and_no_employer(board_root, make_item, now):
+    with_employers(board_root)
+    with_boards(board_root, "good-board")
+    _, report = board_run(board_root, make_item, now)
+    assert reasons(report) == {"feed:good-board": ("ok", "")}
+    item = report.items[0]
+    assert (item.origin, item.source_name, item.org, item.region) == ("board", "Test Board", "", "UNKNOWN")
+    assert item.id in report.matches
+
+
+def test_boards_are_fetched_after_the_employers(board_root, make_item, now):
+    with_employers(board_root, "good-1")
+    with_boards(board_root, "good-board")
+    _, report = board_run(board_root, make_item, now)
+    assert [h.source_id for h in report.health] == ["fake:good-1", "feed:good-board"]
+
+
+def test_a_failing_board_keeps_yesterday_marked_stale(board_root, make_item, now, make_previous):
+    with_employers(board_root)
+    with_boards(board_root, "down-board")
+    old = previous_item("feed:down-board:1", "feed:down-board", origin="board", org="", source_name="Test Board")
+    _, report = board_run(board_root, make_item, now, make_previous(old))
+    assert reasons(report)["feed:down-board"][0] == "stale"
+    assert report.stale_ids == {"feed:down-board:1"}
+    assert report.carried[0]["stale"] is True and report.carried[0]["source_name"] == "Test Board"
+
+
+def test_a_board_that_answered_with_a_non_feed_is_failed_not_empty(board_root, make_item, now):
+    with_employers(board_root)
+    with_boards(board_root, "html-board")
+    _, report = board_run(board_root, make_item, now)
+    assert reasons(report)["feed:html-board"] == ("failed", "feed answer is not RSS or Atom")
+    assert report.items == []
+
+
+def test_a_board_with_no_adapter_is_failed_never_skipped(board_root, make_item, now, make_previous):
+    with_employers(board_root)
+    with_boards(board_root, ("hn-hiring", "hn"))
+    _, report = board_run(board_root, make_item, now)
+    assert reasons(report) == {"hn:hn-hiring": ("failed", "no adapter for kind hn")}
+    old = previous_item("hn:hn-hiring:1", "hn:hn-hiring")
+    _, report = board_run(board_root, make_item, now, make_previous(old))
+    assert reasons(report)["hn:hn-hiring"] == ("stale", "no adapter for kind hn")
+
+
+def test_the_breaker_counts_boards_per_kind(board_root, make_item, now):
+    with_employers(board_root, "down-1", "down-2", "down-3")
+    with_boards(board_root, "down-a", "down-b", "down-c", "down-d", "good-e")
+    adapter, report = board_run(board_root, make_item, now)
+    assert adapter.requested == ["down-a", "down-b", "down-c"]  # employers' failures do not count against feeds
+    assert reasons(report)["feed:down-d"] == ("failed", "host unavailable")
+    assert reasons(report)["feed:good-e"] == ("failed", "host unavailable")
+
+
+def test_the_run_budget_covers_boards(board_root, make_item, now, make_previous):
+    with_employers(board_root, "good-1", "good-2")
+    with_boards(board_root, "good-board")
+    clock = Clock()
+    adapter = HostAdapter(make_item, clock=clock, cost=100.0)
+    feed_adapter = FeedFake(make_item)
+    old = previous_item("feed:good-board:1", "feed:good-board", origin="board", org="")
+    report = run_daily(board_root, now, http=None, previous=make_previous(old),
+                       systems={"greenhouse": adapter, "feed": feed_adapter},
+                       budget_seconds=150, clock=clock)
+    assert feed_adapter.requested == []
+    assert reasons(report)["feed:good-board"] == ("stale", "run budget used up")
+
+
+def test_a_board_item_with_a_bad_link_is_dropped(board_root, make_item, now):
+    with_employers(board_root)
+    with_boards(board_root, "good-board")
+
+    class Bad(FeedFake):
+        def fetch(self, board, http):
+            good = super().fetch(board, http)[0]
+            return [good, self.make_item(id="feed:x:2", url="javascript:alert(1)", source_id="feed:good-board")]
+
+    report = run_daily(board_root, now, http=None, systems={"greenhouse": HostAdapter(make_item), "feed": Bad(make_item)})
+    assert [i.id for i in report.items] == ["feed:good-board:1"] and report.dropped_bad_link == 1
+
+
+def test_a_board_run_can_be_limited_with_only(board_root, make_item, now):
+    with_employers(board_root, "good-1")
+    with_boards(board_root, "good-board")
+    _, report = board_run(board_root, make_item, now, only="feed:good-board")
+    assert [h.source_id for h in report.health] == ["feed:good-board"]

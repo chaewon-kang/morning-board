@@ -75,6 +75,7 @@ def board_root(tmp_path, repo_root) -> Path:
     employers = "".join(_employer_yaml(s) for s in ("good", "bad", "quiet"))
     employers += _employer_yaml("pending", system="lever")
     (root / "config" / "employers.yaml").write_text(employers, encoding="utf-8")
+    (root / "config" / "boards.yaml").write_text("[]\n", encoding="utf-8")
     return root
 
 

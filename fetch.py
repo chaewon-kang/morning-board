@@ -16,7 +16,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from morning_board.config import load_employers, load_fields
+from morning_board.config import load_boards, load_employers, load_fields
 from morning_board.export import export_site
 from morning_board.http import USER_AGENT, PoliteHttp
 from morning_board.models import ConfigError
@@ -77,6 +77,7 @@ def main(argv, *, root: Path, http, now: datetime, systems: dict) -> int:
         report = run_daily(root, now, http, previous=previous, systems=systems)
         fields = load_fields(root)
         employers = load_employers(root, fields)
+        boards = load_boards(root)
     except ConfigError as exc:
         print(f"configuration error: {exc}", file=sys.stderr)
         return 1
@@ -84,7 +85,7 @@ def main(argv, *, root: Path, http, now: datetime, systems: dict) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix=".board-", dir=out.parent))
     try:
-        export_site(report, employers, fields, tmp, systems=systems)
+        export_site(report, employers, fields, tmp, systems=systems, boards=boards)
         problems = validate_export(tmp)
         matched = len(report.carried) + sum(1 for i in report.items if i.id in report.matches)
         print(_summary(report, matched))

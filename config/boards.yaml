@@ -8,4 +8,11 @@
 #   origin           board, or direct for an employer's own feed on its own domain
 #   org, region      only for origin: direct; org is the employer, region one of KR US CA UK
 #   why, verified, verified_result    notes on why it is here and what was checked, with the date
-[]
+- id: neurostars
+  name: NeuroStars
+  kind: feed
+  url: https://neurostars.org/tag/jobs.rss
+  origin: board
+  why: The neuroimaging community forum's jobs tag; robots rules allow the feed and the terms are silent on automated reading. Shows title, link and its own labels only (posts are CC BY-NC-SA).
+  verified: '2026-11-30'
+  verified_result: 'ok: 30 entries'

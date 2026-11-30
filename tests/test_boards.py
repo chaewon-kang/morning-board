@@ -71,7 +71,8 @@ def test_an_empty_list_is_valid_and_a_missing_file_is_not(tmp_path):
 
 
 def test_the_real_boards_file_loads(repo_root):
-    assert load_boards(repo_root) == []
+    boards = load_boards(repo_root)
+    assert [(b.id, b.kind, b.origin) for b in boards] == [("neurostars", "feed", "board")]
 
 
 @pytest.mark.parametrize("text, words", [
