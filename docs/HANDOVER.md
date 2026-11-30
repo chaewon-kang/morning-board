@@ -69,7 +69,7 @@ If this project uses the Superpowers plugin in your Claude Code installation, in
   - To reword a field, edit its lists.
 - A change saved to `main` rebuilds the board within minutes.
 - A malformed file stops that day's run and the last good board stays up. The failed run names the file.
-- The tests use a frozen copy of the five first fields in `tests/fixtures/fields/`, so editing the live files never needs a test change. The one test that reads the live folder only checks that every file loads and every pattern in it runs.
+- The tests use a frozen copy of the five first fields in `tests/fixtures/fields/`, so a correct edit to the live files never needs a test change and never turns a test red. Only one test reads the live folder, `test_live_field_files_are_well_formed` in `tests/test_config.py`: it names no field and checks only that every file loads, every pattern in it runs, and any employer a field carries is well-formed.
 
 ## Checking a host the local network cannot reach
 

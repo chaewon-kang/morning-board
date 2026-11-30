@@ -31,7 +31,7 @@ The last section lists the small defects that are still open. The whole-project 
 
 ## Fields
 
-17. **The tests read a frozen copy of the five first fields, so the user can add, delete and reword the live fields without a test turning red.** The copy is `tests/fixtures/fields/`. The live `fields/` folder has one test that names no field: every file loads and every pattern runs. One more test proves on a copy that a field can be added, deleted and reworded. *Why:* the design promises free field changes, and a red mark for a correct edit teaches the reader to ignore red marks. *Cost:* the named-case tests no longer guard the live seed files, and the frozen copy can drift from the live ones. How to change a field is in HANDOVER.md.
+17. **The tests read a frozen copy of the five first fields, so the user can add, delete and reword the live fields without a test turning red.** The copy is `tests/fixtures/fields/`. The live `fields/` folder has one test that names no field: every file loads, every pattern runs, and an employer a field carries loads. One more test proves on a copy of the frozen fields, with probe words no real field could match, that a field can be added, deleted and reworded (amended after the whole-project review: it first ran on the live folder, and three correct edits turned it red). *Why:* the design promises free field changes, and a red mark for a correct edit teaches the reader to ignore red marks. *Cost:* the named-case tests no longer guard the live seed files, and the frozen copy can drift from the live ones. How to change a field is in HANDOVER.md.
 
 ## Process
 
