@@ -385,7 +385,7 @@ test("the page says once what a missing visa or pay line means", () => {
   const html = readFileSync(new URL("../../public/index.html", import.meta.url), "utf8");
   assert.ok(html.includes("A visa or pay line is shown only when the board found such wording in the posting. "
     + "No line means none was found, not that the employer said no. "
-    + "A quote is an excerpt: the sentences around it may add conditions."));
+    + "A quote is an excerpt: “…” marks where the posting goes on, and the text around a quote may add conditions."));
 });
 
 test("a Korean posting carries no visa line", () => {
