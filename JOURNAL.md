@@ -185,3 +185,9 @@ The second look at the quotations found the same faults in new places. A list of
 The title rule went too. "Unpaid Claims Specialist" is a salaried job, and "Research Intern (Paid or Unpaid)" pays some of its interns, yet both disappeared. Nothing hides a job as unpaid now; the title is on the card and the reader can see it. "Unpaid" in the description is quoted as the pay line only beside a role word, so "unpaid claims" and "unpaid family leave" stay out of it. The footer gained one sentence, to say that a quote is an excerpt.
 
 The live run: 390 cards, the same number as before, so nothing was lost or gained through pay. 39 had a visa quote and none had sentences left out; 7 visa quotes were cut at the end and none at the start. 167 had a pay quote, none of them an "unpaid" line, and every card's paid value is "unknown".
+
+## 2026-11-30, a mark where the line goes on
+
+The third look found the abbreviation list short again: "esp.", "eg.", "viz." and "wk." each ended a sentence, and the quote stopped with no sign that it had. A longer list would only move the edge. So the board stopped needing to know where a sentence ends. A quote now carries "… " in front where it starts after the start of its line and " …" behind where it stops before the line's end, and the window's cuts wear the same marks. A mistaken full stop can now only make a quote shorter and say so. A sentence the window could not cut used to take a slot and give nothing; now the next sentence takes the slot, and the one that could not be shown is counted. The page note says what the marks mean.
+
+The live run: 390 cards, unchanged. 39 cards carried 40 visa quotes; 26 quotes were whole lines with no mark, 12 were marked behind, 2 in front and none at both ends. 167 cards had a pay quote and one of those was marked, cut at its end.

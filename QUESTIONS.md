@@ -218,7 +218,7 @@ On real data, postings at neurotech and health companies can match a field only 
 - When both quote slots are full, the card says how many visa sentences it left out ("+ 2 more visa sentences in the posting").
 - A pay line is quoted whole (the rest of the line after the pay heading, or the line under it), not as an extracted figure, so the words say what the figure is for. Cost: pay lines are longer and less uniform.
 - Prose never hides a job (amended in fix round 2: nothing does, not even the title).
-- A quotation is one sentence, so a limit in the next sentence is not quoted with its offer ("We sponsor visas. However, not for this role." shows only the first). Cost: a card can show an offer without its limit. The card says how many visa sentences it left out only when both slots are full.
+- A quotation is usually one sentence, sometimes longer, and since fix round 3 it is marked "… " in front or " …" behind wherever the posting's line goes on, so a limit in the next sentence is not quoted with its offer but the mark shows there is more ("We sponsor visas. However, not for this role." shows "We sponsor visas. …"). Cost: a card can show an offer without its limit. The card says how many visa sentences it left out only when both slots are full.
 
 **Amended again (2026-11-30, fix round 2).** The re-review found that the fixed abbreviation list, the two-slot order and the title rule were still too weak.
 - A sentence ends only after an ordinary lowercase word with every bracket closed ("Mt. Sinai", "Univ. Hospital" and "(incl. H-1B transfers)" no longer end one); no list of capitalised abbreviations is kept.
@@ -233,6 +233,8 @@ On real data, postings at neurotech and health companies can match a field only 
 - Wording the board misses leaves the card with no line, which claims nothing. Cost: an absent line says less than it seems; the footer says so.
 - A condition stated in a neighbouring sentence is not shown with the quote. Cost: an offer can appear without its limit; the footer says once that a quote is an excerpt.
 - No job is hidden for being unpaid. Cost: an unpaid role appears on the board and the reader must skip it; the brief's "must pay" filter is gone.
+
+**Amended again (2026-11-30, fix round 3).** No list of abbreviations is ever complete ("esp.", "eg.", "viz.", "wk." still ended a sentence), so the board no longer depends on knowing where a sentence ends. A quote carries "… " in front where it starts after the start of its line and " …" behind where it stops before the line's end; a cut by the 240-character window is marked the same way. A wrong guess about a sentence's end can now only give a shorter quote that says so. A pay line's quote starts after its heading, which the label "pay:" stands for, so it is marked only behind when cut. When the window cannot cut a sentence, the next one takes its slot and the one left out is counted. The page note says what the mark means. Cost: most quotes taken from the middle of a paragraph now carry a mark, and a card reads a little busier.
 
 ## Decisions made in step 2
 

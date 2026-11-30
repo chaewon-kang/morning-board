@@ -187,6 +187,7 @@ Done as part of Task 0 (label rules hardening).
 - [x] The adversarial corpus became an extraction corpus with the task 0 review's sentences added; the 41 real excerpts are asked only whether the ones about visas are quoted (`tests/test_visa_excerpts.py`). Decision: `QUESTIONS.md` Q28.
 - [x] Fix round 1 after review: a sentence ends only where certain; boilerplate words never hide a visa sentence; quotes are ranked and the ones left out counted (`visa_more`); no "not mentioned" line, with a footer note instead; a pay line is quoted whole; a description's "unpaid" sentence is quoted.
 - [x] Fix round 2 after re-review: a sentence ends only after a lowercase word with brackets closed; a long unit is quoted as a window around its visa wording; hyphens are read alike; five ranks, with noise never counted; nothing hides a job as unpaid, not even the title; the page says a quote is an excerpt.
+- [x] Fix round 3: a quote is marked "… " or " …" wherever it does not reach its line's ends, so a wrong guess about a sentence's end is never silent; a sentence the window cannot cut gives up its slot and is counted; `classify_pay` takes only the text; the page note explains the mark.
 
 ### Task 11: Let the field files change without turning the checks red
 
