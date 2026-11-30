@@ -30,7 +30,7 @@ def collapsed(text: str) -> str:
 def assert_quotes_are_the_posting_s_words(quotes, text):
     for q in quotes:
         assert isinstance(q, str) and q, quotes
-        body = q[:-1] if q.endswith("…") else q
+        body = q.removeprefix("…").removesuffix("…")
         assert body in collapsed(text), f"{q!r} is not in {text!r}"
 
 
@@ -52,6 +52,8 @@ def test_visa(entry, rules):
     assert bool(quotes) == entry["quoted"], f"text {entry['text']!r}: quotes {quotes}"
     if "quotes" in entry:
         assert list(quotes) == entry["quotes"]
+    if "contains" in entry:
+        assert any(entry["contains"] in q for q in quotes), quotes
     if "mentions" in entry:
         assert list(mentions) == entry["mentions"]
     assert more == entry.get("more", 0), f"text {entry['text']!r}: more {more}"

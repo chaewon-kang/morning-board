@@ -1,13 +1,14 @@
 # Visa vocabulary. The board quotes what a posting says about visas and never
 # concludes anything from it (QUESTIONS.md Q28). Regular expressions, matched
 # case-insensitively on one sentence as written; (?-i:...) marks a part that
-# must match its case.
+# must match its case. Before matching, every hyphen-like character (U+2010
+# to U+2015, U+2212) is read as "-", so the patterns need only "-".
 
 # A sentence with one of these is quoted, whatever it says.
 quote_terms:
   - \bvisas?\b
-  - \bh[-‐-– ]?1[-‐-–]?b\b
-  - \bj[-‐-–]?1\b
+  - \bh[- ]?1-?b\b
+  - \bj-?1\b
   - (?-i:\bOPT\b)(?![- ]?(?i:out|in)\b)
   - \bcurricular practical training\b  # not the bare "CPT", which on a health board is mostly the billing code
   - (?-i:\bTN-?1\b)|(?-i:\bTN)[ -](?:visas?|status|nonimmigrant|professional|classification)\b
@@ -31,7 +32,7 @@ quote_context:
 
 # Equal-opportunity and E-Verify boilerplate is not quoted when it names only
 # immigration status or work authorization. A sentence that names a visa, a
-# sponsor or a visa type is quoted whatever else it says.
+# sponsor or a visa type is quoted whatever else it says, behind the real ones.
 quote_skip:
   - \bregardless of\b
   - \bwithout regard to\b
@@ -45,13 +46,13 @@ quote_skip:
 # Visa types named anywhere in the text, shown when no sentence is quoted.
 # Patterns run on the original text; set case_sensitive for words that are
 # also ordinary words or a state abbreviation. TN counts only with visa
-# wording, OPT only in capitals. A hyphen may be "-" or any of U+2010 to U+2013.
+# wording, OPT only in capitals.
 visa_types:
   - name: H-1B
-    pattern: \bh[-‐-– ]?1[-‐-–]?b\b
+    pattern: \bh[- ]?1-?b\b
     case_sensitive: false
   - name: J-1
-    pattern: \bj[-‐-–]?1\b
+    pattern: \bj-?1\b
     case_sensitive: false
   - name: TN
     pattern: \bTN-?1\b|\bTN[ -](?i:visas?|status|nonimmigrant|professional|classification)\b

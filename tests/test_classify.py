@@ -177,7 +177,9 @@ def test_e_g_and_i_e_do_not_end_a_sentence(rules):
 
 
 # The splitter may only err toward a longer quote: a boundary needs ". " or "! "
-# before an uppercase letter, after an ordinary word.
+# before an uppercase letter, after an ordinary lowercase word, with every
+# bracket closed. A capitalised word, an initialism, a number or one letter
+# never ends a sentence.
 @pytest.mark.parametrize("text", [
     "Must be authorized to work in the U.S. without sponsorship.",
     "We will sponsor visas for candidates in the U.S. Only senior roles.",
@@ -189,6 +191,11 @@ def test_e_g_and_i_e_do_not_end_a_sentence(rules):
     "Visa sponsorship is offered from 2027. New hires qualify.",
     "Visa sponsorship is available! except for contractors.",
     "비자 지원이 가능합니다. 단, 정규직만 해당됩니다.",
+    "We sponsor visas for staff at our Mt. Sinai site only.",
+    "We sponsor visas for the Univ. Hospital campus only.",
+    "Visa sponsorship is offered (see the handbook. Section 4 applies) to staff.",
+    "Visa sponsorship for staff, incl. Postdocs, is available.",
+    "We sponsor visas for researchers (cf. Appendix B) only.",
 ])
 def test_a_doubtful_boundary_stays_joined(rules, text):
     assert classify_visa(text, rules)[0] == (text,)
@@ -199,15 +206,19 @@ def test_a_doubtful_boundary_stays_joined(rules, text):
     ("Visa sponsorship is available! Except for contract roles.", "Visa sponsorship is available!"),
     ('We sponsor visas. "Others" may apply.', "We sponsor visas."),
     ("We sponsor visas. (Contractors excluded.)", "We sponsor visas."),
+    ("Visa sponsorship is not available for this role (incl. H-1B transfers). We hire globally.",
+     "Visa sponsorship is not available for this role (incl. H-1B transfers)."),
+    ('We sponsor visas for "senior roles." Others apply too.', 'We sponsor visas for "senior roles."'),
 ])
 def test_a_certain_boundary_ends_a_quote(rules, text, first):
     assert classify_visa(text, rules)[0][0] == first
 
 
 def test_quotes_order_and_what_is_left_out_is_counted(rules):
-    text = ("Applicants must be authorized to work in the US. Visa questions are welcome. "
+    text = ("Applicants must be authorized to work in this country. Visa questions are welcome. "
             "We sponsor H-1B visas. We sponsor H-1B visas. Our visa team is small.")
     # sponsor with a visa term, then visa, then other terms; the duplicate is dropped before counting.
+    # (The text says "this country.": after "US." or "States." no sentence ends, since the word is not lowercase.)
     assert classify_visa(text, rules)[0::2] == (("We sponsor H-1B visas.", "Visa questions are welcome."), 2)
     assert classify_visa("Applicants must be authorized to work. A work permit is needed.", rules)[0::2] == (
         ("Applicants must be authorized to work.", "A work permit is needed."), 0)
@@ -216,7 +227,16 @@ def test_quotes_order_and_what_is_left_out_is_counted(rules):
 def test_sponsor_with_only_a_context_word_comes_last(rules):
     text = "We sponsor relocation for office work. A work permit is needed. We sponsor the work retreat."
     assert classify_visa(text, rules)[0::2] == (
-        ("A work permit is needed.", "We sponsor relocation for office work."), 1)
+        ("A work permit is needed.", "We sponsor relocation for office work."), 0)  # rank 4 is never counted
+
+
+def test_boilerplate_shaped_visa_sentences_wait_behind_real_ones(rules):
+    text = ("We are an equal opportunity employer and do not discriminate based on visa status. "
+            "All applicants are considered regardless of visa status. "
+            "Applicants must be authorized to work in the United States.")
+    assert classify_visa(text, rules)[0::2] == ((
+        "Applicants must be authorized to work in the United States.",
+        "We are an equal opportunity employer and do not discriminate based on visa status."), 1)
 
 
 def test_a_quote_is_collapsed_unbulleted_and_cut_at_whitespace(rules):
@@ -224,10 +244,26 @@ def test_a_quote_is_collapsed_unbulleted_and_cut_at_whitespace(rules):
         "Visa sponsorship available",)
     long = "Visa sponsorship is available " + "and so on " * 40
     (quote,) = classify_visa(long, rules)[0]
-    assert len(quote) <= 241 and quote.endswith(" on…") and long.startswith(quote[:-1])
+    assert len(quote) <= 241 and quote.endswith("on…") and long.startswith(quote[:-1])
     digits = "Visa sponsorship applies to codes " + "1234567890" * 30
     (quote,) = classify_visa(digits, rules)[0]
     assert quote == "Visa sponsorship applies to codes…"  # never inside a number
+
+
+def test_a_long_unit_is_a_window_around_the_wording_that_matched(rules):
+    padding = " ".join(f"word{n}" for n in range(60))
+    end = f"{padding} We are unable to sponsor visas for this role."
+    (quote,) = classify_visa(end, rules)[0]
+    assert quote.startswith("…") and quote.endswith("We are unable to sponsor visas for this role.")
+    assert len(quote) <= 241 and quote[1:] in end and end[end.index(quote[1:]) - 1] == " "
+    middle = f"{padding} we cannot sponsor visas here {padding}"
+    (quote,) = classify_visa(middle, rules)[0]
+    assert quote.startswith("…") and quote.endswith("…") and "we cannot sponsor visas here" in quote
+    assert len(quote) <= 242 and quote[1:-1] in middle
+
+
+def test_a_unit_that_cannot_be_cut_on_whitespace_gives_no_quote(rules):
+    assert classify_visa("Visa-" + "x" * 300, rules)[0] == ()  # matches, but no space to cut on
 
 
 @pytest.mark.parametrize("text", [
@@ -250,10 +286,13 @@ def test_boilerplate_words_never_hide_a_visa_sentence(rules, text):
     assert classify_visa(text, rules)[0] == (text,)
 
 
-@pytest.mark.parametrize("hyphen", ["-", "‐", "‑", "‒", "–"])
-def test_a_visa_type_reads_through_any_hyphen(rules, hyphen):
+@pytest.mark.parametrize("hyphen", ["-", "\u2010", "\u2011", "\u2012", "\u2013", "\u2014", "\u2015", "\u2212"])
+def test_every_term_and_visa_type_reads_through_any_hyphen(rules, hyphen):
     text = f"We offer H{hyphen}1B and J{hyphen}1 sponsorship."
     assert classify_visa(text, rules)[:2] == ((text,), ("H-1B", "J-1"))
+    for other, mentions in ((f"Canadians may work here on TN{hyphen}1 status.", ("TN",)),
+                            (f"We support E{hyphen}3 and O{hyphen}1 petitions.", ())):
+        assert classify_visa(other, rules)[:2] == ((other,), mentions)  # the quote keeps the posting's own hyphen
 
 
 # ------------------------------------------------------------------- pay
@@ -318,9 +357,12 @@ def test_the_employer_s_pay_field_comes_first_and_is_quoted_verbatim():
     assert cut_at_a_space(quote, long[len("Pay (from the employer's pay field): "):])
 
 
-def test_a_long_pay_line_is_quoted_to_its_first_sentence_or_cut_at_a_space():
+def test_a_long_pay_line_is_cut_only_at_its_end_and_at_a_space():
+    # The amount opens the unit, so the window starts there (fix round 2: no first-sentence step).
     first = "Salary: $90,000 - $110,000 per year. " + "The range depends on the level and the location. " * 6
-    assert classify_pay("Analyst", first)[1] == "$90,000 - $110,000 per year."
+    quote = classify_pay("Analyst", first)[1]
+    assert quote.startswith("$90,000 - $110,000 per year. The range") and cut_at_a_space(quote, first[8:])
+    assert classify_pay("Analyst", "Pay: $" + "1" * 300)[1] == ""  # the amount alone is too long to quote
     long = "Salary: $90,000 - $110,000 " + "depending on the scope of the role " * 10
     quote = classify_pay("Analyst", long)[1]
     assert cut_at_a_space(quote, long[len("Salary: "):])

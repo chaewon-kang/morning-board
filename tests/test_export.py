@@ -354,15 +354,15 @@ def test_validate_accepts_a_board_from_before_quotes(tmp_path):
 
 
 def test_validate_checks_quotes_when_they_are_there(tmp_path):
-    good = previous_item("x:y:1", "x:y", visa_quotes=["We sponsor visas.", "x" * 240 + "…"], pay_quote="$1",
+    good = previous_item("x:y:1", "x:y", visa_quotes=["We sponsor visas.", "…" + "x" * 240 + "…"], pay_quote="$1",
                          visa_more=2)
     assert validate_export(write_export(tmp_path / "ok", items=[good])) == []
     cases = {
         "not-a-list": ([dict(good, visa_quotes="We sponsor visas.")], "visa_quotes"),
         "not-text": ([dict(good, visa_quotes=[3])], "visa_quotes"),
-        "too-long": ([dict(good, visa_quotes=["x" * 242])], "visa_quotes"),
+        "too-long": ([dict(good, visa_quotes=["x" * 243])], "visa_quotes"),
         "pay-not-text": ([dict(good, pay_quote=None)], "pay_quote"),
-        "pay-too-long": ([dict(good, pay_quote="x" * 242)], "pay_quote"),
+        "pay-too-long": ([dict(good, pay_quote="x" * 243)], "pay_quote"),
         "more-negative": ([dict(good, visa_more=-1)], "visa_more"),
         "more-text": ([dict(good, visa_more="2")], "visa_more"),
         "more-bool": ([dict(good, visa_more=True)], "visa_more"),

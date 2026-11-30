@@ -72,7 +72,7 @@ def test_every_quote_is_the_excerpt_s_own_words(entries, rules):
     for e in entries:
         body = re.sub(r"\s+", " ", e["text"]).strip()
         for q in quotes(e, rules):
-            assert (q[:-1] if q.endswith("…") else q) in body, (q, e["text"])
+            assert q.removeprefix("…").removesuffix("…") in body, (q, e["text"])
 
 
 def test_report_how_many_unknown_excerpts_are_quoted(entries, rules, capsys):

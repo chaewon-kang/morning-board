@@ -308,20 +308,20 @@ def classify_remote(location_raw: str, text: str) -> str:
 
 _BREAKS = re.compile(r"\n|[•◦▪●■‣∙]")  # a line (block, list item) or a bullet starts a new line
 _LEAD = re.compile(r"^[\s\-–—*•◦▪●■‣∙]+")
-# A sentence ends only where that is certain: "." or "!", whitespace, then an
-# uppercase letter (an opening quote or bracket may come first), after an
-# ordinary word. A question keeps the answer written after it on its line.
-_BOUNDARY = re.compile(r"[.!]\s+(?=[\"'“‘(\[]?[A-Z])")
-_ABBREVIATIONS = frozenset(
-    "st dr mr ms mrs prof inc ltd co corp no vs etc approx est dept jr sr fig".split())
-
-
-def _ordinary(word: str) -> bool:
-    """A word that can end a sentence: not an initialism (U.S, Ph.D, e.g), a
-    single letter, a number or a listed abbreviation."""
-    word = word.lstrip("\"'“‘([")
-    return (len(word) > 1 and "." not in word and not any(c.isdigit() for c in word)
-            and word.casefold() not in _ABBREVIATIONS)
+# A sentence ends only where that is certain: "." or "!" (a closing quote or
+# bracket may follow), whitespace, then an uppercase letter (an opening quote
+# or bracket may come first). The word before the point must be an ordinary
+# lowercase word and every bracket opened before it closed, so a capitalised
+# word, an initialism, a number or one letter never ends a sentence. A
+# question keeps the answer written after it on its line.
+_BOUNDARY = re.compile(r"[.!][\"'”’)\]]*\s+(?=[\"'“‘(\[]?[A-Z])")
+_LAST_WORD = re.compile(r"(?:^|\s)[\"'“‘(\[]*(\S*?)[\"'”’)\]]*[.!][\"'”’)\]]*$")
+_LOWERCASE_ABBREVIATIONS = frozenset(
+    "approx incl excl est dept etc vs no fig min max hrs yrs ext tel ca cf al misc avg".split())
+# For matching only, every hyphen-like character counts as "-". A one-for-one
+# replacement keeps positions, so a quote is still taken from the posting's own text.
+_HYPHENS = str.maketrans(dict.fromkeys("\u2010\u2011\u2012\u2013\u2014\u2015\u2212", "-"))
+QUOTE_LIMIT = 240
 
 
 def _lines(text: str) -> list[str]:
@@ -331,11 +331,19 @@ def _lines(text: str) -> list[str]:
     return [line for line in lines if line]
 
 
+def _ends_a_sentence(unit: str) -> bool:
+    """`unit` runs from the start of a sentence to a point: does it end one?"""
+    word = _LAST_WORD.search(unit.rstrip())
+    return (bool(word) and word.group(1).isascii() and word.group(1).isalpha() and word.group(1).islower()
+            and word.group(1) not in _LOWERCASE_ABBREVIATIONS
+            and unit.count("(") <= unit.count(")") and unit.count("[") <= unit.count("]"))
+
+
 def _split(line: str) -> list[str]:
     out, start = [], 0
     for m in _BOUNDARY.finditer(line):
-        if _ordinary(line[start:m.start()].rsplit(" ", 1)[-1]):
-            out.append(line[start:m.start() + 1])
+        if _ends_a_sentence(line[start:m.end()]):
+            out.append(line[start:m.end()].rstrip())
             start = m.end()
     out.append(line[start:])
     return [s for s in (_LEAD.sub("", p) for p in out) if s]
@@ -345,18 +353,27 @@ def _sentences(text: str) -> list[str]:
     return [s for line in _lines(text) for s in _split(line)]
 
 
-def _cut(text: str, limit: int) -> str:
-    """The text, or its head up to the last whitespace within `limit` and "…":
-    a cut never falls inside a word or a number."""
-    if len(text) <= limit:
-        return text
-    head = text[:limit + 1].rsplit(" ", 1)[0] if " " in text[:limit + 1] else text[:limit]
-    return head.rstrip() + "…"
+def _window(unit: str, start: int, end: int, limit: int = QUOTE_LIMIT) -> str:
+    """The unit, or when it is longer than `limit` a stretch of it that holds
+    unit[start:end], cut on whitespace, with "…" at each end that was cut.
+    "" when no such cut exists."""
+    if len(unit) <= limit:
+        return unit
+    if end - start > limit:
+        return ""
+    lo = max(0, min(start - (limit - (end - start)) // 2, len(unit) - limit))
+    hi = lo + limit
+    if lo > 0 and unit[lo - 1] != " ":
+        lo = unit.find(" ", lo) + 1 or len(unit)
+    if hi < len(unit) and unit[hi] != " ":
+        hi = max(unit.rfind(" ", 0, hi), 0)
+    if lo > start or hi < end:
+        return ""
+    return ("…" if lo > 0 else "") + unit[lo:hi].strip() + ("…" if hi < len(unit) else "")
 
 
 # ------------------------------------------------------------------- visa
 
-QUOTE_LIMIT = 240
 _SPONSOR = re.compile(r"\bsponsor|스폰서", re.IGNORECASE)
 _VISA = re.compile(r"\bvisas?\b|비자", re.IGNORECASE)
 
@@ -364,34 +381,50 @@ _VISA = re.compile(r"\bvisas?\b|비자", re.IGNORECASE)
 def _rank(sentence: str, rules: Rules) -> int | None:
     """Where a sentence stands among the quotes, or None when it is not about
     visas: (0) a sponsor with a visa term, (1) a visa or a named visa type,
-    (2) another visa term, (3) a sponsor with only a context word. Boilerplate
-    words skip a sentence only when it names no visa, no sponsor and no visa type."""
-    sentence = unicodedata.normalize("NFC", sentence)
+    (2) another visa term, (3) boilerplate-shaped but naming a visa, a sponsor
+    or a visa type, (4) a sponsor with only a context word. The skip list
+    removes a sentence only when it names none of those three."""
+    sentence = unicodedata.normalize("NFC", sentence).translate(_HYPHENS)
     sponsor = bool(_SPONSOR.search(sentence))
     visa = bool(_VISA.search(sentence)) or any(p.search(sentence) for _, p in rules.visa_types)
-    if not (sponsor or visa) and any(p.search(sentence) for p in rules.quote_skip):
-        return None
     if any(p.search(sentence) for p in rules.quote_terms):
-        return 0 if sponsor else 1 if visa else 2
-    if visa:
-        return 1
-    if sponsor and any(p.search(sentence) for p in rules.quote_context):
-        return 3
-    return None
+        rank = 0 if sponsor else 1 if visa else 2
+    elif visa:
+        rank = 1
+    elif sponsor and any(p.search(sentence) for p in rules.quote_context):
+        rank = 4
+    else:
+        return None
+    if rank < 4 and any(p.search(sentence) for p in rules.quote_skip):
+        return 3 if sponsor or visa else None
+    return rank
+
+
+def _visa_anchor(sentence: str, rules: Rules) -> tuple[int, int]:
+    """The span of the first wording that makes a sentence about visas."""
+    plain = sentence.translate(_HYPHENS)
+    spans = [m.span() for p in (*rules.quote_terms, _VISA, _SPONSOR, *(p for _, p in rules.visa_types))
+             if (m := p.search(plain))]
+    return min(spans) if spans else (0, 0)
 
 
 def classify_visa(text: str, rules: Rules) -> tuple[tuple[str, ...], tuple[str, ...], int]:
     """(quotes, visa_mentions, more). At most two sentences about visas, as
     written, best ranked first and in the posting's order within a rank, and
-    how many more there were. Nothing is concluded from them."""
+    how many sentences of ranks 0 to 3 were left out (rank 4, a sponsor with
+    only a context word, takes a slot left over and is never counted).
+    Nothing is concluded from them."""
     found: list[tuple[int, str]] = []
     for s in _sentences(text):
         rank = _rank(s, rules)
         if rank is not None and s not in (f for _, f in found):
             found.append((rank, s))
     found.sort(key=lambda pair: pair[0])
-    mentions = tuple(name for name, p in rules.visa_types if p.search(unicodedata.normalize("NFC", text)))
-    return tuple(_cut(s, QUOTE_LIMIT) for _, s in found[:2]), mentions, max(len(found) - 2, 0)
+    quotes = tuple(q for q in (_window(s, *_visa_anchor(s, rules)) for _, s in found[:2]) if q)
+    more = sum(1 for rank, _ in found[2:] if rank < 4)
+    plain = unicodedata.normalize("NFC", text).translate(_HYPHENS)
+    mentions = tuple(name for name, p in rules.visa_types if p.search(plain))
+    return quotes, mentions, more
 
 
 # -------------------------------------------------------------------- pay
@@ -415,17 +448,16 @@ _BENEFIT = re.compile(
 )
 
 
-def _unit(text: str) -> str:
-    """A unit quoted as it stands, or its first sentence when it is too long, cut at a space if need be."""
-    if len(text) > QUOTE_LIMIT:
-        text = _split(text)[0]
-    return _cut(text, QUOTE_LIMIT)
+def _from_start(unit: str) -> str:
+    """A pay unit: its amount opens it, so a long one is cut only at its end,
+    and one whose first word alone is too long gives no quote."""
+    return _window(unit, 0, len(unit.split(" ", 1)[0]))
 
 
 def _pay_quote(text: str) -> str:
     last = _SPACES.sub(" ", text.rstrip().rsplit("\n", 1)[-1]).strip()
     if last.startswith(PAY_FIELD):
-        return _cut(last[len(PAY_FIELD):].strip(), QUOTE_LIMIT)
+        return _from_start(last[len(PAY_FIELD):].strip())
     lines = _lines(text)
     for n, line in enumerate(lines):
         heading = _PAY_HEADING.match(line)
@@ -433,9 +465,11 @@ def _pay_quote(text: str) -> str:
             continue
         under = line[heading.end():] or (lines[n + 1] if n + 1 < len(lines) else "")
         if _OPENS_WITH_AMOUNT.match(under) and not _BENEFIT.search(line) and not _BENEFIT.search(under):
-            return _unit(under)
-    unpaid = next((s for s in _sentences(text) if _UNPAID.search(s)), "")
-    return _unit(unpaid) if unpaid else ""
+            return _from_start(under)
+    for s in _sentences(text):
+        if word := _UNPAID.search(s):
+            return _window(s, *word.span())
+    return ""
 
 
 def classify_pay(title: str, text: str) -> tuple[str, str]:
