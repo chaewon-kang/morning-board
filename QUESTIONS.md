@@ -200,7 +200,7 @@ On real data, postings at neurotech and health companies can match a field only 
 
 ### Q28 — Verdicts or quotations for visa, pay and remote?
 
-**Decision (2026-11-30):** quotations. A card shows at most two of the posting's own sentences about visas ("visa: “…”", or the visa types it names), and the stated pay only when it comes from the employer's own pay field or a line under a pay heading ("pay: “…”"). The remote arrangement comes only from the hiring system's workplace setting and the location line. The one fact still read from prose is a title that says "unpaid", which hides the job (as amended below).
+**Decision (2026-11-30):** quotations. A card shows at most two of the posting's own sentences about visas ("visa: “…”", or the visa types it names), and the stated pay only when it comes from the employer's own pay field or a line under a pay heading ("pay: “…”"). The remote arrangement comes only from the hiring system's workplace setting and the location line. Nothing hides a job as unpaid, not even its title (as amended below).
 
 **Reason:**
 - Four rounds of rules that read prose were each broken by new sentences ("We sponsor conference travel; visa holders welcome" read as sponsorship offered; a phone stipend read as paid).
@@ -217,8 +217,22 @@ On real data, postings at neurotech and health companies can match a field only 
 - The card no longer says "visa: not mentioned": no visa line means only that the board found no such wording, and the footer says so once. Cost: the absence of a line has to be read with that note in mind.
 - When both quote slots are full, the card says how many visa sentences it left out ("+ 2 more visa sentences in the posting").
 - A pay line is quoted whole (the rest of the line after the pay heading, or the line under it), not as an extracted figure, so the words say what the figure is for. Cost: pay lines are longer and less uniform.
-- Prose never hides a job. A job is hidden as unpaid only when its title says "unpaid" (or 무급). An unpaid role stated only in the description is now shown, with that sentence quoted as its pay line, instead of hidden. Cost: such roles appear on the board and the reader must skip them.
+- Prose never hides a job (amended in fix round 2: nothing does, not even the title).
 - A quotation is one sentence, so a limit in the next sentence is not quoted with its offer ("We sponsor visas. However, not for this role." shows only the first). Cost: a card can show an offer without its limit. The card says how many visa sentences it left out only when both slots are full.
+
+**Amended again (2026-11-30, fix round 2).** The re-review found that the fixed abbreviation list, the two-slot order and the title rule were still too weak.
+- A sentence ends only after an ordinary lowercase word with every bracket closed ("Mt. Sinai", "Univ. Hospital" and "(incl. H-1B transfers)" no longer end one); no list of capitalised abbreviations is kept.
+- A unit longer than 240 characters is quoted as a window around the wording that matched, with "…" at each cut end, so a quote may begin with "…". A pay line, whose amount opens it, is cut only at its end.
+- Every hyphen-like character counts as "-" for matching (TN‑1, E‑3, O‑1 with any hyphen); the quote keeps the posting's own character.
+- Five ranks: a sponsor with a visa term; a visa or named visa type; another visa term; a boilerplate-shaped sentence that still names a visa, a sponsor or a visa type; a sponsor with only a context word. The count of sentences left out covers the first four only.
+- Nothing hides a job as unpaid, not even its title ("Unpaid Claims Specialist" is a salaried job); the title is on the card for the reader. A description sentence is quoted as the pay line only when "unpaid" or "무급" stands with a role word (intern, position, fellowship, volunteer, 인턴 …).
+
+**Accepted limits, and what each costs:**
+- A quote may run longer than one sentence, because a doubtful full stop never ends one. Cost: some quotes carry an unrelated sentence or two.
+- A true quotation may be beside the point ("executive sponsors", a pay line about a valuation). Cost: an occasional irrelevant line, which the reader can see is irrelevant.
+- Wording the board misses leaves the card with no line, which claims nothing. Cost: an absent line says less than it seems; the footer says so.
+- A condition stated in a neighbouring sentence is not shown with the quote. Cost: an offer can appear without its limit; the footer says once that a quote is an excerpt.
+- No job is hidden for being unpaid. Cost: an unpaid role appears on the board and the reader must skip it; the brief's "must pay" filter is gone.
 
 ## Decisions made in step 2
 
