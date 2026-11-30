@@ -24,6 +24,8 @@ KIND = "job"
 METHOD = "rss"
 
 _SPACES = re.compile(r"\s+")
+TITLE_LIMIT = 300  # a longer title is cut at a space and marked " …"
+ID_LIMIT = 500  # an entry whose id is longer is skipped, like one with no title or link
 
 
 def _when(entry) -> datetime | None:
@@ -41,6 +43,16 @@ def _one_line(html) -> str:
     return _SPACES.sub(" ", html_to_text(as_text(html))).strip()
 
 
+def _title(entry) -> str:
+    title = _one_line(entry.get("title"))
+    if len(title) <= TITLE_LIMIT:
+        return title
+    cut = title[:TITLE_LIMIT]
+    if title[TITLE_LIMIT] != " " and " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip() + " …"
+
+
 def _body(entry) -> str:
     content = entry.get("content")
     if isinstance(content, list) and content and isinstance(content[0], dict):
@@ -51,11 +63,13 @@ def _body(entry) -> str:
 
 
 def _item(entry, board: Board) -> Item | None:
-    title = _one_line(entry.get("title"))
+    title = _title(entry)
     url = as_text(entry.get("link")).strip()
     if not title or not url.startswith(("http://", "https://")):
         return None
     native_id = as_text(entry.get("id")).strip() or url
+    if len(native_id) > ID_LIMIT:
+        return None
     return Item(
         id=f"{SYSTEM}:{board.id}:{native_id}",
         kind=KIND,
@@ -87,7 +101,7 @@ def parse(body: bytes, board: Board) -> list[Item]:
         if item is not None:
             items.append(item)
     if entries and not items:
-        raise SourceParseError(f"feed listed {len(entries)} entries and none had a title and a web link")
+        raise SourceParseError(f"feed listed {len(entries)} entries and none had a title, a web link and a short id")
     return items
 
 

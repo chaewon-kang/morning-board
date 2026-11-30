@@ -122,6 +122,8 @@ def _load_regions(path: Path):
         if not (isinstance(code, str) and re.fullmatch(r"[A-Z]{2}", code) and isinstance(body, dict)
                 and body.get("region") in _REGION_KEYS):
             raise ConfigError(f"{where}: code_cities {code!r} needs a region from {_REGION_KEYS}")
+        if code not in abbreviations:  # "either" and "alone_is_either" name the place it abbreviates
+            raise ConfigError(f"{where}: code_cities {code!r} must also be listed under a region's abbreviations")
         either = body.get("either", [])
         if either:
             either = _strings(body, "either", f"{where} {code}")
@@ -287,13 +289,18 @@ _LOCATION_WORDS = {
     "hybrid": re.compile(r"\bhybrid\b"),
     "onsite": re.compile(r"\bon-?site\b|\bon site\b|\bin-?office\b|\bin office\b|\bin-person\b"),
 }
-_WORLDWIDE = re.compile(r"\bworldwide\b|\bworld-wide\b|\bglobal\b|\banywhere\b(?! in)")
+# The place itself is worldwide: once the arrangement words and their dashes,
+# commas and brackets are set aside, nothing but one of these words is left
+# ("Remote - Global", "Worldwide", "Remote (Anywhere)"; not "Global Health Center").
+_WORLDWIDE = re.compile(r"worldwide|world-wide|global|anywhere")
+_NOT_A_PLACE = re.compile(rf"{_ARRANGEMENT}|[\s\-–—:,;()/|]+")
 
 
 def classify_remote(location_raw: str, text: str) -> str:
     """onsite | hybrid | remote | remote_global | unknown, from the provider's
     setting and the location line only; the description never decides. When
-    they name different arrangements, or the location names two, "unknown"."""
+    they name different arrangements, or the location names two, "unknown".
+    Remote is "remote_global" only when the place itself is worldwide."""
     loc = norm(location_raw)
     kinds = {kind for kind, p in _LOCATION_WORDS.items() if p.search(loc)}
     provided = _PROVIDER.fullmatch(norm(text.split("\n", 1)[0]))
@@ -302,7 +309,7 @@ def classify_remote(location_raw: str, text: str) -> str:
     if len(kinds) != 1:
         return "unknown"
     (kind,) = kinds
-    return "remote_global" if kind == "remote" and _WORLDWIDE.search(loc) else kind
+    return "remote_global" if kind == "remote" and _WORLDWIDE.fullmatch(_NOT_A_PLACE.sub("", loc)) else kind
 
 
 # -------------------------------------------------------------- quotations

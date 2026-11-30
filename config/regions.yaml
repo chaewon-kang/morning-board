@@ -422,8 +422,8 @@ code_cities:
   CA:
     region: CA
     cities: [toronto, vancouver, montreal, montréal, ottawa, calgary, edmonton, winnipeg, halifax, mississauga,
-             kitchener, burnaby, markham, saskatoon, quebec city]
-    either: [london, waterloo]
+             kitchener, burnaby, markham, saskatoon, quebec city, guelph]
+    either: [london, waterloo, victoria]
     alone_is_either: true  # a bare "CA" with no city ("Remote, CA") may be Canada or California
   IL:
     region: OTHER

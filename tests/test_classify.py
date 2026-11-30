@@ -661,3 +661,42 @@ def test_one_long_line_of_false_sentence_ends_is_fast(rules):
     classify_visa(text, rules)
     classify_pay(text)
     assert time.perf_counter() - started < 5.0
+
+
+# ------------------------------------- "global" only when it is the place itself
+
+@pytest.mark.parametrize("loc,text,expected", [
+    ("Remote - Global", "", "remote_global"),
+    ("Remote - Worldwide", "", "remote_global"),
+    ("Remote (Anywhere)", "", "remote_global"),
+    ("Worldwide", "Workplace type: Remote.", "remote_global"),
+    ("Anywhere", "Workplace type: Remote.", "remote_global"),
+    ("Global", "Workplace type: Remote.", "remote_global"),
+    ("Global Health Center, Boston", "Workplace type: Remote.", "remote"),
+    ("Remote - Global Health Center, Boston", "", "remote"),
+    ("Remote - Anywhere in the US", "", "remote"),
+    ("Global Health Center, Boston", "", "unknown"),
+])
+def test_remote_global_only_when_the_place_is_worldwide(loc, text, expected):
+    assert classify_remote(loc, text) == expected
+
+
+# ------------------------------------- more Canadian places with ", CA"
+
+@pytest.mark.parametrize("loc,expected", [
+    ("Victoria, CA", ("UNKNOWN", ("CA", "US"))),  # Victoria, BC or Victoria, California
+    ("London, CA", ("UNKNOWN", ("CA", "US"))),
+    ("Guelph, CA", ("CA", ("CA",))),
+])
+def test_more_canadian_cities_with_a_bare_ca(rules, loc, expected):
+    assert classify_region(loc, None, rules) == expected
+
+
+def test_a_code_city_entry_needs_its_code_listed_as_an_abbreviation(tmp_path, repo_root):
+    _copy_config(repo_root, tmp_path)
+    path = tmp_path / "config" / "regions.yaml"
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "\ncode_cities:\n", "\ncode_cities:\n  ZQ:\n    region: OTHER\n    cities: [zqtown]\n    either: [zqville]\n", 1),
+        encoding="utf-8")
+    with pytest.raises(ConfigError, match="regions.yaml.*ZQ"):
+        load_rules(tmp_path)

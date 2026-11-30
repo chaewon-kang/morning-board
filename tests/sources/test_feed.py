@@ -106,6 +106,27 @@ def test_a_link_that_is_not_http_is_dropped(link):
     assert [i.title for i in result] == ["Kept"]
 
 
+def test_a_long_title_is_cut_at_a_space_and_marked():
+    title = "Research Technician " + "in the sleep laboratory " * 20
+    (item,) = parse(rss(entry(title=title)), BOARD)
+    assert len(item.title) <= 302 and item.title.endswith(" …")
+    head = item.title[:-2]
+    assert title.startswith(head) and title[len(head)] == " " and not head.endswith(" ")
+    (short,) = parse(rss(entry(title="x" * 300)), BOARD)
+    assert short.title == "x" * 300
+    (unbroken,) = parse(rss(entry(title="x" * 1000)), BOARD)
+    assert unbroken.title == "x" * 300 + " …"
+
+
+def test_an_entry_with_a_very_long_id_is_skipped_and_counted():
+    long_id = entry(title="Long", extra="<guid>" + "g" * 501 + "</guid>")
+    ok_id = entry(title="Kept", link="https://e.org/2", extra="<guid>" + "g" * 500 + "</guid>")
+    assert [i.title for i in parse(rss(long_id, ok_id), BOARD)] == ["Kept"]
+    long_link = entry(title="Long", link="https://e.org/" + "p" * 500)  # no guid: the link is the id
+    with pytest.raises(SourceParseError, match="2 entries"):
+        parse(rss(long_id, long_link), BOARD)
+
+
 def test_a_feed_whose_every_entry_is_unusable_is_a_failure():
     with pytest.raises(SourceParseError, match="2"):
         parse(rss(entry(link=None), entry(link="javascript:x")), BOARD)
