@@ -89,6 +89,16 @@ def _carry(old: dict, slugs: set[str], today: date, decay: float) -> dict | None
     return dict(old, stale=True, stale_since=since_day.isoformat(), matches=kept) if kept else None
 
 
+def _without_quotes(carried: dict) -> dict:
+    """A carried item of a board whose posts are not quoted: no visa or pay
+    quote, and the quotes it held counted with the visa sentences left out."""
+    quotes = carried.get("visa_quotes")
+    more = carried.get("visa_more")
+    more = more if isinstance(more, int) and not isinstance(more, bool) and more > 0 else 0
+    return dict(carried, visa_quotes=[], pay_quote="",
+                visa_more=more + (len(quotes) if isinstance(quotes, list) else 0))
+
+
 def _decay_since(previous: dict | None, now: datetime) -> float:
     """2 ** (-days / HALF_LIFE_DAYS) for the days since the previous board was made; 1 if unknown."""
     try:
@@ -182,6 +192,8 @@ def run_daily(
         if status.status == "failed":
             yesterday = [c for old in old_by_source.get(source_id, [])
                          if (c := _carry(old, slugs, now.date(), decay))]
+            if getattr(target, "excerpts", True) is False:  # a board whose posts are not quoted
+                yesterday = [_without_quotes(c) for c in yesterday]
             if yesterday:
                 carried += yesterday
                 status = replace(status, status="stale", count=len(yesterday))

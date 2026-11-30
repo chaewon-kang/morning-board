@@ -342,6 +342,30 @@ def test_a_failing_board_keeps_yesterday_marked_stale(board_root, make_item, now
     assert report.carried[0]["stale"] is True and report.carried[0]["source_name"] == "Test Board"
 
 
+def test_a_carried_board_item_loses_its_quotes_unless_the_board_allows_excerpts(
+        board_root, make_item, now, make_previous, tmp_path):
+    from morning_board.config import load_boards, load_employers, load_fields
+    from morning_board.export import export_site
+
+    quote, pay = "We are glad to sponsor TN and O-1 petitions for this post.", "€2,750 monthly"
+    old = previous_item("feed:down-board:1", "feed:down-board", origin="board", org="", source_name="Test Board",
+                        visa_quotes=[quote], visa_more=1, pay_quote=pay)
+    with_employers(board_root)
+    for excerpts, expected in ((False, ([], "", 2)), (True, ([quote], pay, 1))):
+        entry = BOARD_YAML.format(id="down-board", kind="feed")
+        entry = entry.replace("why: test}", f"why: test, excerpts: {str(excerpts).lower()}}}")
+        (board_root / "config" / "boards.yaml").write_text(entry, encoding="utf-8")
+        adapter, report = board_run(board_root, make_item, now, make_previous(old))
+        assert adapter.requested == ["down-board"] and reasons(report)["feed:down-board"][0] == "stale"
+        (carried,) = report.carried
+        assert (carried["visa_quotes"], carried["pay_quote"], carried["visa_more"]) == expected
+        out = tmp_path / f"out-{excerpts}"
+        fields = load_fields(board_root)
+        export_site(report, load_employers(board_root, fields), fields, out, systems={}, boards=load_boards(board_root))
+        text = (out / "jobs.json").read_text(encoding="utf-8")
+        assert (quote in text, pay in text) == (excerpts, excerpts)
+
+
 def test_a_board_that_answered_with_a_non_feed_is_failed_not_empty(board_root, make_item, now):
     with_employers(board_root)
     with_boards(board_root, "html-board")
