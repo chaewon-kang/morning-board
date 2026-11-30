@@ -1,0 +1,37 @@
+name: Health product planning
+include:
+  - product manager
+  - product owner
+  - product operations
+  - technical program manager
+  - 서비스기획
+  - 기획자
+  - 프로덕트 매니저
+exclude:
+  - 're:\b1[0-9]\+ years'
+  - director
+  - VP
+  - vice president
+require_any:
+  - - product manager
+    - product owner
+    - product operations
+    - technical program manager
+    - program manager
+    - 서비스기획
+    - 기획자
+    - 프로덕트 매니저
+  - - EHR
+    - EMR
+    - 're:hospital\w*'
+    - clinical
+    - medical
+    - healthcare
+    - health care
+    - 're:digital health\w*'
+    - 의료
+    - 병원
+    - 헬스케어
+    - 건강
+weight: {job: 3, opp: 2, news: 1}
+sources: all

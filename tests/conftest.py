@@ -10,6 +10,15 @@ def repo_root() -> Path:
 
 
 @pytest.fixture
+def seed_root(repo_root) -> Path:
+    """A root whose fields/ is the frozen copy of the five seed fields.
+
+    The live fields/ folder is the user's to change; tests that need a field
+    by name read this copy instead (tests/fixtures/fields/)."""
+    return repo_root / "tests" / "fixtures"
+
+
+@pytest.fixture
 def make_item():
     from morning_board.models import Item
 

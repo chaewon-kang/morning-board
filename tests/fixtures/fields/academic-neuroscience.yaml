@@ -1,0 +1,39 @@
+name: Academic neuroscience
+include:
+  - research technician
+  - research technologist
+  - research assistant
+  - research associate
+  - research specialist
+  - lab manager
+  - laboratory manager
+  - neuroimaging analyst
+  - research data analyst
+  - research software engineer
+  - 연구원
+  - 연구보조원
+exclude:
+  - 're:\b1[0-9]\+ years'
+  - director
+  - VP
+  - vice president
+  - 're:postdoc\w*'
+  - 're:professor\w*'
+  - faculty
+  - 're:tenure\w*'
+  - 교수
+require_any:
+  - - 're:neuro\w*'
+    - brain
+    - EEG
+    - fMRI
+    - MRI
+    - sleep
+    - epilepsy
+    - electrophysiology
+    - imaging
+    - 뇌
+    - 신경
+    - 수면
+weight: {job: 3, opp: 2, news: 1}
+sources: all

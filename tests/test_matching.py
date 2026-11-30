@@ -213,20 +213,20 @@ def test_match_all_orders_by_score(item):
         ("프로덕트 디자이너", "", "ux-design", True),
     ],
 )
-def test_seed_fields(make_item, repo_root, title, desc, field, matches):
-    fields = {f.slug: f for f in load_fields(repo_root)}
+def test_seed_fields(make_item, seed_root, title, desc, field, matches):
+    fields = {f.slug: f for f in load_fields(seed_root)}
     it = make_item(title=title, description_text=desc)
     assert (score_item(it, fields[field], NOW) is not None) is matches
 
 
-def test_one_word_never_scores_twice_for_one_field(repo_root):
+def test_one_word_never_scores_twice_for_one_field(seed_root):
     # Two include patterns that both hit the same word would count it twice
     # ("Biosignal Engineer" used to score double "Biosignals Engineer").
     from morning_board.matching import _compile
     from morning_board.text import norm
 
     doubled = []
-    for field in load_fields(repo_root):
+    for field in load_fields(seed_root):
         for literal in (p for p in field.include if not p.startswith("re:")):
             hits = [p for p in field.include if _compile(p).search(norm(literal))]
             if len(hits) > 1:
