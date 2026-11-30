@@ -6,7 +6,7 @@ from datetime import datetime
 REGIONS = ("KR", "US", "CA", "UK", "GLOBAL", "OTHER", "UNKNOWN")
 KINDS = ("job", "opportunity", "news")
 ORIGINS = ("direct", "board")
-BOARD_KINDS = ("feed", "hn")
+BOARD_KINDS = ("feed", "link")  # link: listed on the page, never fetched
 BOARD_REGIONS = ("KR", "US", "CA", "UK")
 REMOTE = ("onsite", "hybrid", "remote", "remote_global", "unknown")
 PAID = ("no", "unknown")  # always "unknown" now: nothing hides a job; "no" only on older boards
@@ -92,8 +92,8 @@ class Board:
 
     id: str
     name: str
-    kind: str  # feed | hn
-    url: str  # the feed address for kind "feed"; "" for "hn"
+    kind: str  # feed | link (never fetched: the page lists it with its reason)
+    url: str  # the feed address for kind "feed"; the board's own page for "link"
     origin: str  # "board", or "direct" for an employer's own feed
     org: str  # the employer's name when origin is "direct", else ""
     region: str | None  # a region code only for an employer's own feed, else None
@@ -101,6 +101,7 @@ class Board:
     verified: str = ""
     verified_result: str = ""
     excerpts: bool = False  # may a post's own words (visa and pay sentences) be shown? Only if the board says so
+    reason: str = ""  # for kind "link": why the board is not read, in a few plain words
 
     @property
     def slug(self) -> str:

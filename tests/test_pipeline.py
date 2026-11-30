@@ -352,12 +352,35 @@ def test_a_board_that_answered_with_a_non_feed_is_failed_not_empty(board_root, m
 
 def test_a_board_with_no_adapter_is_failed_never_skipped(board_root, make_item, now, make_previous):
     with_employers(board_root)
-    with_boards(board_root, ("hn-hiring", "hn"))
-    _, report = board_run(board_root, make_item, now)
-    assert reasons(report) == {"hn:hn-hiring": ("failed", "no adapter for kind hn")}
-    old = previous_item("hn:hn-hiring:1", "hn:hn-hiring")
-    _, report = board_run(board_root, make_item, now, make_previous(old))
-    assert reasons(report)["hn:hn-hiring"] == ("stale", "no adapter for kind hn")
+    with_boards(board_root, "good-board")
+    systems = {"greenhouse": HostAdapter(make_item)}  # no feed adapter registered
+    report = run_daily(board_root, now, http=None, systems=systems)
+    assert reasons(report) == {"feed:good-board": ("failed", "no adapter for kind feed")}
+    old = previous_item("feed:good-board:1", "feed:good-board")
+    report = run_daily(board_root, now, http=None, previous=make_previous(old), systems=systems)
+    assert reasons(report)["feed:good-board"] == ("stale", "no adapter for kind feed")
+
+
+class NeverAsk:
+    """An adapter and a client that fail the test if anything is asked of them."""
+
+    SYSTEM, KIND, METHOD = "link", "job", "none"
+
+    def fetch(self, board, http):
+        raise AssertionError(f"a link board was fetched: {board.id}")
+
+    def get(self, url):
+        raise AssertionError(f"a request was made: {url}")
+
+
+def test_a_link_board_is_never_fetched_and_has_no_health_row(board_root, make_item, now):
+    with_employers(board_root)
+    (board_root / "config" / "boards.yaml").write_text(
+        "- {id: hn-hiring, name: Hacker News, kind: link, url: 'https://news.ycombinator.com/', origin: board, "
+        "reason: its terms forbid automated reading}\n", encoding="utf-8")
+    systems = {"greenhouse": HostAdapter(make_item), "feed": NeverAsk(), "link": NeverAsk()}
+    report = run_daily(board_root, now, http=NeverAsk(), systems=systems)
+    assert report.health == [] and report.items == []
 
 
 def test_the_breaker_counts_boards_per_kind(board_root, make_item, now):

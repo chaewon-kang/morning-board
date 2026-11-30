@@ -230,6 +230,8 @@ button {
 .marker-off { color: var(--muted); }
 .state-red { color: var(--red); }
 
+.board-links { margin-top: 1.5rem; }
+.board-links .employer-list { margin-top: 0.5rem; }
 .employers { margin-top: 1.5rem; }
 .employers summary { cursor: pointer; color: var(--ink); width: fit-content; }
 .footer-sub {

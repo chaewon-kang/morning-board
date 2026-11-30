@@ -84,10 +84,12 @@ def _source_status(statuses: list[str]) -> str:
 
 
 def board_rows(boards: list[Board], health: dict, items: list[dict]) -> list[dict]:
-    """One row per board for meta.json. A board's source id is "<kind>:<id>"; a
-    board with no health entry is "unknown", never "ok"."""
+    """One row per board that is read, for meta.json. A board's source id is
+    "<kind>:<id>"; a board with no health entry is "unknown", never "ok"."""
     rows = []
     for b in boards:
+        if b.kind == "link":
+            continue
         source_id = f"{b.kind}:{b.id}"
         h = health.get(source_id)
         rows.append({
@@ -97,6 +99,11 @@ def board_rows(boards: list[Board], health: dict, items: list[dict]) -> list[dic
             "reason": h.reason if h else "",
         })
     return rows
+
+
+def board_links(boards: list[Board]) -> list[dict]:
+    """The boards the page lists but never reads, for meta.json: name, address, reason."""
+    return [{"name": b.name, "url": b.url, "reason": b.reason} for b in boards if b.kind == "link"]
 
 
 def export_site(
@@ -164,5 +171,6 @@ def export_site(
         "sources": sources,
         "employers": employer_rows,
         "boards": board_rows(boards or [], health, items),
+        "board_links": board_links(boards or []),
         "counts": {"fetched": len(report.items), "matched": len(items), "dropped_bad_link": report.dropped_bad_link},
     })

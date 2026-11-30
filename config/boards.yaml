@@ -3,13 +3,15 @@
 # Keys of each entry:
 #   id               lower-case words joined by hyphens, unique
 #   name             shown on the page
-#   kind             feed (RSS/Atom, needs url) | hn (Hacker News "Who is hiring")
-#   url              the feed address; http(s) only; leave out for hn
-#   origin           board, or direct for an employer's own feed on its own domain
+#   kind             feed (RSS/Atom, read every morning) | link (never fetched: the page lists
+#                    its name, its address and the reason, under "Job boards this page does not read")
+#   url              http(s) only: the feed address for a feed, the board's own page for a link
+#   origin           board, or direct for an employer's own feed on its own domain; a link is always board
 #   org, region      only for origin: direct; org is the employer, region one of KR US CA UK
 #   why, verified, verified_result    notes on why it is here and what was checked, with the date
 #   excerpts         true lets a card quote the posts' own visa and pay sentences; false (the default)
 #                    shows only the title, the link and labels: a count of visa sentences, visa type names
+#   reason           only for a link: why the board is not read, in a few plain words
 - id: neurostars
   name: NeuroStars
   kind: feed
@@ -22,3 +24,68 @@
   # only a post's title, link and the board's own labels are shown. The user may allow
   # short attributed excerpts (QUESTIONS.md, Q29).
   excerpts: false
+
+# Boards the page lists and never reads (QUESTIONS.md Q29 and Q32; SOURCES.md, "Probe
+# verdicts"). Each address is the site's front page, or a jobs page, on a host recorded in
+# SOURCES.md or docs/research/step-2-sources.md; none was requested to add it here.
+# USAJOBS is left out: the records hold only its API and developer hosts, not its jobs site.
+- id: hn-hiring
+  name: Hacker News "Who is hiring?"
+  kind: link
+  url: https://news.ycombinator.com/
+  origin: board
+  reason: its terms forbid automated reading
+- id: jobs-ac-uk
+  name: jobs.ac.uk
+  kind: link
+  url: https://www.jobs.ac.uk/
+  origin: board
+  reason: its feeds did not answer; terms not read
+- id: bric-biojob
+  name: BRIC BioJob
+  kind: link
+  url: https://www.ibric.org/
+  origin: board
+  reason: terms not read
+- id: higheredjobs
+  name: HigherEdJobs
+  kind: link
+  url: https://www.higheredjobs.com/
+  origin: board
+  reason: no feed found; terms not read
+- id: nature-careers
+  name: Nature Careers
+  kind: link
+  url: https://www.nature.com/naturecareers/landingpage/12822085/neuroscience
+  origin: board
+  reason: its robots file blocks its job feed
+- id: science-careers
+  name: Science Careers
+  kind: link
+  url: https://jobs.sciencecareers.org/
+  origin: board
+  reason: no feed found; terms not read
+- id: sfn-neurojobs
+  name: Society for Neuroscience NeuroJobs
+  kind: link
+  url: https://neurojobs.sfn.org/
+  origin: board
+  reason: no feed found; terms not read
+- id: saramin
+  name: 사람인 (Saramin)
+  kind: link
+  url: https://www.saramin.co.kr/
+  origin: board
+  reason: needs a key only the user can request
+- id: jobkorea
+  name: 잡코리아 (JobKorea)
+  kind: link
+  url: https://www.jobkorea.co.kr/
+  origin: board
+  reason: its API is offered to public institutions and schools
+- id: hibrain
+  name: 하이브레인넷 (HiBrain)
+  kind: link
+  url: https://www.hibrain.net/
+  origin: board
+  reason: it refused the probe; terms not read

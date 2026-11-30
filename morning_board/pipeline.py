@@ -145,6 +145,7 @@ def run_daily(
 
     # (adapter, target, system or kind, classifier). Employers come first, then boards;
     # an employer with no adapter is link-only and left out, a board with none is reported.
+    # A board of kind "link" is never fetched: the page only lists it.
     targets = []
     for employer in employers:
         module = systems.get(employer.system)
@@ -152,6 +153,8 @@ def run_daily(
             targets.append((module, employer, employer.system,
                             lambda item, employer=employer: classify_item(item, employer, rules)))
     for board in load_boards(root):
+        if board.kind == "link":
+            continue
         targets.append((systems.get(board.kind), board, board.kind,
                         lambda item, board=board: classify_item(item, None, rules, prior=board.region,
                                                                 excerpts=board.excerpts)))

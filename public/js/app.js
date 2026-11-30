@@ -2,7 +2,7 @@
 // Every piece of fetched text goes in with textContent; links only through safeUrl.
 import {
   selectCards, rankCards, hiddenCount, descriptionOnlyCount, ageLabel, safeUrl, loadPrefs, savePrefs,
-  badges, payLine, visaLines, regionTag, kstStamp, sourceState, sourceName, boardRows, employerLabel, groupEmployers, employerSummary, staleNotice,
+  badges, payLine, visaLines, regionTag, kstStamp, sourceState, sourceName, boardRows, boardLinks, employerLabel, groupEmployers, employerSummary, staleNotice,
 } from "./logic.js";
 
 const THEME_KEY = "morning-board:theme"; // also read by theme.js before first paint
@@ -245,6 +245,16 @@ function renderBoards(meta) {
   }
 }
 
+// Boards the page lists and never reads: a link, then the reason, both as text.
+function renderBoardLinks(meta) {
+  const rows = boardLinks(meta.board_links);
+  $("board-links").replaceChildren(...rows.map((b) => el("li", {},
+    link(b.name, b.url),
+    b.reason ? el("span", { className: "employer-note" }, b.reason) : null,
+  )));
+  $("board-links-group").hidden = rows.length === 0;
+}
+
 function renderEmployers(meta) {
   const groups = groupEmployers(meta.employers);
   const entry = (e) => el("li", {},
@@ -310,6 +320,7 @@ async function start() {
   render();
   renderSources(meta);
   renderBoards(meta);
+  renderBoardLinks(meta);
   renderEmployers(meta);
 }
 

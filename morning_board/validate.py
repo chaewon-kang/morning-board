@@ -109,6 +109,23 @@ def _check_boards(boards) -> list[str]:
     return problems
 
 
+def _check_board_links(links) -> list[str]:
+    """meta.board_links is optional (a board published before links existed has none); when present it is typed."""
+    if not isinstance(links, list):
+        return ["meta.json: board_links must be a list"]
+    problems = []
+    for n, row in enumerate(links):
+        if not isinstance(row, dict):
+            problems.append(f"meta.json: board_links[{n}] is not an object")
+            continue
+        for k in ("name", "reason"):
+            if not isinstance(row.get(k), str) or not row[k].strip():
+                problems.append(f"meta.json: board_links[{n}] needs '{k}' as a non-empty string")
+        if not is_web_url(row.get("url")):
+            problems.append(f"meta.json: board_links[{n}] needs a 'url' starting with http:// or https://")
+    return problems
+
+
 def validate_export(out_dir: Path) -> list[str]:
     """Problems found in out_dir/jobs.json and meta.json; an empty list means valid. Never raises."""
     try:
@@ -131,6 +148,8 @@ def _validate(out_dir: Path) -> list[str]:
             problems.append("meta.json: fields must be a list")
         if "boards" in meta:
             problems += _check_boards(meta["boards"])
+        if "board_links" in meta:
+            problems += _check_board_links(meta["board_links"])
 
     if jobs is not None:
         items = jobs.get("items")

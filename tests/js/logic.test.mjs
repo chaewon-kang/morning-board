@@ -23,6 +23,7 @@ import {
   originBadge,
   employerLabel,
   boardRows,
+  boardLinks,
   payLine,
   visaLines,
 } from "../../public/js/logic.js";
@@ -637,6 +638,30 @@ test("yesterday's board, with no source_name and no boards, reads exactly as bef
   assert.deepEqual(boardRows(undefined), []);
   assert.deepEqual(boardRows(null), []);
   assert.deepEqual(boardRows([]), []);
+});
+
+test("boardLinks lists the boards the page does not read, keeping only safe addresses", () => {
+  const links = [
+    { name: "HigherEdJobs", url: "https://www.higheredjobs.com/", reason: "no feed found; terms not read" },
+    { name: "Evil", url: "javascript:alert(1)", reason: "x" },
+    { name: "Relative", url: "/jobs", reason: "x" },
+    { name: "", url: "https://example.org/", reason: "x" },
+    null,
+    { name: "No reason", url: "http://example.org/" },
+  ];
+  assert.deepEqual(boardLinks(links), [
+    { name: "HigherEdJobs", url: "https://www.higheredjobs.com/", reason: "no feed found; terms not read" },
+    { name: "No reason", url: "http://example.org/", reason: "" },
+  ]);
+  // An older meta.json has no board_links: the list is empty and nothing breaks.
+  for (const old of [undefined, null, "x", {}, meta.board_links]) assert.deepEqual(boardLinks(old), []);
+});
+
+test("the page has a place for the boards it does not read, hidden until there are some", () => {
+  const html = readFileSync(new URL("../../public/index.html", import.meta.url), "utf8");
+  assert.match(html, /<section id="board-links-group"[^>]*hidden>/);
+  assert.ok(html.includes(">Job boards this page does not read</h2>"));
+  assert.ok(html.includes('<ul id="board-links"'));
 });
 
 test("boardRows gives each board the same marker and words as a hiring system", () => {

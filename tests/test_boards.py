@@ -10,7 +10,7 @@ import pytest
 from conftest import previous_item
 from morning_board.classify import classify_item
 from morning_board.config import load_boards
-from morning_board.export import board_rows
+from morning_board.export import board_links, board_rows
 from morning_board.models import Board, ConfigError, Employer, SourceHealth
 from morning_board.validate import validate_export
 
@@ -29,9 +29,11 @@ GOOD = """\
   org: Example Lab
   region: UK
 - id: hn-hiring
-  name: Hacker News
-  kind: hn
+  name: Hacker News "Who is hiring?"
+  kind: link
+  url: https://news.ycombinator.com/
   origin: board
+  reason: its terms forbid automated reading
 """
 
 
@@ -60,7 +62,7 @@ def test_a_valid_boards_file_loads(tmp_path):
     ns, lab, hn = boards
     assert (ns.origin, ns.org, ns.region, ns.slug) == ("board", "", None, "neurostars")
     assert (lab.origin, lab.org, lab.region) == ("direct", "Example Lab", "UK")
-    assert (hn.kind, hn.url) == ("hn", "")
+    assert (hn.kind, hn.url, hn.reason) == ("link", "https://news.ycombinator.com/", "its terms forbid automated reading")
 
 
 def test_an_empty_list_is_valid_and_a_missing_file_is_not(tmp_path):
@@ -70,9 +72,22 @@ def test_an_empty_list_is_valid_and_a_missing_file_is_not(tmp_path):
         load_boards(tmp_path / "nowhere")
 
 
+LINKED = {
+    'Hacker News "Who is hiring?"', "jobs.ac.uk", "BRIC BioJob", "HigherEdJobs", "Nature Careers",
+    "Science Careers", "Society for Neuroscience NeuroJobs", "사람인 (Saramin)", "잡코리아 (JobKorea)",
+    "하이브레인넷 (HiBrain)",
+}
+
+
 def test_the_real_boards_file_loads(repo_root):
     boards = load_boards(repo_root)
-    assert [(b.id, b.kind, b.origin) for b in boards] == [("neurostars", "feed", "board")]
+    read = [(b.id, b.kind, b.origin) for b in boards if b.kind != "link"]
+    assert read == [("neurostars", "feed", "board")]
+    links = [b for b in boards if b.kind == "link"]
+    assert {b.name for b in links} == LINKED
+    for b in links:
+        assert b.url.startswith("https://") and b.reason and b.origin == "board"
+        assert not any(word in b.url for word in ("linkedin", "indeed"))
 
 
 @pytest.mark.parametrize("text, words", [
@@ -82,6 +97,13 @@ def test_the_real_boards_file_loads(repo_root):
     (entry(origin="board", org="Lab"), "org"),
     (entry(origin="maybe"), "origin"),
     (entry(kind="rss"), "kind"),
+    (entry(kind="hn", url=""), "kind"),  # no adapter, and Hacker News is a link
+    (entry(kind="link", url="", reason="r"), "url"),
+    (entry(kind="link", url="ftp://example.org/", reason="r"), "url"),
+    (entry(kind="link", url="https://example.org/"), "reason"),
+    (entry(kind="link", url="https://example.org/", reason=" "), "reason"),
+    (entry(kind="link", url="https://example.org/", reason="r", origin="direct", org="Lab"), "origin"),
+    (entry(reason="a feed is read"), "reason"),
     (entry(kind="feed", url="ftp://example.org/f"), "url"),
     (entry(kind="feed", url=""), "url"),
     (entry(id="Not Hyphen"), "id"),
@@ -99,7 +121,7 @@ def test_an_invalid_entry_raises_naming_the_file_and_the_entry(tmp_path, text, w
 
 
 def test_board_slug_is_its_id():
-    b = Board(id="x-y", name="X", kind="hn", url="", origin="board", org="", region=None,
+    b = Board(id="x-y", name="X", kind="link", url="https://example.org/", origin="board", org="", region=None,
               why="", verified="", verified_result="")
     assert b.slug == "x-y"
 
@@ -173,9 +195,34 @@ def test_board_rows_carry_the_health_and_the_count():
     rows = board_rows(boards, {"feed:neurostars": health("feed:neurostars", "failed", "HTTP 503")}, items)
     assert rows[0] == {"id": "neurostars", "name": "NeuroStars", "kind": "feed", "origin": "board",
                        "status": "failed", "count": 2, "reason": "HTTP 503"}
-    assert [r["id"] for r in rows] == ["neurostars", "lab-feed", "hn-hiring"]
+    assert [r["id"] for r in rows] == ["neurostars", "lab-feed"]  # a link board is not read, so has no row
     assert rows[1]["status"] == "unknown" and rows[1]["count"] == 0  # no health entry: never "ok"
     assert board_rows([], {}, items) == []
+
+
+def test_board_links_carry_name_address_and_reason_only():
+    boards = load_boards_from(GOOD)
+    assert board_links(boards) == [{
+        "name": 'Hacker News "Who is hiring?"', "url": "https://news.ycombinator.com/",
+        "reason": "its terms forbid automated reading",
+    }]
+    assert board_links([]) == []
+
+
+def test_export_lists_the_boards_it_does_not_read(board_root, systems, now, tmp_path):
+    from morning_board.config import load_employers, load_fields
+    from morning_board.export import export_site
+    from morning_board.pipeline import run_daily
+
+    boards = load_boards(write_boards(board_root, GOOD))
+    systems = {"greenhouse": systems["greenhouse"]}  # no feed adapter: the feeds fail, nothing is asked
+    report = run_daily(board_root, now, http=None, systems=systems)
+    fields = load_fields(board_root)
+    export_site(report, load_employers(board_root, fields), fields, tmp_path, systems=systems, boards=boards)
+    meta = json.loads((tmp_path / "meta.json").read_text(encoding="utf-8"))
+    assert [b["id"] for b in meta["boards"]] == ["neurostars", "lab-feed"]
+    assert meta["board_links"] == board_links(boards) and len(meta["board_links"]) == 1
+    assert validate_export(tmp_path) == []
 
 
 def test_export_carries_source_name_and_an_empty_boards_list(board_root, systems, now, tmp_path):
@@ -220,9 +267,20 @@ def write_pair(root, items, meta_extra=None):
 
 
 def test_a_board_from_before_this_change_still_validates(tmp_path):
-    old = previous_item("x:y:1", "x:y")  # no source_name; meta has no boards
+    old = previous_item("x:y:1", "x:y")  # no source_name; meta has no boards and no board_links
     assert "source_name" not in old
     assert validate_export(write_pair(tmp_path, [old])) == []
+
+
+def test_present_board_links_are_type_checked(tmp_path):
+    item = previous_item("x:y:1", "x:y")
+    good = {"name": "HigherEdJobs", "url": "https://www.higheredjobs.com/", "reason": "terms not read"}
+    assert validate_export(write_pair(tmp_path, [item], {"board_links": [good]})) == []
+    assert validate_export(write_pair(tmp_path, [item], {"board_links": []})) == []
+    for broken in ("nope", [3], [{**good, "url": "javascript:alert(1)"}], [{**good, "name": ""}],
+                   [{**good, "reason": None}], [{k: v for k, v in good.items() if k != "url"}]):
+        problems = validate_export(write_pair(tmp_path, [item], {"board_links": broken}))
+        assert any("board_links" in p for p in problems), broken
 
 
 def test_an_empty_employer_is_valid_but_the_key_must_exist(tmp_path):

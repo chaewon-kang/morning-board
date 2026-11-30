@@ -305,6 +305,20 @@ export function boardRows(boards) {
   return out;
 }
 
+// The boards the page lists but never reads (meta.board_links), in order: a name, a safe
+// address and the reason. A row without a name or with an address safeUrl refuses is dropped;
+// an older meta.json without the key gives an empty list.
+export function boardLinks(links) {
+  const out = [];
+  for (const b of Array.isArray(links) ? links : []) {
+    if (!isObj(b) || !isStr(b.name) || b.name === "") continue;
+    const url = safeUrl(b.url);
+    if (!url) continue;
+    out.push({ name: b.name, url, reason: isStr(b.reason) ? b.reason : "" });
+  }
+  return out;
+}
+
 const SOURCE_NAMES = { greenhouse: "Greenhouse", lever: "Lever", ashby: "Ashby", saramin: "사람인" };
 
 export function sourceName(id) {

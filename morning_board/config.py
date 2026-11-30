@@ -140,7 +140,7 @@ def load_employers(root: Path, fields: list[Field]) -> list[Employer]:
 
 _BOARD_KEYS = {f.name for f in dc_fields(Board)}
 _BOARD_REQUIRED = ("id", "name", "kind", "origin")
-_BOARD_STRINGS = ("id", "name", "kind", "url", "origin", "org", "why", "verified", "verified_result")
+_BOARD_STRINGS = ("id", "name", "kind", "url", "origin", "org", "why", "verified", "verified_result", "reason")
 _BOARD_ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 
 
@@ -166,10 +166,17 @@ def _parse_board(entry, where: str) -> Board:
         raise ConfigError(f"{where}: 'excerpts' must be true or false")
     if entry["kind"] not in BOARD_KINDS:
         raise ConfigError(f"{where}: 'kind' must be one of {BOARD_KINDS}")
-    if entry["kind"] == "feed" and not entry.get("url", "").startswith(("http://", "https://")):
-        raise ConfigError(f"{where}: a feed needs a 'url' starting with http:// or https://")
+    if not entry.get("url", "").startswith(("http://", "https://")):
+        raise ConfigError(f"{where}: a {entry['kind']} needs a 'url' starting with http:// or https://")
     if entry["origin"] not in ORIGINS:
         raise ConfigError(f"{where}: 'origin' must be one of {ORIGINS}")
+    if entry["kind"] == "link":
+        if entry["origin"] != "board":
+            raise ConfigError(f"{where}: a link is a board the page does not read, so its 'origin' must be board")
+        if not entry.get("reason", "").strip():
+            raise ConfigError(f"{where}: a link needs a 'reason' saying why the board is not read")
+    elif "reason" in entry:
+        raise ConfigError(f"{where}: 'reason' is only for a link; a {entry['kind']} is read")
     org, region = entry.get("org", ""), entry.get("region")
     if entry["origin"] == "direct":
         if not org.strip():
