@@ -35,7 +35,7 @@
   - Not confirmed, kept because they are universities or research institutes (22). Stowers answered 403. The other 21 could not be reached from the first development network, so their `verified_result` says only "connection failed". No check was turned off. The pages may well be reachable from elsewhere. The 21: HHMI Janelia, HHMI, Salk, Broad, Cold Spring Harbor, Simons Foundation and Flatiron Institute, NYU Langone Neuroscience Institute, Carnegie Mellon, Harvard, MIT, Washington University in St. Louis, Stanford, UCSF, Johns Hopkins, Mindspan Institute, E11 Bio, Francis Crick, Sainsbury Wellcome Centre, UK Dementia Research Institute, KAIST, Seoul National University.
 - Four entries are site homepages, not jobs pages (Seoul National University, KAIST, Samsung Medical Center, E11 Bio); their `verified_result` says "homepage" and no careers path was invented.
 - Nothing on myworkdayjobs.com was requested.
-- Six UK universities (added 2026-11-30): Lancaster University, London School of Hygiene & Tropical Medicine, Royal Holloway University of London, University of Brighton, University of Derby, University of Surrey. A probe from a hosted runner on 2026-11-30 found that each publishes its vacancies as a feed on its own jobs site (`https://hr-jobs.lancaster.ac.uk/`, `https://jobs.lshtm.ac.uk/`, `https://jobs.royalholloway.ac.uk/`, `https://jobs.brighton.ac.uk/`, `https://jobs.derby.ac.uk/`, `https://jobs.surrey.ac.uk/`). Their terms pages were not read and the visible postings fit the reader's fields poorly, so they are links, not sources, and were not requested again for this task. Each `verified_result` reads "link-only: jobs site answered 200 from a hosted runner on 2026-11-30; terms not read". Type `university`, region UK, `h1b_lottery_exempt` false (a US cap exemption means nothing for them).
+- Six UK universities (added 2026-11-30): Lancaster University, London School of Hygiene & Tropical Medicine, Royal Holloway University of London, University of Brighton, University of Derby, University of Surrey. Each runs its own jobs site (`https://hr-jobs.lancaster.ac.uk/`, `https://jobs.lshtm.ac.uk/`, `https://jobs.royalholloway.ac.uk/`, `https://jobs.brighton.ac.uk/`, `https://jobs.derby.ac.uk/`, `https://jobs.surrey.ac.uk/`), and a probe from a hosted runner on 2026-11-30 saw a feed address on each, but a feed was read for Surrey only (see "Probe verdicts" below). Their terms pages were not read and the visible postings fit the reader's fields poorly, so they are links, not sources, and were not requested again for this task. Each `verified_result` reads "link-only: jobs site answered 200 from a hosted runner on 2026-11-30; terms not read". Type `university`, region UK, `h1b_lottery_exempt` false (a US cap exemption means nothing for them).
 
 ## Rejected
 
@@ -55,6 +55,79 @@
 | Slug traps `kernel`, `sanctuary` (Ashby), `benchsci` (Ashby and Lever) | `kernel` and `sanctuary` are unrelated companies with similar names; `benchsci` answers with zero postings and shows no identity. Not added. |
 
 No Greenhouse identity check failed, and every Greenhouse board came back `ok`, so none had to move out of the fetchable group. In the second pass no Ashby or Lever board was removed for being outside the places the board serves; Kernel and BrainCo were rejected for identity (see the table).
+
+## Probe verdicts (2026-11-30)
+
+Two probes asked a GitHub runner for 42 addresses, one plain GET each, with the project's own client. The development network could not reach most of these hosts. The first probe is the branch `probe/2026-11-30-sources` (36 addresses, results commit `bc81937`); the second is `probe/2026-11-30-terms` (6 addresses, results commit `47b8f40`). The raw answers are on those branches under `probe/results/`. How the probe works is in `probe/README.md`.
+
+Each verdict uses the bar in QUESTIONS.md Q23: public without a login; a feed meant for programs, or robots rules that allow the path; terms that do not forbid reading by program; a handful of requests a day. A probe answer holds only the first 30,000 characters of a page (the second probe asked for more), so "not read" below means the text was not among the answers. Counts marked "estimate" come from byte sizes, not from reading.
+
+### NeuroStars: read, as a board
+
+- Asked: `https://neurostars.org/tag/jobs.rss`, `https://neurostars.org/robots.txt` and `https://neurostars.org/tos`; all three answered `200`.
+- Robots rules, terms and the feed's fields are recorded under "Accepted" above. In short, the feed path is allowed, the terms are silent on automated reading, and the posts are licensed CC BY-NC-SA 3.0. Still not read: the Community Guidelines and the Privacy pages.
+- Size: the probe saw 8 whole items before its cut and estimated about 36 from the size. The real fetch for the fixture counted 30.
+- Fit: about 1 of the 8 items seen is below postdoc level and in scope. The feed is mostly postdoc, PhD and faculty posts, many in continental Europe.
+- Verdict: read, as a board. All four parts of the bar hold, and silence in the terms is not a ban. The board shows title, link and its own labels only, so it stays inside the licence.
+
+### Hacker News "Who is hiring?": link-only
+
+- Asked, first probe: `https://hn.algolia.com/robots.txt` (`404`), `https://news.ycombinator.com/robots.txt` (`200`), `https://www.ycombinator.com/legal/` (`200`, but cut before the terms) and `https://hn.algolia.com/api` (`200`, a script shell with no text on usage). Second probe, asked for in full: the legal page, `https://news.ycombinator.com/newsfaq.html`, `https://news.ycombinator.com/newsguidelines.html`, the official API's own page `https://raw.githubusercontent.com/HackerNews/API/master/README.md`, and one Algolia answer, `https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=3`; all `200`.
+- Robots rules. `news.ycombinator.com/robots.txt`: `User-Agent: *`, `Crawl-delay: 30`, and Disallow lines for action paths such as `/login`, `/reply?` and `/vote?`. Item pages are not mentioned. `hn.algolia.com` publishes no robots file (`404`).
+- Terms. The Y Combinator Terms of Use say they cover "all subdomains"; the probe reads Hacker News as covered through that (an inference: the Terms never name Hacker News in their scope sentence). They never mention an API, Algolia or Firebase. The sentences that matter:
+  - "In connection with your use of the Site you will not engage in or use any data mining, robots, scraping or similar data gathering or extraction methods."
+  - "Except as expressly authorized by Y Combinator, you agree not to modify, copy, frame, scrape, rent, lease, loan, sell, distribute or create derivative works based on the Site or the Site Content, in whole or in part" (the sentence goes on to except a user's own content).
+  - "Any use of the Site or the Site Content other than as specifically authorized herein is strictly prohibited."
+- The official API's page, quoted: "we're making the public Hacker News data available in near real time" and "There is currently no rate limit." It states no licence, no terms and no restriction, and does not point to the Terms of Use. The FAQ has one informal load rule: "If you request many pages quickly, your IP address might get banned." The guidelines and the FAQ say nothing about reading by program.
+- What a feed or API carries. The official API has no call that returns a whole thread: the story is one request and each top-level comment is one more, so about 300 to 400 requests for one month's thread (an estimate from the comment counts in the Algolia answer). The Algolia answer lists the monthly threads of the `whoishiring` account, both "Who is hiring?" and "Who wants to be hired?", with `children` as a list of comment ids and no comment text. A thread's own rules text was not read.
+- Verdict:
+  - Scraping the site's pages: rejected, because the Terms forbid it in the words above.
+  - The Algolia search interface: link-only. No page read says Hacker News offers it for programs, and no terms for it were read.
+  - The official API: link-only, and the nearest to passing. It is offered by the operator and states no rate limit, but it states no terms either, and the Terms of Use ban robots and data gathering and never say the API is exempt. Unclear terms mean link-only.
+- Not known: whether the Terms are meant to reach the API; any licence for the comments' text; whether one cold read of about 300 requests, spread over a day, would be accepted.
+
+### jobs.ac.uk: link-only
+
+- Asked: `https://www.jobs.ac.uk/robots.txt` (`200`); `https://www.jobs.ac.uk/feeds`, the subject feeds `.../feeds/subject-areas/biological-sciences`, `.../computer-sciences` and `.../health-and-medical`, and `https://www.jobs.ac.uk/legal/terms-and-conditions` (all five `404`).
+- Robots rules: `Allow: /`, `Disallow: /?*sort=`, `Disallow: /?*keywords=`, `Disallow: /?*page=`; no `Crawl-delay`. The feed paths are allowed.
+- Terms: not read. The terms address answered `404`.
+- What the five `404` answers were: one and the same page, the site's own "Page not found" page with an incident notice. It says "Unfortunately, we are currently experiencing a cyber security issue which has temporarily affected our website." and "Page not found. jobs.ac.uk is experiencing a technical issue, so this page isn't available right now." It gives no new address for the feeds. The probe cannot say whether the feeds exist and are only down. No feed was read, so there are no item fields.
+- Verdict: link-only. No feed answered, the terms were not read, and jobs.ac.uk is a commercial board whose terms may limit republication. Worth asking again later.
+
+### Six UK universities: link-only
+
+- Asked: `/RSS` (or `/RSS/`) and `robots.txt` on each of the six jobs sites. All answered `200`, but only Surrey's address, `https://jobs.surrey.ac.uk/RSS/rss.aspx`, returned a feed. The other five returned the vendor's HTML page that lists feeds. Each page declares the real feed at `/rss/rss.aspx` on its own site, and the real addresses were not asked for. Lancaster's page points to the host `hr-jobs.lancs.ac.uk`, not the one asked. All six sites are made by the same vendor, so their feeds probably share a shape; that is not proven.
+- Robots rules: the six files are identical. For a generic agent: `User-agent: *` and `Disallow: /WebResource.axd`. The feed path is not mentioned, so it is allowed. A second group shuts four named bots out of `/`; two of its comments say what they do: "Jooblebot - scrapes job adverts and re-publishes on own site" and "8legs.com - scrapes job adverts". A board that only links back is not that, but it must never use those names.
+- Terms: not read, for all six. The pages link a "Terms & Conditions" page that was not asked for.
+- The one feed read (Surrey, RSS 2.0, cut by the probe, 6 whole items): per item `title` (ending in the vacancy number), `link`, `guid`, `description` as HTML, `category` and `pubDate` (a date only). Closing date, area and salary are lines inside the description. No element names the employer or a place. LSHTM's page lists per-department feeds, including departments in The Gambia and in Uganda, so not every LSHTM job is in the UK.
+- Fit: at most 1 of the 6 Surrey items seen fits the fields, and that one is computer-security research. The other five universities' feeds were not read.
+- Verdict: link-only for all six, because the terms were not read and the visible fit is poor. If a later session reads a university's terms and finds no ban on reading public vacancies by program, that university could be read as an employer's own feed.
+
+### BRIC BioJob (Korea): link-only
+
+- Asked: `https://www.ibric.org/robots.txt`, the feed `https://www.ibric.org/bric/rss/biojob-recruit.do` and the guide page `https://www.ibric.org/bric/guide/rss.do`, all `200` in the first probe; the guide page again in full in the second.
+- Robots rules: `crawl-delay:1` (written before any `User-agent` line, so strictly outside a group), then `User-agent: *` with `Disallow: /_custom/`, `Disallow: /_fox/` and `Disallow: /api/`. The feed path is allowed. Many named bots are shut out of `/`, so the board's client name must not contain any of them.
+- Terms: not read. The guide page lists three job feed addresses (jobs, graduate students, professors) and the seven groups of feeds, but holds no sentence on what the feeds are for, who may use them or on what conditions. It links an "이용약관" (terms of use) page, `/bric/utility/service-policy.do`, which was not read.
+- The feed: RSS 2.0 in Korean. Per item: `title`, `link`, `pubDate` and `guid`; `content:encoded` is empty in all 72 whole items the probe saw. The title packs five fields with " | ": employer or lab and heading, minimum education, contract type, role type, and the closing date with the posting date. No place, employer element or description. The whole feed is about 100 items (estimate).
+- Fit: judged from titles alone, about 3 to 5 of the 72 seen (5 to 7 percent) are plausible; most are wet-lab biology, pharma and postdocs.
+- Verdict: link-only. The feed is offered, but its terms were not read, and unclear terms mean link-only. If the terms page is read and allows it, BRIC could be read as a board, with a title and a link only.
+
+### SmartRecruiters: link-only
+
+- Asked: `https://api.smartrecruiters.com/v1/companies/smartrecruiters/postings?limit=1`; `200`, JSON, no key sent or needed.
+- Robots rules and terms of that host: not asked, not read.
+- It lists one company's public postings, named in the address, with employer, structured place, date and department; no salary, closing date or description in the list. No target employer is known to use it.
+- Verdict: link-only. It is per employer, not a board, and its terms were not read. Each employer could be looked at once its developer terms are read.
+
+### Other hosts the probe touched (robots files only; nothing was built on any of them)
+
+- Workable (`apply.workable.com`, `200`): nothing disallowed, and a content signal `ai-train=no`. Terms not read.
+- HigherEdJobs (`200`): `Disallow: /ClickThru`, `/js` and a few other paths; listing pages not mentioned. No feed asked; terms not read.
+- SfN NeuroJobs (`neurojobs.sfn.org`): `202` with an empty body; robots not read.
+- Nature (`200`): disallows `/naturecareers/jobs/search` and `/naturecareers/jobsrss/`, so its careers job feed is blocked by robots.
+- HiBrain (`www.hibrain.net`): `403`, a "Request blocked" page; robots not read.
+- JobKorea (`200`): many crawlers blocked by name; public listing paths not mentioned for a generic agent; no feed probed; terms not read.
+- A Workday-hosted career site (`broadinstitute.wd1.myworkdayjobs.com`): `429` with a security-check page; robots not read. Workday's own terms are under "Workday" below.
 
 ## Workday (decision 2026-11-30)
 
