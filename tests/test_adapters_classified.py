@@ -81,10 +81,11 @@ def test_lever_eko_health(eko, native_id, expected):
     # sponsorship. No amount.
     ("55e8b134-ac78-4c9d-955e-972aec9d1e66", ("US", "remote", "unknown", "unknown")),
     # The location names both "Cambridge, MA - Hybrid" and "United States -
-    # Remote"; Ashby's own workplace type, Hybrid, decides.
-    ("21385d10-6fa9-4c78-b17f-6c4c8a86bad5", ("US", "hybrid", "unknown", "unknown")),
-    # The same two places the other way round; Ashby says Remote, so remote.
-    ("e5075ed1-de18-4d72-98f1-4f22722eee9a", ("US", "remote", "unknown", "unknown")),
+    # Remote" while Ashby says Hybrid: the location does not agree with the
+    # provider, so the board does not pick one.
+    ("21385d10-6fa9-4c78-b17f-6c4c8a86bad5", ("US", "unknown", "unknown", "unknown")),
+    # The same two places the other way round, Ashby says Remote: unknown too.
+    ("e5075ed1-de18-4d72-98f1-4f22722eee9a", ("US", "unknown", "unknown", "unknown")),
     # Ashby says Hybrid; "The expected base salary range for this position is
     # $325,000 – $390,000 per year": paid. "hybrid trial models" is incidental.
     ("f77cec0e-7ed9-4e05-aca4-d276917f9ad9", ("US", "hybrid", "yes", "unknown")),

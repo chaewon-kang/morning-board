@@ -412,12 +412,15 @@ ambiguous:
 # that country ("Toronto, CA" is Canada, "Tel Aviv, IL" is Israel); any other
 # "<city>, <code>" keeps the state or province reading ("Chicago, IL").
 # A city is listed only if no well-known place of that name lies in the
-# colliding state or province. Matched on the casefolded city.
+# colliding state or province. Matched on the casefolded city. A city under
+# `either` could be either place ("London, CA": Ontario or California), so the
+# place stays unknown with both regions eligible.
 code_cities:
   CA:
     region: CA
     cities: [toronto, vancouver, montreal, montréal, ottawa, calgary, edmonton, winnipeg, halifax, mississauga,
              kitchener, burnaby, markham, saskatoon, quebec city]
+    either: [london]
   IL:
     region: OTHER
     cities: [tel aviv, tel aviv-yafo, jerusalem, haifa, herzliya, ramat gan, petah tikva, rehovot, beersheba]
@@ -426,7 +429,7 @@ code_cities:
     cities: [amsterdam, rotterdam, the hague, utrecht, eindhoven, leiden, delft, groningen]
   IN:
     region: OTHER
-    cities: [bangalore, bengaluru, mumbai, new delhi, hyderabad, chennai, pune, gurgaon, gurugram, noida, kolkata]
+    cities: [bangalore, bengaluru, mumbai, delhi, new delhi, hyderabad, chennai, pune, gurgaon, gurugram, noida, kolkata]
   DE:
     region: OTHER
     cities: [berlin, munich, münchen, hamburg, frankfurt, cologne, köln, stuttgart, düsseldorf, leipzig]

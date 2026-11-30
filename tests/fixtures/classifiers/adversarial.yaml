@@ -1,0 +1,168 @@
+# Sentences used by reviewers to break the label rules. Every future change to
+# a classifier must keep this table green. Strings are YAML double-quoted, so
+# "\n" is a line break. A false "yes", "paid" or remote value is the mistake
+# this table exists to prevent; "unknown" is an honest answer.
+
+sponsorship:
+  # Applicant-side or third-party questions.
+  - {text: "Does your current employer sponsor your visa? Yes", expect: unknown}
+  - {text: "Does your current employer sponsor your visa?\nYes", expect: unknown}
+  - {text: "Does your employer currently sponsor your H-1B visa? Yes", expect: unknown}
+  - {text: "Does your university sponsor student visas? Yes", expect: unknown}
+  - {text: "Does your current visa support remote work? Yes", expect: unknown}
+  - {text: "Does your spouse's employer support visa applications? Yes", expect: unknown}
+  - {text: "Do you want visa sponsorship? Yes", expect: unknown}
+  - {text: "Do you seek visa support? Yes", expect: unknown}
+  - {text: "Is visa sponsorship important to you? Yes", expect: unknown}
+  - {text: "Is visa sponsorship a must for you? Yes", expect: unknown}
+  - {text: "Do you plan to apply for visa sponsorship? Yes", expect: unknown}
+  - {text: "Do you require visa sponsorship? Yes.", expect: unknown}
+  - {text: "Will you now or in the future require sponsorship for employment visa status?\nYes\nNo", expect: unknown}
+  - {text: "Do you support visa holders? Yes", expect: unknown}
+  # Option lists.
+  - {text: "Visa sponsorship?\nYes\nNo", expect: unknown}
+  - {text: "Visa sponsorship?\n- Yes\n- No", expect: unknown}
+  - {text: "Visa sponsorship?\nYes\n\nNo", expect: unknown}
+  - {text: "Visa sponsorship?\nYes\nMaybe", expect: unknown}
+  - {text: "Visa sponsorship? Yes or No", expect: unknown}
+  - {text: "Do you offer visa support? Yes\nNo", expect: unknown}
+  - {text: "Do you offer visa support? Yes / No", expect: unknown}
+  # An offer followed by a limit or a denial.
+  - {text: "Visa sponsorship is available\nNot for this position", expect: unknown}
+  - {text: "Visa sponsorship is available\nOnly for senior roles", expect: unknown}
+  - {text: "We offer visa sponsorship\nExcluding contract roles", expect: unknown}
+  - {text: "Benefits:\n- Visa sponsorship is offered\n- Not for contractors", expect: unknown}
+  - {text: "Do you offer visa support? Yes. Only for senior roles.", expect: unknown}
+  - {text: "Do you sponsor visas? Yes, for senior roles only.", expect: unknown}
+  - {text: "Benefits:\n- Visa sponsorship\n- Not available for contractors", expect: unknown}
+  - {text: "Visa sponsorship\nUnfortunately we cannot offer it for this role.", expect: unknown}
+  - {text: "Visa sponsorship? Yes. Unfortunately we cannot sponsor contractors.", expect: unknown}
+  - {text: "Can you sponsor a visa? Unfortunately not.", expect: unknown}
+  # Denials.
+  - {text: "Is visa sponsorship available? No, not at this time.", expect: "no"}
+  - {text: "We do not offer visa sponsorship. Do you offer relocation? Yes.", expect: "no"}
+  - {text: "Does this role offer visa sponsorship?\n\nNo", expect: "no"}
+  - {text: "Do you sponsor visas? No.", expect: "no"}
+  # Not about visas.
+  - {text: "We sponsor a seminar series and the annual lab retreat.", expect: unknown}
+  - {text: "Sponsorship available for conference attendees.", expect: unknown}
+  - {text: "Do you sponsor the annual conference? Yes.", expect: unknown}
+  - {text: "Is the role remote? Yes.", expect: unknown}
+  - {text: "Do you offer relocation? Yes.", expect: unknown}
+  # Genuine offers: the only shapes that must work.
+  - {text: "Visa sponsorship is available for this position.", expect: "yes"}
+  - {text: "We sponsor H-1B visas for this role.", expect: "yes"}
+  - {text: "- Visa sponsorship is available", expect: "yes"}
+  - {text: "Do you offer visa support? Yes.", expect: "yes"}
+  - {text: "Does Astera offer relocation and/or visa support? Yes.", expect: "yes"}
+  # Added in the hardening task's self-review: results that needed thought.
+  - {text: "Does Your Company offer visa sponsorship? Yes", expect: unknown}
+  - {text: "Do you offer visa sponsorship to your employees? Yes", expect: unknown}
+  - {text: "Visa sponsorship: Yes", expect: unknown}
+  - {text: "Do you offer visa sponsorship? Yes!\nN/A", expect: unknown}
+  - {text: "Visa sponsorship is available for this position.\nNo relocation package.", expect: unknown}
+  - {text: "We sponsor H-1B visas for this role.\nSubject to approval.", expect: unknown}
+  - {text: "Is visa sponsorship offered? No", expect: "no"}
+  - {text: "Do you need visa sponsorship? No", expect: unknown}
+  - {text: "Do we offer visa sponsorship?\nYes\nWe also offer relocation.", expect: "yes"}
+
+paid:
+  - {text: "- Salary\n- $50 gift card for referrals", expect: unknown}
+  - {text: "Compensation & Benefits\n$1,000 annual wellness allowance", expect: unknown}
+  - {text: "Compensation\nWe offer equity and a $500 home-office allowance.", expect: unknown}
+  - {text: "- Competitive salary\n- $2,000 home office allowance", expect: unknown}
+  - {text: "Salary\n$50 referral bonus", expect: unknown}
+  - {text: "Hourly\n$500 sign-on bonus", expect: unknown}
+  - {text: "Each employee receives a $500 wellness allowance once a year.", expect: unknown}
+  - {text: "We host offsites twice a year with a $1,000 travel allowance.", expect: unknown}
+  - {text: "Our app helps users save $1,200 a year.", expect: unknown}
+  - {text: "Patients save $300 a year on average.", expect: unknown}
+  - {text: "Membership is $99 a year.", expect: unknown}
+  - {text: "Volunteers donate $50 an hour of time value.", expect: unknown}
+  - {text: "The product costs $99/year.", expect: unknown}
+  - {text: "Subscription is $10/year.", expect: unknown}
+  - {text: "Tuition is $20,000/year.", expect: unknown}
+  - {text: "Our customers pay $20/month.", expect: unknown}
+  - {text: "We serve customers who pay $20/month.", expect: unknown}
+  - {text: "Annual conference fee: $500", expect: unknown}
+  - {text: "Our Series B raised $40M.", expect: unknown}
+  - {text: "Budget of $2,000 per year for learning.", expect: unknown}
+  - {text: "Pay range\nCustomers spend $2,000", expect: unknown}
+  - {text: "Benefits\n- $1,500 learning budget", expect: unknown}
+  - {text: "Relocation bonus of $5,000.", expect: unknown}
+  - {text: "A $50 registration fee applies.", expect: unknown}
+  # Genuine pay.
+  - {text: "Salary range: $90,000 - $120,000", expect: "yes"}
+  - {text: "Base salary range\n$120,000 - $150,000", expect: "yes"}
+  - {text: "Hiring range:\n$40 - $50 per hour", expect: "yes"}
+  - {text: "$45/hour", expect: "yes"}
+  - {text: "$65,000/year", expect: "yes"}
+  - {text: "Pays $20/hr.", expect: "yes"}
+  - {text: "The stipend is $3,000 a month.", expect: "yes"}
+  - {text: "The annual salary is $62,000.", expect: "yes"}
+  - {text: "Pay range: $24.50 - $31.00 per hour", expect: "yes"}
+  - {text: "The salary is funded by a grant: $60,000 per year.", expect: "yes"}
+  # Added in the hardening task's self-review.
+  - {text: "Salary:\n$95,000", expect: unknown}
+  - {text: "Compensation:\n$80,000 - $95,000 plus equity", expect: unknown}
+  - {text: "Salary: $100,000 plus a $10,000 signing bonus", expect: unknown}
+  - {text: "Salary range: $100,000 - $120,000 plus bonus", expect: "yes"}
+  - {text: "Annual salary of $70,000, plus a $2,000 learning budget.", expect: unknown}
+  - {text: "The annual fee is $40 per month.", expect: unknown}
+  - {text: "Hourly rate: $30", expect: "yes"}
+
+remote:
+  - {location: "Boston, MA", text: "Our clinic is open 5 days a week.", expect: unknown}
+  - {location: "Boston, MA", text: "Our lab runs experiments 3 days a week.", expect: unknown}
+  - {location: "Boston, MA", text: "Customers use our product in the office 3 days a week.", expect: unknown}
+  - {location: "Boston, MA", text: "This role is remote-friendly but not fully remote.", expect: unknown}
+  - {location: "Boston, MA", text: "This is a remote role? No.", expect: unknown}
+  - {location: "Boston, MA", text: "We support 100% remote patient monitoring.", expect: unknown}
+  - {location: "Boston, MA", text: "Experience with remote sensing and on-site customer visits", expect: unknown}
+  - {location: "New York", text: "remote work is not available for this role", expect: unknown}
+  - {location: "Boston, MA", text: "The role is not remote.", expect: unknown}
+  - {location: "Remote, USA", text: "Workplace type: Hybrid.\nSome text", expect: unknown}
+  - {location: "San Francisco", text: "Workplace type: Remote.\nHybrid cloud experience needed", expect: remote}
+  - {location: "Remote, USA", text: "hybrid cloud", expect: remote}
+  - {location: "Boston, MA", text: "You will work 3 days a week in the office.", expect: hybrid}
+  - {location: "Boston, MA", text: "This is a hybrid role, three days in the office", expect: hybrid}
+  - {location: "", text: "This position is fully remote within the United States.", expect: remote}
+  - {location: "Remote - Worldwide", text: "", expect: remote_global}
+  - {location: "Hybrid - London", text: "", expect: hybrid}
+  # Added in the hardening task's self-review.
+  - {location: "Boston, MA", text: "The role is remote-first.", expect: unknown}
+  - {location: "Boston, MA", text: "This role is remote-friendly.", expect: unknown}
+  - {location: "Hybrid - Boston", text: "Workplace type: Remote.", expect: unknown}
+  - {location: "Boston, MA", text: "Our office is open 3 days a week for those who want it.", expect: unknown}
+  - {location: "Boston, MA", text: "We offer 100% remote support for clinicians.", expect: unknown}
+  - {location: "Boston, MA", text: "Is this role remote? Yes, fully remote.", expect: unknown}
+  - {location: "Boston, MA", text: "You'll be in person 5 days a week at our lab.", expect: onsite}
+
+region:
+  - {location: "Delhi, IN", expect: [OTHER, [OTHER]]}
+  - {location: "New Delhi, IN", expect: [OTHER, [OTHER]]}
+  - {location: "Toronto, CA", expect: [CA, [CA]]}
+  - {location: "Vancouver, CA", expect: [CA, [CA]]}
+  - {location: "San Francisco, CA", expect: [US, [US]]}
+  - {location: "Tel Aviv, IL", expect: [OTHER, [OTHER]]}
+  - {location: "Chicago, IL", expect: [US, [US]]}
+  - {location: "Amsterdam, NL", expect: [OTHER, [OTHER]]}
+  - {location: "St. John's, NL", expect: [CA, [CA]]}
+  - {location: "Bangalore, IN", expect: [OTHER, [OTHER]]}
+  - {location: "Indianapolis, IN", expect: [US, [US]]}
+  - {location: "Cambridge, MA", expect: [US, [US]]}
+  - {location: "Birmingham, AL", expect: [US, [US]]}
+  - {location: "Paris, TX", expect: [US, [US]]}
+  - {location: "Lima, PE", expect: [OTHER, [OTHER]]}
+  - {location: "Lima, OH", expect: [US, [US]]}
+  - {location: "Bogota, CO", expect: [OTHER, [OTHER]]}
+  - {location: "Denver, CO", expect: [US, [US]]}
+  - {location: "Berlin, DE", expect: [OTHER, [OTHER]]}
+  - {location: "London, CA", expect: [UNKNOWN, [CA, US]]}
+  - {location: "Remote - Toronto, CA", expect: [CA, [CA]]}
+  - {location: "Hybrid - Oulu, North Ostrobothnia", prior: US, expect: [UNKNOWN, []]}
+  # Added in the hardening task's self-review.
+  - {location: "Hybrid - London, CA", expect: [UNKNOWN, [CA, US]]}
+  - {location: "Remote: Tel Aviv, IL", expect: [OTHER, [OTHER]]}
+  - {location: "Remote - San Francisco, CA", expect: [US, [US]]}
+  - {location: "Mumbai, IN; Chicago, IL", expect: [UNKNOWN, [OTHER, US]]}

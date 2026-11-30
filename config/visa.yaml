@@ -37,6 +37,13 @@ negators:
   - \bexcept\b
   - \bwithout\b
   - \bonly\b
+  - \bexcluding\b
+  - \bdepending\b
+  - \bsubject to\b
+  - \bmay\b
+  - \bmight\b
+  - \bcase by case\b
+  - \bunfortunately\b
 
 # Explicit statements that sponsorship is not offered or work authorization
 # is required without it.
@@ -52,29 +59,33 @@ negative:
   - \b(?:u\.?s\.?|us) citizens? (?:or|and) (?:u\.?s\.? )?(?:lawful )?permanent residents? only
   - \bmust be an? (?:u\.?s\.? )?citizen\b
 
-# Question-and-answer lists ("Visa sponsorship? Yes"). The question must be
-# put from the employer's side in one of these forms (each anchored at the
-# start of the question), must be about visa sponsorship or visa support
-# (qa_topic), and the answer must directly follow it. Run on one question,
-# casefolded. Any other question gives nothing: "Is visa sponsorship
-# important to you? Yes" is the applicant's answer, not the employer's.
+# Question-and-answer lists ("Do you offer visa support? Yes."). A "Yes" is an
+# offer only after a question in exactly one of these shapes, matched
+# case-sensitively on the question as written: "Do you", "Do we" or
+# "Does <Name>" (one to four capitalized words), the verb "offer" or
+# "provide", an object that names visa sponsorship or visa support, and no
+# "you" or "your" after the verb; or a bare "Visa sponsorship?" or "Visa
+# support?". Nothing else is: "Does your current employer sponsor your visa?
+# Yes" is the applicant's answer, not the employer's offer.
 qa_questions:
-  - ^(?:do you|does [\w&.' -]{1,40}?) (?:offer|provide|sponsor|support)\b
-  - ^(?:is|are) visa (?:sponsorship|support) (?:available|offered|provided)\b
-  - ^visa (?:sponsorship|support)$
+  - '^(?:Do you|Do we|Does (?!Your?\b)[A-Z][\w&.''-]*(?: (?!Your?\b)[A-Z][\w&.''-]*){0,3}) (?:offer|provide) (?!.*\b(?i:you|your)\b).*\b(?i:visa (?:sponsorship|support))\b'
+  - '^(?i:visa (?:sponsorship|support))$'
 
+# A "No" answer is a denial when its question names visa sponsorship or
+# support (qa_topic) and is not one the applicant answers about themselves
+# (qa_excluded). Matched on the casefolded question.
 qa_topic:
   - \bvisa (?:sponsorship|support)\b
   - \bsponsor\w*\s+(?:[\w-]+\s+){0,2}visas?\b
   - \bsupport\w*\s+(?:[\w-]+\s+){0,2}visas?\b
 
-# Questions the applicant would answer about themselves are not the employer's
-# statement: "Do you need visa sponsorship? Yes" says nothing about the offer.
 qa_excluded:
   - \b(?:require|requires|required|need|needs|needed)\b
   - \b(?:will|would|can|could|are|have|did) you\b
   - \bauthori[sz]ed\b
   - \beligible\b
+  - \byour\b
+  - \b(?:want|wants|seek|seeks|plan|plans|wish|important|must)\b
 
 # Visa types. Names are what the board shows. Patterns run on the original
 # text; set case_sensitive for words that are also ordinary words or a

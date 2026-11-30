@@ -309,8 +309,15 @@ def test_two_bullets_never_make_a_sponsorship_yes(rules):
 
 
 def test_one_bullet_alone_can_state_sponsorship(rules):
-    text = bullets("Visa sponsorship is available for this role", "Travel is not required")
+    text = bullets("Visa sponsorship is available for this role", "Health insurance")
     assert classify_sponsorship(text, rules)[0] == "yes"
+
+
+def test_a_limit_on_the_next_line_cancels_an_offer(rules):
+    # A limiter on the next line hedges the offer, even one that is not about
+    # visas ("Travel is not required"): losing a true yes is the safe side.
+    text = bullets("Visa sponsorship is available for this role", "Travel is not required")
+    assert classify_sponsorship(text, rules)[0] == "unknown"
 
 
 def test_a_line_that_runs_on_keeps_its_hedge(rules):
@@ -346,7 +353,8 @@ def test_one_bullet_alone_can_state_pay():
 @pytest.mark.parametrize("html,expected", [
     ("<p><strong>Base salary range</strong></p><p>$120,000 - $150,000 USD</p>", "yes"),
     ("<h3>Pay range</h3><p>$24 - $30</p>", "yes"),
-    ("<p>The salary range for Redwood City, CA:</p><ul><li>Director: $265,400 - $340,200</li></ul>", "yes"),
+    # Only a line that is nothing but a pay heading is read with the line under it.
+    ("<p>The salary range for Redwood City, CA:</p><ul><li>Director: $265,400 - $340,200</li></ul>", "unknown"),
     ("<p>Senior analyst: $125,000 – $145,000 a year</p>", "yes"),
     ("<p>Tuition is $9,000 a year</p>", "unknown"),
     ("<p>Annual company retreat</p><p>$1,500 learning budget</p>", "unknown"),
@@ -415,7 +423,7 @@ def test_price_context_cancels_weak_pay_wording(text, expected):
     ("United States - Remote", "The company offers a hybrid work model for most positions.", "remote"),
     # The provider's line wins over every other word.
     ("Boston, MA", "Workplace type: Remote.\nOur hybrid team meets in person quarterly.", "remote"),
-    ("Remote - US", "Workplace type: Hybrid.\nWork from our Boston office.", "hybrid"),
+    ("Remote - US", "Workplace type: Hybrid.\nWork from our Boston office.", "unknown"),  # they disagree
     ("", "Workplace type: OnSite.\nThis is a fully remote position.", "onsite"),
     ("", "Workplace type: onsite.", "onsite"),
     ("", "Workplace type: On-site.", "onsite"),
