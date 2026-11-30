@@ -186,6 +186,8 @@ A reviewer read the design before building started. The user had asked for build
 
 **Interim decision:** No. Remote OK, We Work Remotely, Himalayas, Jobicy and Built In are dropped as the unverified pool. Step 2 considers Hacker News "Who is hiring", Canada Job Bank, and academic and specialist boards, all as board origin.
 
+**Outcome (2026-11-30):** see Q29 to Q31.
+
 ### Q27 — Should a match need a keyword in the title?
 
 On real data, postings at neurotech and health companies can match a field only because the company's own description mentions EEG, FHIR or similar words (for example a warehouse role at a biosignal company).
@@ -198,7 +200,7 @@ On real data, postings at neurotech and health companies can match a field only 
 
 ### Q28 — Verdicts or quotations for visa, pay and remote?
 
-**Decision (2026-11-30):** quotations. A card shows at most two of the posting's own sentences about visas ("visa: “…”", or the visa types it names, or "visa: not mentioned"), and the stated pay only when it comes from the employer's own pay field or a line under a pay heading ("pay: “…”"). The remote arrangement comes only from the hiring system's workplace setting and the location line. The one fact still read from prose is a plain statement that the role is unpaid, which hides the job as before.
+**Decision (2026-11-30):** quotations. A card shows at most two of the posting's own sentences about visas ("visa: “…”", or the visa types it names), and the stated pay only when it comes from the employer's own pay field or a line under a pay heading ("pay: “…”"). The remote arrangement comes only from the hiring system's workplace setting and the location line. The one fact still read from prose is a title that says "unpaid", which hides the job (as amended below).
 
 **Reason:**
 - Four rounds of rules that read prose were each broken by new sentences ("We sponsor conference travel; visa holders welcome" read as sponsorship offered; a phone stipend read as paid).
@@ -216,3 +218,45 @@ On real data, postings at neurotech and health companies can match a field only 
 - When both quote slots are full, the card says how many visa sentences it left out ("+ 2 more visa sentences in the posting").
 - A pay line is quoted whole (the rest of the line after the pay heading, or the line under it), not as an extracted figure, so the words say what the figure is for. Cost: pay lines are longer and less uniform.
 - Prose never hides a job. A job is hidden as unpaid only when its title says "unpaid" (or 무급). An unpaid role stated only in the description is now shown, with that sentence quoted as its pay line, instead of hidden. Cost: such roles appear on the board and the reader must skip them.
+- A quotation is one sentence, so a limit in the next sentence is not quoted with its offer ("We sponsor visas. However, not for this role." shows only the first). Cost: a card can show an offer without its limit. The card says how many visa sentences it left out only when both slots are full.
+
+## Decisions made in step 2
+
+### Q29 — Which boards did step 2 accept, and which did it refuse?
+
+**Decision (2026-11-30):** one board was accepted and read: NeuroStars, the jobs tag of a neuroimaging forum, as a board (its cards read "via NeuroStars · not verified"). Every other board was refused for reading and is linked only: Hacker News, jobs.ac.uk, the six UK universities' own feeds, BRIC BioJob, SmartRecruiters, Workable, HigherEdJobs, the Society for Neuroscience job board, Nature Careers, HiBrain and JobKorea. The reasons, with the robots lines and terms sentences, are in [SOURCES.md](SOURCES.md), "Probe verdicts".
+
+The research note, [docs/research/step-2-sources.md](docs/research/step-2-sources.md), holds the verdict for the boards that were not probed (Science Careers and others: link-only, nothing read).
+
+**Reason:** the bar in Q23. Most refusals rest on terms that were not read or are unclear, and unclear terms mean link-only. jobs.ac.uk gave no feed that day. Nature's robots file blocks its job feed.
+
+**What it costs:** little breadth. The boards that fit the user's fields best by title (jobs.ac.uk, BRIC) are links.
+
+**The user's to reverse:** yes. Reading a board's terms and finding no ban is the way to promote it; SOURCES.md says what is still unknown for each.
+
+### Q30 — Why is Hacker News link-only, and what would allowing it bring?
+
+**Decision (2026-11-30):** link-only. The Y Combinator Terms of Use, which cover the site and "all subdomains", ban robots, scraping and data gathering and say any use not "specifically authorized" is prohibited. The official API's own page states no terms and no limit beyond "There is currently no rate limit." Because the terms are unclear for the API, the bar says link-only. Scraping the site's pages is rejected outright.
+
+**Why it is the user's to reverse:** it is a risk-tolerance call. The user may decide to allow reading the official API. That would bring the monthly "Who is hiring?" thread: one posting per top-level comment, from employers who write there themselves. The thread's habit, per the plan, is to write VISA in a posting's first line when that candidate is welcome. That is the most visa-explicit source the research found. The plan's Task 4 in [docs/plan-step-2.md](docs/plan-step-2.md) is what would then be built. Its first-line rule was written from the plan, and the thread's own rules text was not read in the probe, so read it before relying on it. A cold read of one thread is about 300 to 400 requests; the build would need a cache of comment ids so a daily run makes only a few.
+
+**What it costs to stay link-only:** the thread's postings.
+
+### Q31 — Why were Tasks 5 and 6 not built?
+
+**Decision (2026-11-30):**
+- Task 5 (a posting on a board and on an employer's page appears once, as direct): not built. The only board read, NeuroStars, names no employers, so there is nothing to compare. It is built when a board with employer names is added.
+- Task 6 (the UK feeds the probe approved): not built. The probe approved none. jobs.ac.uk gave no feed, and the six universities' terms were not read and their visible postings fit poorly. The plan has a note under each task.
+
+**What it costs:** the same job could appear twice if a board with employers is added without Task 5; fewer UK academic postings without Task 6.
+
+### Q32 — 사람인 and USAJOBS: what do they need?
+
+**Decision (2026-11-30):** nothing is built for either until the user has a key, because each key can be requested only by the user.
+- 사람인 (Saramin) has an official API for Korean postings. It needs a key from the open API site. Whether a personal project is approved is not known.
+- USAJOBS, the US federal jobs site, has an official API with clear terms. It needs a free key requested through a form and sent by e-mail. Most federal roles are open to US citizens only.
+
+The exact steps are in [STATUS.md](STATUS.md), "Waiting on the user". Both are optional.
+
+**What it costs:** Korean coverage stays thin (the published board had 16 Korean postings on 2026-11-30: 13 from Coupang, 2 from TwelveLabs, 1 from Sendbird) and there are no US federal research roles.
+
