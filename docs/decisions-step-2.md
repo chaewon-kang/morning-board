@@ -2,7 +2,7 @@
 
 These are the rulings made on the user's behalf during step 2 (2026-11-30), in the order they were made inside each group. Each says what was decided, why, and what it costs if it was wrong. The user may reverse any of them. Decisions about what the board should do are also in [QUESTIONS.md](../QUESTIONS.md); the evidence for each source is in [SOURCES.md](../SOURCES.md). Step 1's rulings are in [decisions-step-1.md](decisions-step-1.md).
 
-The last section lists the small defects that are still open. The whole-project review of step 2 and the next session start from it.
+The last section lists the small defects that are still open, each with the condition under which it must be fixed. The whole-project review of step 2 is in [review-step-2.md](review-step-2.md).
 
 ## Sources and the bar
 
@@ -51,38 +51,39 @@ The review and what was done about each of its findings are in [review-step-2.md
 
 ## Small findings still open
 
-Each was found in a review of one task and left open on purpose. Each was checked against the code or the records on 2026-11-30 and still holds, except where it says "not confirmed". Findings from step 1 are in [review-step-1.md](review-step-1.md). Findings that were fixed in the same round (the Task 10 fix round, the Task 7 wording fix) are not listed.
+Each was found in a task's review or in the whole-project review and left open on purpose, with the condition under which it must be fixed. Checked against the code on 2026-11-30, after the review's fix wave; the findings that wave fixed are gone from this list and are in [review-step-2.md](review-step-2.md). Findings from step 1 are in [review-step-1.md](review-step-1.md).
+
+**Before any further free-text source (so before step 3's feeds)**
+- The employer's pay field and the provider's workplace setting travel as lines inside the description ("Pay (from the employer's pay field): …", "Workplace type: …"). A Greenhouse or feed body that imitates either line is read as the employer's own field. They should be attributes of the item (`sources/ashby.py`, `sources/lever.py`, `morning_board/text.py`, `morning_board/classify.py`).
+- The daily breaker counts boards by kind, but each feed has its own host: three feeds down in a row would skip every later feed with the false reason "host unavailable". Key it by host (`morning_board/pipeline.py`).
+- Two entries with the same id in one feed: only the first is kept, silently (`sources/feed.py`).
+- A link written `HTTPS://` in capitals is refused, and a feed whose only entry has one fails (`sources/feed.py`).
+- One entry with an invalid character fails the whole feed as "not well-formed XML": safe, but one hostile entry then stops its siblings (`sources/feed.py`).
+
+**With other conditions**
+- The daily client reads an answer with no size cap; the probe has one (`morning_board/http.py`). Before a source that could send a very large answer.
+- `paid` and `sponsorship` are constants that are still required keys of an exported item (`morning_board/models.py`, `export.py`, `validate.py`). Retire them with the next schema change.
+- A location with two places in one bracket, "Hybrid (Toronto, CA; Boston, MA)", is read as the US. Needs a parsing fix, not a config entry (`morning_board/classify.py`).
+- The daily run deploys without waiting for the checks (`.github/workflows/daily.yml`): a step 1 design choice, kept.
+- A condition across a line break is not shown with its quote ("Visa sponsorship is available" then "only for senior roles." on the next line), and a table cell is quoted bare. The largest remaining way a card can mislead; an accepted limit in QUESTIONS.md Q28.
 
 **The probe (Task 1)**
 - Redirect hops are not paced; the two-second gap covers only the host asked for (`scripts/probe.py`).
-- An address written `HTTPS://` in capitals is refused (`scripts/probe.py`).
 - A space after `head=` is not read as an override, so the whole line is taken as the address (`scripts/probe.py`).
 - A second push to a probe branch during a run fails that run (`.github/workflows/probe.yml`; not confirmed again).
 - `probe.yml` holds the runner's no-reply address, so the test that looks for addresses cannot cover it (`tests/test_workflows.py`).
+- The probe cannot honour a host's own `Crawl-delay` in code; `probe/README.md` asks for one address per host per run instead.
+- An address written `HTTPS://` in capitals is refused (`scripts/probe.py`).
 
-**Boards (Tasks 2 and 3)**
-- A board of kind `hn` with a non-empty `url` is accepted (`morning_board/config.py`).
-- The meta rows assume source ids of the form `<kind>:<id>` (`morning_board/export.py`, `board_rows`).
+**Can wait**
+- The meta rows assume source ids of the form `<kind>:<id>` (`morning_board/export.py`, `board_rows`); a mismatch shows "unknown", never "ok".
 - Import order in `morning_board/config.py` is untidy (`import re` after `import yaml`).
-- A sentence in the Task 2 journal entry overstates what the change did (`JOURNAL.md`, "boards come into the model"); the sentence was not pinned down.
-- Two entries in one feed with the same id: only the first is kept, silently (`sources/feed.py`).
+- A sentence in the Task 2 journal entry overstates what the change did (`JOURNAL.md`, "boards come into the model"); a dated entry, left as written.
 - The summary line of a run says "employers" but counts boards too (`fetch.py`).
 - No test makes one feed entry raise to prove its siblings survive (`tests/sources/test_feed.py`).
 - A feed's `xml:base` can point a relative link at another host. The link is still http(s) and nothing is fetched (`sources/feed.py`).
-
-**Employers (Task 7)**
 - The "Rejected" row for FuriosaAI and KRAFTON does not say whether any of their postings were in Korea (`SOURCES.md`).
-- Faculty's `fields` list rests on a claim that is not recorded as checked; so do the `why` lines of Coupang ("mostly engineering, product and design") and Ai2 ("roles in Seattle") (`config/employers.yaml`).
-
-**Quotations, places and matching (Task 10)**
-- The word "global" in the location line becomes `remote_global` whenever the one arrangement found is remote. It happens only when the provider says Remote (or the location names remote) and the location also holds "global": `classify_remote("Global Health Center, Boston", "Workplace type: Remote.
-...")` gives `remote_global`. With no remote setting the same location gives `unknown`. Checked on 2026-11-30 (`morning_board/classify.py`, `_WORLDWIDE`).
-- A place such as "Victoria, CA", "Guelph, CA" or "Hybrid (Toronto, CA; Boston, MA)" is read as the US (`morning_board/classify.py`, `config/regions.yaml`; checked on 2026-11-30).
-- The employer's pay field is passed to the matcher in the description text as a last line starting "Pay (from the employer's pay field): ". The line also feeds keyword matching, and a Greenhouse or feed description whose own last line imitates it would be quoted as the employer's pay field. It should be a separate attribute of the item (`sources/ashby.py`, `sources/lever.py`, `morning_board/text.py`, `morning_board/classify.py`).
-- A limit stated in the next sentence is not quoted with its offer. This is inherent in quoting sentences; it is stated in QUESTIONS.md Q28.
-
-**Field tests (Task 11)**
+- Faculty's `fields` list, and the `why` lines of Coupang and Ai2, rest on claims not recorded as checked (`config/employers.yaml`; `why` is not shown on the page).
+- A pay line about something else can be quoted ("$2B valuation" under a pay heading); accepted in QUESTIONS.md Q28.
 - The live-fields test passes with zero field files (`tests/test_config.py`, `test_live_field_files_are_well_formed`).
-- The proof test's check that a reworded field lost its old word is trivially true if the field's `include` entries are all `re:` patterns (`tests/test_config.py`).
-- The proof test also fails if a live `config/` file is malformed, with an unclear message (`tests/test_config.py`).
 - "A new field shows as a button" is tested as data only, not in the page (`tests/js/logic.test.mjs`).

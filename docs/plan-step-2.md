@@ -202,6 +202,19 @@ Done as part of Task 0 (label rules hardening).
 - [x] Checks and Daily board succeeded on GitHub for the published commit `66fdcd0` (read from the public API on 2026-11-30), and the published `meta.json` shows the NeuroStars row `ok` with 17 items.
 - [x] After the records were pushed, Checks and Daily board were confirmed again: both succeeded for `9e4d62e` (public API, 2026-11-30).
 
+### Fix wave after the whole-project review
+
+The review of 2026-11-30 (`docs/review-step-2.md`) found four Important issues and a list of smaller ones. One wave fixed them.
+
+- [x] A broken character (half an emoji) in a posting no longer stops the board: text is cleaned where it enters and again when the files are written.
+- [x] The field tests read the frozen copy; only the well-formed check reads the live `fields/` folder. The reviewer's three edits leave the field tests green on a scratch copy.
+- [x] A board's posts are not quoted unless its entry says `excerpts: true`; NeuroStars says false. A card with visa sentences but no quote says how many, and "mentions visas only" keeps exactly the cards with a visa line.
+- [x] The boards the page does not read are listed in its footer with their links and reasons (`kind: link`); the `hn` kind is gone.
+- [x] An inline bullet no longer ends a quote; the sentence splitter is linear.
+- [x] The page note, "global" as a place, Victoria and Guelph, the regions file check, long feed titles and ids.
+- [x] Records-only pushes do not rebuild the board; the checks skip probe branches.
+- [x] The records: `docs/review-step-2.md`, the open findings with their conditions, the first question to the user in `STATUS.md`.
+
 ## Step 2 acceptance
 
 Checked on 2026-11-30 against the published board at `https://<owner>.github.io/<repository>/data/` and the run list of the public API.

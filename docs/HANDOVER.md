@@ -17,7 +17,7 @@ This file is for whoever picks the project up next: a new Claude session, on any
 11. [docs/decisions-step-2.md](decisions-step-2.md): the same for step 2, and the small defects still open.
 12. [docs/research/step-2-sources.md](research/step-2-sources.md): the source research for step 2.
 13. [docs/review-step-1.md](review-step-1.md): the whole-project review of step 1, what was fixed, and its minor findings that are still open.
-14. `docs/review-step-2.md`: the same for step 2. It does not exist yet; STATUS.md says when it is due.
+14. [docs/review-step-2.md](review-step-2.md): the same for step 2, with how its findings were fixed or left open.
 
 ## What the project is, in four lines
 
