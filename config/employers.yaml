@@ -335,30 +335,6 @@
   why: Nonprofit science and engineering incubator in Emeryville; has design roles.
   verified: '2026-11-30'
   verified_result: 'ok: 42 postings'
-- name: Kernel
-  type: company
-  system: link_only
-  slug: kernel
-  careers_url: https://jobs.ashbyhq.com/kernel
-  region: US
-  fields:
-  - neurotech
-  h1b_lottery_exempt: false
-  why: Board answers, but its postings describe an AI-agents software company called Kernel, not the brain-measurement company; not confirmed as this employer.
-  verified: '2026-11-30'
-  verified_result: 'link-only: board answers, identity not confirmed'
-- name: BrainCo
-  type: company
-  system: link_only
-  slug: brainco
-  careers_url: https://jobs.ashbyhq.com/brainco
-  region: US
-  fields:
-  - neurotech
-  h1b_lottery_exempt: false
-  why: Board answers, but its postings describe an AI company called Brain Co. that builds AI-first organizations, not the brain-computer interface wearables maker; not confirmed as this employer.
-  verified: '2026-11-30'
-  verified_result: 'link-only: board answers, identity not confirmed'
 - name: Cognito Therapeutics
   type: company
   system: ashby

@@ -34,6 +34,15 @@ def verified_result(health) -> str:
     return f"failed: {health.reason}"
 
 
+def write_directory(path: Path, entries: list) -> None:
+    """Write the directory with LF line endings on every platform, replacing the file in one step."""
+    text = yaml.safe_dump(entries, sort_keys=False, allow_unicode=True, width=1000)
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+    os.replace(tmp, path)
+
+
 def main(argv: list[str]) -> int:
     write = "--write" in argv
     employers = load_employers(ROOT, load_fields(ROOT))
@@ -55,10 +64,7 @@ def main(argv: list[str]) -> int:
             result = results.get((entry["system"], entry["slug"]))
             if result is not None:
                 entry["verified"], entry["verified_result"] = today, result
-        text = yaml.safe_dump(entries, sort_keys=False, allow_unicode=True, width=1000)
-        tmp = DIRECTORY.with_name(DIRECTORY.name + ".tmp")
-        tmp.write_text(text, encoding="utf-8")
-        os.replace(tmp, DIRECTORY)
+        write_directory(DIRECTORY, entries)
     return 1 if any(not r.startswith("ok") for r in results.values()) else 0
 
 
