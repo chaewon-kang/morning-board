@@ -257,32 +257,40 @@ def test_a_visa_type_reads_through_any_hyphen(rules, hyphen):
 
 
 # ------------------------------------------------------------------- pay
-# Pay is quoted from the employer's pay field or a tight pay line, never
-# inferred; "no" is kept only for a plain statement that the role is unpaid.
+# Pay is quoted from the employer's pay field or a pay line, never inferred.
+# Only a title that says "unpaid" hides a job; prose about it is quoted.
 
-@pytest.mark.parametrize("title,text,expected", [
-    ("Research Intern", "This is an unpaid internship.", "no"),
-    ("Lab Volunteer", "Volunteer position in our lab.", "no"),
-    ("Research Technician", "Pay range: $24.50 - $31.00 per hour", "unknown"),
-    ("Research Technician", "Benefits include unpaid leave of absence.", "unknown"),
-    ("Research Technician", "", "unknown"),
-    ("Assistant", "Work without compensation for the first month.", "no"),
-    ("Analyst", "The company raised $50 million in funding.", "unknown"),
-    ("Intern", "Unpaid internship, with a $500 stipend.", "unknown"),
+@pytest.mark.parametrize("title,text,paid,quote", [
+    ("Research Intern", "This is an unpaid internship.", "unknown", "This is an unpaid internship."),
+    ("Unpaid Research Intern", "", "no", ""),
+    ("Research Intern (unpaid)", "Join the lab.", "no", ""),
+    ("무급 인턴", "", "no", ""),
+    ("Lab Volunteer", "Volunteer position in our lab.", "unknown", ""),
+    ("Research Technician", "Pay range: $24.50 - $31.00 per hour", "unknown", "$24.50 - $31.00 per hour"),
+    ("Research Technician", "Benefits include unpaid leave of absence.", "unknown",
+     "Benefits include unpaid leave of absence."),
+    ("Research Technician", "", "unknown", ""),
+    ("Assistant", "Work without compensation for the first month.", "unknown", ""),
+    ("Analyst", "The company raised $50 million in funding.", "unknown", ""),
+    ("Intern", "Unpaid internship, with a $500 stipend.", "unknown", "Unpaid internship, with a $500 stipend."),
+    ("Intern", "Join us.\nThis is unpaid. Really unpaid.", "unknown", "This is unpaid."),
 ])
-def test_paid(title, text, expected):
-    assert classify_pay(title, text)[0] == expected
+def test_paid_and_the_unpaid_sentence(title, text, paid, quote):
+    assert classify_pay(title, text) == (paid, quote)
 
 
 @pytest.mark.parametrize("text,quote", [
     ("Pay range: $24.50 - $31.00 per hour", "$24.50 - $31.00 per hour"),
-    ("Salary 60,000 USD per year.", "60,000 USD per year"),
-    ("Salary range: $150,000 - 185,000 per year, depending on experience", "$150,000 - 185,000 per year"),
+    ("Salary 60,000 USD per year.", "60,000 USD per year."),
+    ("Salary range: $150,000 - 185,000 per year, depending on experience",
+     "$150,000 - 185,000 per year, depending on experience"),
     ("Base pay range:\n\n£40,000 to £48,000 annually", "£40,000 to £48,000 annually"),
     ("Hourly range: $22/hr - $26/hr", "$22/hr - $26/hr"),
     ("COMPENSATION: $120,000-$150,000 USD", "$120,000-$150,000 USD"),
+    ("Pay: $20 per hour", "$20 per hour"),
     ("Salary: competitive", ""),
     ("Pay transparency: the range for this role is $90,000 - $110,000.", ""),
+    ("Pay $40 for the background check.", ""),
     ("월급 300만원", ""),
     ("Coordinator wanted. A $50 registration fee applies.", ""),
     ("Relocation bonus of $5,000.", ""),
@@ -294,19 +302,28 @@ def test_pay_quote(text, quote):
     assert classify_pay("Analyst", text) == ("unknown", quote)
 
 
+def cut_at_a_space(quote: str, source: str) -> bool:
+    """A cut quote: at most 241 characters, ending in "…", its head a prefix of
+    the source that stops just before a space."""
+    head = quote[:-1]
+    return (quote.endswith("…") and len(quote) <= 241 and source.startswith(head)
+            and source[len(head)] == " " and not head.endswith(" "))
+
+
 def test_the_employer_s_pay_field_comes_first_and_is_quoted_verbatim():
     text = "Body\nSalary: $1 - $2 per hour\nPay (from the employer's pay field): $100K – $120K • Offers Equity"
     assert classify_pay("Analyst", text) == ("unknown", "$100K – $120K • Offers Equity")
     long = "Pay (from the employer's pay field): " + "The range is wide. " * 20
     quote = classify_pay("Analyst", long)[1]
-    assert len(quote) == 241 and quote.endswith("…")
+    assert cut_at_a_space(quote, long[len("Pay (from the employer's pay field): "):])
 
 
-def test_a_pay_quote_is_cut_to_80_characters():
-    quote = classify_pay("Analyst", "Salary: $100,000 - $120,000 per year " + "x" * 100)[1]
-    assert quote == "$100,000 - $120,000 per year"
-    cut = classify_pay("Analyst", "Salary: $" + "1" * 100)[1]
-    assert cut == "$" + "1" * 79 + "…"  # a cut figure is marked, so it never reads as a smaller one
+def test_a_long_pay_line_is_quoted_to_its_first_sentence_or_cut_at_a_space():
+    first = "Salary: $90,000 - $110,000 per year. " + "The range depends on the level and the location. " * 6
+    assert classify_pay("Analyst", first)[1] == "$90,000 - $110,000 per year."
+    long = "Salary: $90,000 - $110,000 " + "depending on the scope of the role " * 10
+    quote = classify_pay("Analyst", long)[1]
+    assert cut_at_a_space(quote, long[len("Salary: "):])
 
 
 DENIAL = "We are unable to sponsor visas for this role."
@@ -360,7 +377,7 @@ def test_item_empty_location_uses_employer_region(rules, make_item):
 def test_item_sets_remote_and_pay(rules, make_item):
     item = make_item(location_raw="Remote - Worldwide", description_text="Pay: $30 per hour.")
     out = classify_item(item, None, rules)
-    assert (out.region, out.remote, out.paid, out.pay_quote) == ("GLOBAL", "remote_global", "unknown", "$30 per hour")
+    assert (out.region, out.remote, out.paid, out.pay_quote) == ("GLOBAL", "remote_global", "unknown", "$30 per hour.")
 
 
 def test_item_returns_a_copy(rules, make_item):

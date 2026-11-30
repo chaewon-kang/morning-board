@@ -59,7 +59,7 @@ def test_visa(entry, rules):
 
 @pytest.mark.parametrize("entry", entries("pay"))
 def test_pay(entry):
-    paid, quote = classify_pay("", entry["text"])
+    paid, quote = classify_pay(entry.get("title", ""), entry["text"])
     assert (quote, paid) == (entry["pay_quote"], entry["paid"]), f"text {entry['text']!r}"
     assert_quotes_are_the_posting_s_words([quote] if quote else [], entry["text"])
 
@@ -77,3 +77,10 @@ def test_region(entry, rules):
     expected = (region, tuple(eligible))
     actual = classify_region(entry["location"], entry.get("prior"), rules)
     assert actual == expected, f"location {entry['location']!r}: expected {expected}, got {actual}"
+
+
+def test_a_cut_pay_quote_passes_through_the_substring_helper():
+    text = "Salary: $90,000 - $110,000 " + "depending on the scope of the role and the team " * 8
+    quote = classify_pay("", text)[1]
+    assert quote.endswith("…") and len(quote) <= 241
+    assert_quotes_are_the_posting_s_words([quote], text)

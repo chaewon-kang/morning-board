@@ -15,7 +15,7 @@ from pathlib import Path
 import yaml
 
 from .models import ConfigError, Employer, Item
-from .text import norm
+from .text import PAY_FIELD, norm
 
 _REGION_KEYS = ("KR", "US", "CA", "UK", "OTHER")
 _STRONG, _WEAK = "strong", "weak"
@@ -396,46 +396,30 @@ def classify_visa(text: str, rules: Rules) -> tuple[tuple[str, ...], tuple[str, 
 
 # -------------------------------------------------------------------- pay
 
-_UNPAID = re.compile(
-    r"\bunpaid (?:internship|intern|position|role|volunteer|opportunity|externship|work|placement|traineeship)"
-    r"|\bvolunteer (?:position|role|opportunity|basis)"
-    r"|\bwithout (?:any )?(?:monetary )?compensation"
-    r"|\bno (?:monetary )?compensation\b"
-    r"|\buncompensated (?:position|role|internship)"
-    r"|무급|자원봉사"
-)
-# Any currency amount, which keeps an "unpaid" statement from hiding the job
-# ("Unpaid internship, with a $500 stipend"). A figure followed by a magnitude
-# ("$50 million") is funding or revenue.
-_AMOUNT = re.compile(
-    r"(?:[$£€₩]|\b(?:usd|cad|gbp|eur|krw)\b)\s?\d[\d,.]*(?!\d|[\d,.]*\s?(?:million|billion|trillion|[mb]\b))"
-    r"|\d[\d,.]*\s?(?:usd|cad|gbp|eur|krw)\b"
-    r"|\d[\d,.]*\s?(?:만원|원)"
-)
-
-# The employer's own pay field, written by the Ashby and Lever adapters as the last line.
-PAY_FIELD = "Pay (from the employer's pay field): "
-# A tight pay line: a pay heading, then the amount on the same line or opening the next one.
+# Only the employer's own name for the role can say it is unpaid; prose never hides a job.
+_UNPAID = re.compile(r"\bunpaid\b|무급", re.IGNORECASE)
+# A pay line: a pay heading ("Pay" alone only before a colon), then a currency
+# amount opening the rest of the line or the next non-empty line.
 _PAY_HEADING = re.compile(
-    r"(?:base salary range|base salary|salary range|salary|base pay range|base pay|pay range|pay|hiring range"
-    r"|compensation range|compensation|hourly rate|hourly range)\b\s*:?\s*",
+    r"(?:base salary range|base salary|salary range|salary|base pay range|base pay|pay range|pay(?=\s*:)"
+    r"|hiring range|compensation range|compensation|hourly rate|hourly range)\b\s*:?\s*",
     re.IGNORECASE,
 )
-_NUMBER = r"\d(?:[\d,.]*\d)?(?:\s?k\b)?"
-_CODE = r"\b(?:usd|cad|gbp|eur|krw)\b"
-_ONE = rf"(?:[$£€₩]|{_CODE})\s?{_NUMBER}|{_NUMBER}\s?{_CODE}"
-_PERIOD = (r"\s*(?:(?:per|an|a)\s+|/\s?)(?:hour|hr|year|yr|annum|month|week)\b"
-           r"|\s*(?:annually|hourly|monthly|yearly|per annum)\b")
-_FIGURE = re.compile(
-    rf"(?:{_ONE})(?:{_PERIOD})?(?:\s*(?:-|–|—|to)\s*(?:{_ONE}|{_NUMBER})(?:{_PERIOD})?)?(?:\s*{_CODE})?(?:{_PERIOD})?",
-    re.IGNORECASE,
-)
+_OPENS_WITH_AMOUNT = re.compile(
+    r"(?:[$£€₩]|\b(?:usd|cad|gbp|eur|krw)\b)\s?\d|\d[\d,.]*\s?(?:usd|cad|gbp|eur|krw)\b", re.IGNORECASE)
 _BENEFIT = re.compile(
     r"\b(?:allowances?|bonus(?:es)?|budgets?|gifts?|referrals?|reimburse\w*|credits?|discounts?|stipends?|equity"
     r"|wellness|phone|internet|home office|learning|housing|commuter|childcare|parking|rent|mileage|grants?"
     r"|awards?|prizes?|tuition|fees?|subscriptions?|memberships?)\b",
     re.IGNORECASE,
 )
+
+
+def _unit(text: str) -> str:
+    """A unit quoted as it stands, or its first sentence when it is too long, cut at a space if need be."""
+    if len(text) > QUOTE_LIMIT:
+        text = _split(text)[0]
+    return _cut(text, QUOTE_LIMIT)
 
 
 def _pay_quote(text: str) -> str:
@@ -448,20 +432,18 @@ def _pay_quote(text: str) -> str:
         if not heading:
             continue
         under = line[heading.end():] or (lines[n + 1] if n + 1 < len(lines) else "")
-        figure = _FIGURE.match(under)
-        if figure and not _BENEFIT.search(line) and not _BENEFIT.search(under):
-            return _cut(figure.group(0), 80)
-    return ""
+        if _OPENS_WITH_AMOUNT.match(under) and not _BENEFIT.search(line) and not _BENEFIT.search(under):
+            return _unit(under)
+    unpaid = next((s for s in _sentences(text) if _UNPAID.search(s)), "")
+    return _unit(unpaid) if unpaid else ""
 
 
 def classify_pay(title: str, text: str) -> tuple[str, str]:
-    """(paid, pay_quote). paid is "no" only for a plain statement that the role
-    itself is unpaid and no amount anywhere; otherwise "unknown". pay_quote is
-    the employer's own pay field verbatim, else the amount of a tight pay line
-    as written, else ""."""
-    body = norm(f"{title}. {text}")
-    unpaid = _UNPAID.search(body) and not _AMOUNT.search(body)
-    return ("no" if unpaid else "unknown"), _pay_quote(text)
+    """(paid, pay_quote). paid is "no" only when the title says "unpaid" (or
+    무급); otherwise "unknown". pay_quote is the employer's own pay field, else
+    the rest of a pay line as it stands, else the first sentence saying
+    "unpaid", else ""."""
+    return ("no" if _UNPAID.search(title) else "unknown"), _pay_quote(text)
 
 
 # ------------------------------------------------------------------- item

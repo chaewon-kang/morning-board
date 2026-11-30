@@ -42,3 +42,7 @@ def html_to_text(html: str) -> str:
     if _LEFTOVER.search(text):
         text = _strip_once(text.replace("\n", "<br>"))
     return text
+
+
+# The line an adapter writes, last in the text, for the employer's own pay field.
+PAY_FIELD = "Pay (from the employer's pay field): "

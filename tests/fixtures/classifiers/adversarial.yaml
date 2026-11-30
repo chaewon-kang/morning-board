@@ -7,9 +7,10 @@
 # visa:   quoted is true when the sentence (for a multi-line entry, at least one
 #         of its lines) is quoted on the card: any sentence about visas,
 #         whatever it says. Equal-opportunity and E-Verify boilerplate is not.
-# pay:    pay_quote is the exact quotation of stated pay, or "" (only the
-#         employer's own pay field or a tight pay line is quoted); paid is
-#         "no" only for a plain statement that the role itself is unpaid.
+# pay:    pay_quote is the exact quotation, or "": the employer's own pay
+#         field, else the rest of a pay line (a pay heading with an amount
+#         opening it or the next line), else a description sentence holding
+#         "unpaid". paid is "no" only when the title (optional key) says unpaid.
 # remote: the provider's workplace setting and the location line decide;
 #         the description never does.
 # region: the place named by the location line.
@@ -228,11 +229,42 @@ pay:
   - {text: "Compensation: $500 referral award", pay_quote: "", paid: unknown}
   # The employer's own pay field, as the adapters write it.
   - {text: "Workplace type: Hybrid.\nAbout the role.\nPay (from the employer's pay field): $325K – $390K", pay_quote: "$325K – $390K", paid: unknown}
-  # The unpaid rule, unchanged.
-  - {text: "This is an unpaid internship.", pay_quote: "", paid: "no"}
-  - {text: "Volunteer position in our lab.", pay_quote: "", paid: "no"}
-  - {text: "Benefits include unpaid leave of absence.", pay_quote: "", paid: unknown}
-  - {text: "Unpaid internship, with a $500 stipend.", pay_quote: "", paid: unknown}
+  # Prose never hides a job (fix round 1): only a title with "unpaid" or "무급"
+  # gives "no"; a description sentence with either word is quoted instead.
+  - {text: "This is an unpaid internship.", pay_quote: "This is an unpaid internship.", paid: unknown}
+  - {title: "Unpaid Research Intern", text: "This is an unpaid internship.", pay_quote: "This is an unpaid internship.", paid: "no"}
+  - {title: "무급 연구 인턴", text: "", pay_quote: "", paid: "no"}
+  - {title: "Volunteer Coordinator", text: "", pay_quote: "", paid: unknown}
+  - {text: "Volunteer position in our lab.", pay_quote: "", paid: unknown}
+  - {text: "Benefits include unpaid leave of absence.", pay_quote: "Benefits include unpaid leave of absence.", paid: unknown}
+  - {text: "Unpaid internship, with a $500 stipend.", pay_quote: "Unpaid internship, with a $500 stipend.", paid: unknown}
+  - {text: "This is an unpaid internship.\nSalary: $2,000 per month", pay_quote: "$2,000 per month", paid: unknown}  # a figure quote wins
+  # The task 10 review (fix round 1): each of these hid a job, or hid it for the wrong reason.
+  - {title: "Software Engineer", text: "We do not offer unpaid internships; all interns are paid.", pay_quote: "We do not offer unpaid internships; all interns are paid.", paid: unknown}
+  - {title: "Data Scientist", text: "Our mission is to end unpaid work in the care economy.", pay_quote: "Our mission is to end unpaid work in the care economy.", paid: unknown}
+  - {title: "Nurse", text: "There is no compensation for travel time between sites. Competitive pay.", pay_quote: "", paid: unknown}
+  - {title: "Engineer", text: "No compensation history questions will be asked, per state law.", pay_quote: "", paid: unknown}
+  - {title: "Engineer", text: "Employees may take a volunteer role on our community board.", pay_quote: "", paid: unknown}
+  - {title: "Engineer", text: "Overtime is never worked without compensation.", pay_quote: "", paid: unknown}
+  - {title: "Volunteer Coordinator", text: "Lead our volunteer opportunity program. Salary is competitive.", pay_quote: "", paid: unknown}
+  - {title: "Engineer", text: "Never an unpaid intern position here: we pay all of our interns well.", pay_quote: "Never an unpaid intern position here: we pay all of our interns well.", paid: unknown}
+  - {title: "Engineer", text: "무급 휴가 제공", pay_quote: "무급 휴가 제공", paid: unknown}
+  - {title: "Engineer", text: "Up to 5 days of paid volunteer time; volunteer basis activities encouraged.", pay_quote: "", paid: unknown}
+  - {title: "Research Intern", text: "Unpaid internship. Our clinic has a $2,000,000 annual budget.", pay_quote: "Unpaid internship.", paid: unknown}
+  - {title: "Research Intern", text: "This is an unpaid internship. Lunch is provided, valued at $15 per day.", pay_quote: "This is an unpaid internship.", paid: unknown}
+  # The task 10 review (fix round 1): the pay line is quoted whole, so the words say what the figure is.
+  - {text: "Salary: €45 000 - €55 000 per year", pay_quote: "€45 000 - €55 000 per year", paid: unknown}
+  - {text: "Salary: $1.2M - $1.5M", pay_quote: "$1.2M - $1.5M", paid: unknown}
+  - {text: "Salary: ₩1 200 000 KRW per month", pay_quote: "₩1 200 000 KRW per month", paid: unknown}
+  - {text: "Pay: $50 - 60 thousand per year", pay_quote: "$50 - 60 thousand per year", paid: unknown}
+  - {text: "Pay $40 for the background check before your start date.", pay_quote: "", paid: unknown}
+  - {text: "Compensation $10,000 for relocation, paid once.", pay_quote: "$10,000 for relocation, paid once.", paid: unknown}
+  - {text: "Salary range: $120,000-$150,000 (Senior), $90,000-$110,000 (Junior)", pay_quote: "$120,000-$150,000 (Senior), $90,000-$110,000 (Junior)", paid: unknown}
+  - {text: "Compensation: $5,000 sign-on payment", pay_quote: "$5,000 sign-on payment", paid: unknown}
+  - {text: "Salary\n$3,000 relocation package", pay_quote: "$3,000 relocation package", paid: unknown}
+  - {text: "Pay range\n$500 per month toward transit", pay_quote: "$500 per month toward transit", paid: unknown}
+  - {text: "Compensation: $30 per hour overtime premium", pay_quote: "$30 per hour overtime premium", paid: unknown}
+  - {text: "Salary: £45,000 - £55,000 pro rata (0.5 FTE)", pay_quote: "£45,000 - £55,000 pro rata (0.5 FTE)", paid: unknown}
 
 remote:
   # The description never decides: each of these was once read from prose.

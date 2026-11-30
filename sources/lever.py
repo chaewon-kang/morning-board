@@ -3,10 +3,9 @@
 import json
 from datetime import datetime, timezone
 
-from morning_board.classify import PAY_FIELD
 from morning_board.http import PoliteHttp
 from morning_board.models import Employer, Item
-from morning_board.text import html_to_text
+from morning_board.text import PAY_FIELD, html_to_text
 from sources.base import SourceParseError, as_text, with_country
 
 SYSTEM = "lever"
