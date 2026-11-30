@@ -1,4 +1,15 @@
 {
+ "boards": [
+  {
+   "count": 1,
+   "id": "example-board",
+   "kind": "feed",
+   "name": "Example Jobs Board",
+   "origin": "board",
+   "reason": "",
+   "status": "ok"
+  }
+ ],
  "counts": {
   "fetched": 40,
   "matched": 14

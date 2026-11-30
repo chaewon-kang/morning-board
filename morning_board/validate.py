@@ -60,6 +60,10 @@ def _check_item(item, slugs: set[str], where: str) -> list[str]:
     eligible = item.get("eligible_regions", [])
     if not isinstance(eligible, list) or any(not isinstance(r, str) or r not in REGIONS for r in eligible):
         problems.append(f"{where}: unknown eligible_regions {eligible!r}")
+    if not isinstance(item.get("org"), str) and "org" in item:
+        problems.append(f"{where}: org must be a string (empty when the employer is not stated)")
+    if "source_name" in item and not isinstance(item["source_name"], str):
+        problems.append(f"{where}: source_name must be a string")
     matches = item.get("matches", [])
     if not isinstance(matches, list):
         problems.append(f"{where}: matches must be a list")
@@ -70,6 +74,27 @@ def _check_item(item, slugs: set[str], where: str) -> list[str]:
                 problems.append(f"{where}: match names a field not in meta.fields")
             elif not isinstance(m.get("title_hit"), bool):
                 problems.append(f"{where}: a match needs title_hit, true or false")
+    return problems
+
+
+_BOARD_STRING_KEYS = ("id", "name", "kind", "origin", "status", "reason")
+
+
+def _check_boards(boards) -> list[str]:
+    """meta.boards is optional (a board published before boards existed has none); when present it is typed."""
+    if not isinstance(boards, list):
+        return ["meta.json: boards must be a list"]
+    problems = []
+    for n, row in enumerate(boards):
+        if not isinstance(row, dict):
+            problems.append(f"meta.json: boards[{n}] is not an object")
+            continue
+        for k in _BOARD_STRING_KEYS:
+            if not isinstance(row.get(k), str):
+                problems.append(f"meta.json: boards[{n}] needs '{k}' as a string")
+        count = row.get("count")
+        if not isinstance(count, int) or isinstance(count, bool):
+            problems.append(f"meta.json: boards[{n}] needs 'count' as a whole number")
     return problems
 
 
@@ -93,6 +118,8 @@ def _validate(out_dir: Path) -> list[str]:
             slugs = {f["slug"] for f in fields if isinstance(f, dict) and isinstance(f.get("slug"), str)}
         else:
             problems.append("meta.json: fields must be a list")
+        if "boards" in meta:
+            problems += _check_boards(meta["boards"])
 
     if jobs is not None:
         items = jobs.get("items")

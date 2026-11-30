@@ -6,6 +6,8 @@ from datetime import datetime
 REGIONS = ("KR", "US", "CA", "UK", "GLOBAL", "OTHER", "UNKNOWN")
 KINDS = ("job", "opportunity", "news")
 ORIGINS = ("direct", "board")
+BOARD_KINDS = ("feed", "hn")
+BOARD_REGIONS = ("KR", "US", "CA", "UK")
 REMOTE = ("onsite", "hybrid", "remote", "remote_global", "unknown")
 YES_NO_UNKNOWN = ("yes", "no", "unknown")
 
@@ -39,6 +41,7 @@ class Item:
     paid: str = "unknown"
     h1b_lottery_exempt: bool = False
     raw_tags: tuple[str, ...] = ()
+    source_name: str = ""  # the board's name for items that came through a board
 
     def __post_init__(self):
         _check("kind", self.kind, KINDS)
@@ -79,6 +82,28 @@ class Employer:
     why: str = ""
     verified: str = ""
     verified_result: str = ""
+
+
+@dataclass(frozen=True)
+class Board:
+    """A job board or feed. Its postings are `origin` "board" unless the feed is
+    an employer's own, in which case `org` and `region` come from the declaration."""
+
+    id: str
+    name: str
+    kind: str  # feed | hn
+    url: str  # the feed address for kind "feed"; "" for "hn"
+    origin: str  # "board", or "direct" for an employer's own feed
+    org: str  # the employer's name when origin is "direct", else ""
+    region: str | None  # a region code only for an employer's own feed, else None
+    why: str = ""
+    verified: str = ""
+    verified_result: str = ""
+
+    @property
+    def slug(self) -> str:
+        """What `sources.base.check` calls the target's slug."""
+        return self.id
 
 
 @dataclass(frozen=True)

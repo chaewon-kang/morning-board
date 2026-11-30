@@ -1,0 +1,11 @@
+# Job boards and feeds: sources whose postings do not come from an employer's own page.
+# A posting from a board is always shown as "via <name> · not verified".
+# Keys of each entry:
+#   id               lower-case words joined by hyphens, unique
+#   name             shown on the page
+#   kind             feed (RSS/Atom, needs url) | hn (Hacker News "Who is hiring")
+#   url              the feed address; http(s) only; leave out for hn
+#   origin           board, or direct for an employer's own feed on its own domain
+#   org, region      only for origin: direct; org is the employer, region one of KR US CA UK
+#   why, verified, verified_result    notes on why it is here and what was checked, with the date
+[]

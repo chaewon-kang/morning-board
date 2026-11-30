@@ -5,7 +5,9 @@ from pathlib import Path
 
 import yaml
 
-from .models import REGIONS, ConfigError, Employer, Field
+import re
+
+from .models import BOARD_KINDS, BOARD_REGIONS, ORIGINS, REGIONS, Board, ConfigError, Employer, Field
 
 _FIELD_REQUIRED = {"name", "include", "exclude", "require_any", "weight", "sources"}
 _FIELD_OPTIONAL = {"employers", "feeds"}
@@ -134,3 +136,66 @@ def load_employers(root: Path, fields: list[Field]) -> list[Employer]:
         else:
             seen[key] = emp
     return list(seen.values())
+
+
+_BOARD_KEYS = {f.name for f in dc_fields(Board)}
+_BOARD_REQUIRED = ("id", "name", "kind", "origin")
+_BOARD_STRINGS = ("id", "name", "kind", "url", "origin", "org", "why", "verified", "verified_result")
+_BOARD_ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+
+
+def _parse_board(entry, where: str) -> Board:
+    if not isinstance(entry, dict):
+        raise ConfigError(f"{where}: each board must be a mapping")
+    name = entry.get("id") if isinstance(entry.get("id"), str) else "?"
+    where = f"{where}, board {name!r}"
+    unknown = set(entry) - _BOARD_KEYS
+    if unknown:
+        raise ConfigError(f"{where}: unknown key(s) {sorted(map(str, unknown))}")
+    missing = [k for k in _BOARD_REQUIRED if k not in entry]
+    if missing:
+        raise ConfigError(f"{where}: missing {missing}")
+    for k in _BOARD_STRINGS:
+        if k in entry and not isinstance(entry[k], str):
+            raise ConfigError(f"{where}: '{k}' must be a string")
+    if not _BOARD_ID.fullmatch(entry["id"]):
+        raise ConfigError(f"{where}: 'id' must be lower-case words joined by hyphens")
+    if not entry["name"].strip():
+        raise ConfigError(f"{where}: 'name' must not be empty")
+    if entry["kind"] not in BOARD_KINDS:
+        raise ConfigError(f"{where}: 'kind' must be one of {BOARD_KINDS}")
+    if entry["kind"] == "feed" and not entry.get("url", "").startswith(("http://", "https://")):
+        raise ConfigError(f"{where}: a feed needs a 'url' starting with http:// or https://")
+    if entry["origin"] not in ORIGINS:
+        raise ConfigError(f"{where}: 'origin' must be one of {ORIGINS}")
+    org, region = entry.get("org", ""), entry.get("region")
+    if entry["origin"] == "direct":
+        if not org.strip():
+            raise ConfigError(f"{where}: a direct feed needs a non-empty 'org'")
+        if region is not None and region not in BOARD_REGIONS:
+            raise ConfigError(f"{where}: 'region' must be one of {BOARD_REGIONS}")
+    else:
+        if org:
+            raise ConfigError(f"{where}: a board's 'org' must be empty; its postings name their own employers")
+        if region is not None:
+            raise ConfigError(f"{where}: a board has no 'region'; its postings name their own places")
+    return Board(**{"url": "", "org": "", "region": None, **entry})
+
+
+def load_boards(root: Path) -> list[Board]:
+    """config/boards.yaml: a list of boards; an empty file or list means none. A missing file is an error."""
+    path = Path(root, "config", "boards.yaml")
+    if not path.exists():
+        raise ConfigError(f"{path.name}: file not found")
+    data = _read_yaml(path)
+    if data is None:
+        data = []
+    if not isinstance(data, list):
+        raise ConfigError(f"{path.name}: expected a list of boards")
+    boards: list[Board] = []
+    for entry in data:
+        board = _parse_board(entry, path.name)
+        if any(b.id == board.id for b in boards):
+            raise ConfigError(f"{path.name}, board {board.id!r}: duplicate id")
+        boards.append(board)
+    return boards

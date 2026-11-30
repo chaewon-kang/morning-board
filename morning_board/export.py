@@ -7,7 +7,7 @@ endings, so the same inputs and the same `now` give identical bytes.
 import json
 from pathlib import Path
 
-from morning_board.models import Employer, Field, Item
+from morning_board.models import Board, Employer, Field, Item
 from morning_board.pipeline import SCORE_PLACES, RunReport
 
 EXPORT_REGIONS = ["KR", "US", "CA", "UK", "GLOBAL"]
@@ -37,6 +37,7 @@ def _item_dict(item: Item, report: RunReport) -> dict:
         "origin": item.origin,
         "h1b_lottery_exempt": item.h1b_lottery_exempt,
         "source_id": item.source_id,
+        "source_name": item.source_name,
         "stale": False,
         "matches": [
             {"field": m.field, "score": round(m.score, SCORE_PLACES), "why": list(m.why), "title_hit": m.title_hit}
@@ -52,7 +53,7 @@ def _exported_items(report: RunReport) -> list[dict]:
         if item.id in report.matches:
             by_id.setdefault(item.id, _item_dict(item, report))
     for old in report.carried:
-        by_id.setdefault(old["id"], old)
+        by_id.setdefault(old["id"], {"source_name": "", **old})  # a board published before source_name existed
     return [by_id[i] for i in sorted(by_id)]
 
 
@@ -66,12 +67,29 @@ def _source_status(statuses: list[str]) -> str:
     return "partial"
 
 
+def board_rows(boards: list[Board], health: dict, items: list[dict]) -> list[dict]:
+    """One row per board for meta.json. A board's source id is "<kind>:<id>"; a
+    board with no health entry is "unknown", never "ok"."""
+    rows = []
+    for b in boards:
+        source_id = f"{b.kind}:{b.id}"
+        h = health.get(source_id)
+        rows.append({
+            "id": b.id, "name": b.name, "kind": b.kind, "origin": b.origin,
+            "status": h.status if h else "unknown",
+            "count": sum(1 for i in items if i["source_id"] == source_id),
+            "reason": h.reason if h else "",
+        })
+    return rows
+
+
 def export_site(
     report: RunReport,
     employers: list[Employer],
     fields: list[Field],
     out_dir: Path,
     systems: dict | None = None,
+    boards: list[Board] | None = None,
 ) -> None:
     if systems is None:
         from sources import SYSTEMS as systems
@@ -129,5 +147,6 @@ def export_site(
         "regions": EXPORT_REGIONS,
         "sources": sources,
         "employers": employer_rows,
+        "boards": board_rows(boards or [], health, items),
         "counts": {"fetched": len(report.items), "matched": len(items), "dropped_bad_link": report.dropped_bad_link},
     })

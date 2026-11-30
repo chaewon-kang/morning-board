@@ -581,11 +581,13 @@ def classify_paid(title: str, text: str) -> str:
 
 # ------------------------------------------------------------------- item
 
-def classify_item(item: Item, employer: Employer | None, rules: Rules) -> Item:
+def classify_item(item: Item, employer: Employer | None, rules: Rules, *, prior: str | None = None) -> Item:
     """A labelled copy of `item`. The employer's region is the prior for the
-    place; its lottery-exempt flag is copied. Sponsorship and visa wording are
+    place; its lottery-exempt flag is copied. With no employer, `prior` (an
+    employer's own feed region) is the prior; with neither there is none, so
+    a posting without a place stays UNKNOWN. Sponsorship and visa wording are
     read for jobs only, and sponsorship stays unknown for Korean postings."""
-    prior = employer.region if employer else None
+    prior = employer.region if employer else prior
     region, eligible = classify_region(item.location_raw, prior, rules)
     changes = dict(
         region=region,
