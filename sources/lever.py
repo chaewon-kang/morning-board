@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from morning_board.http import PoliteHttp
 from morning_board.models import Employer, Item
 from morning_board.text import html_to_text
-from sources.base import COUNTRY_NAMES, SourceParseError, as_text
+from sources.base import SourceParseError, as_text, with_country
 
 SYSTEM = "lever"
 KIND = "job"
@@ -28,10 +28,7 @@ def _location(posting: dict, categories: dict) -> str:
     places = categories.get("allLocations")
     names = [p.strip() for p in places if isinstance(p, str) and p.strip()] if isinstance(places, list) else []
     location = "; ".join(names) if len(names) > 1 else as_text(categories.get("location")).strip()
-    country = COUNTRY_NAMES.get(as_text(posting.get("country")).strip().upper())
-    if country and country.lower() not in location.lower():
-        location += f", {country}"
-    return location
+    return with_country(location, posting.get("country"))
 
 
 def _plain(posting: dict, plain_key: str, html_key: str) -> str:

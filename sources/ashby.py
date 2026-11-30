@@ -5,7 +5,7 @@ import json
 from morning_board.http import PoliteHttp
 from morning_board.models import Employer, Item
 from morning_board.text import html_to_text
-from sources.base import COUNTRY_NAMES, SourceParseError, as_text, parse_iso_utc
+from sources.base import SourceParseError, as_text, with_country, parse_iso_utc
 
 SYSTEM = "ashby"
 KIND = "job"
@@ -14,25 +14,15 @@ METHOD = "api"
 URL = "https://api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=true"
 
 
-def _country(posting: dict) -> str:
-    address = posting.get("address")
-    postal = address.get("postalAddress") if isinstance(address, dict) else None
-    value = as_text(postal.get("addressCountry") if isinstance(postal, dict) else None).strip()
-    if len(value) == 2:
-        return COUNTRY_NAMES.get(value.upper(), "")
-    return value
-
-
 def _location(posting: dict) -> str:
     names = [as_text(posting.get("location")).strip()]
     secondary = posting.get("secondaryLocations")
     for entry in secondary if isinstance(secondary, list) else []:
         names.append(as_text(entry.get("location")).strip() if isinstance(entry, dict) else "")
-    location = "; ".join(n for n in names if n)
-    country = _country(posting)
-    if country and country.lower() not in location.lower():
-        location += f", {country}"
-    return location
+    address = posting.get("address")
+    postal = address.get("postalAddress") if isinstance(address, dict) else None
+    country = postal.get("addressCountry") if isinstance(postal, dict) else None
+    return with_country("; ".join(n for n in names if n), country)
 
 
 def _description(posting: dict, workplace: str) -> str:

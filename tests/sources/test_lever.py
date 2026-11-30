@@ -223,3 +223,7 @@ def test_fetch_requests_the_board_url(tmp_path):
     got = lever.fetch(employer, http)
     assert [str(r.url) for r in seen] == ["https://api.lever.co/v0/postings/ekohealth?mode=json"]
     assert got == items
+
+
+def test_no_location_with_country_is_the_country_alone():
+    assert one(country="US").location_raw == "United States"

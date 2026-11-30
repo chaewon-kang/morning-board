@@ -2,7 +2,7 @@ from datetime import timedelta
 
 import pytest
 
-from sources.base import COUNTRY_NAMES, as_text, parse_iso_utc
+from sources.base import COUNTRY_NAMES, as_text, parse_iso_utc, with_country
 
 
 def test_as_text_passes_strings_and_blanks_everything_else():
@@ -27,3 +27,21 @@ def test_parse_iso_utc_none_when_missing_or_unusable(value):
 
 def test_country_names_are_only_the_four_spelled_out():
     assert COUNTRY_NAMES == {"US": "United States", "CA": "Canada", "GB": "United Kingdom", "KR": "South Korea"}
+
+
+@pytest.mark.parametrize(
+    "location,country,expected",
+    [
+        ("Boston, MA", "US", "Boston, MA, United States"),
+        ("", "US", "United States"),
+        ("", "United States", "United States"),
+        ("", "FR", ""),
+        ("Paris", "FR", "Paris"),
+        ("Toronto, Canada", "CA", "Toronto, Canada"),
+        ("Seoul", "kr", "Seoul, South Korea"),
+        ("", None, ""),
+        ("Paris", "France", "Paris, France"),
+    ],
+)
+def test_with_country(location, country, expected):
+    assert with_country(location, country) == expected

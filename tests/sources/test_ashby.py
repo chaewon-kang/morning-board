@@ -248,3 +248,8 @@ def test_fetch_requests_the_board_url(tmp_path):
         "https://api.ashbyhq.com/posting-api/job-board/cognito-therapeutics?includeCompensation=true"
     ]
     assert got == items
+
+
+def test_empty_location_with_address_country_is_the_country_alone():
+    got = one(address={"postalAddress": {"addressCountry": "United States"}})
+    assert got.location_raw == "United States"

@@ -29,6 +29,21 @@ def as_text(value) -> str:
     return value if isinstance(value, str) else ""
 
 
+def with_country(location: str, country: str | None) -> str:
+    """The location text with its country named, never as a bare code.
+
+    `country` is a raw value: a two-letter code (only the codes in COUNTRY_NAMES
+    become names, any other contributes nothing) or a country name (used as is).
+    A country already named in the text is not added again; an empty location
+    with a usable country is the country name alone.
+    """
+    value = as_text(country).strip()
+    name = COUNTRY_NAMES.get(value.upper(), "") if len(value) == 2 else value
+    if not name or name.lower() in location.lower():
+        return location
+    return f"{location}, {name}" if location else name
+
+
 def parse_iso_utc(value) -> datetime | None:
     """An ISO 8601 string as a timezone-aware UTC time (naive reads as UTC); None if missing or unusable."""
     if not isinstance(value, str) or not value.strip():
