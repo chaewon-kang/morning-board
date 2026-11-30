@@ -214,6 +214,7 @@ The review of 2026-11-30 (`docs/review-step-2.md`) found four Important issues a
 - [x] The page note, "global" as a place, Victoria and Guelph, the regions file check, long feed titles and ids.
 - [x] Records-only pushes do not rebuild the board; the checks skip probe branches.
 - [x] The records: `docs/review-step-2.md`, the open findings with their conditions, the first question to the user in `STATUS.md`.
+- [x] After the re-check: a board's carried postings lose their quotes, the page note says board posts are not quoted, and two records and two link reasons now say only what was seen.
 
 ## Step 2 acceptance
 

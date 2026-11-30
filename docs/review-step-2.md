@@ -44,6 +44,7 @@ Each has its condition. They are also listed at the end of [decisions-step-2.md]
 
 - **Before any further free-text source (so before step 3's feeds):** the employer's pay field and the provider's workplace setting travel as attributes on the item, not as lines inside its text; the daily breaker counts a feed by its host, not by its kind; two entries with the same id in one feed are handled on purpose; a link written `HTTPS://` in capitals is accepted; one entry with an invalid character no longer fails its whole feed.
 - Science Careers and USAJOBS are not linked yet. Each needs its address confirmed by a probe from a GitHub runner: the first development network blocks the one, and the records never held the other.
+- A benefit word after an inline bullet no longer cancels a pay line, so `Salary: $3,000 • monthly housing allowance` is quoted whole; on a line over 240 characters the benefit word can fall outside the marked quote. Accepted as a true quotation beside the point.
 - The daily client reads an answer with no size cap. Before a source that could send a very large answer.
 - `paid` and `sponsorship` are constants that are still required keys. Retire them with the next schema change.
 - A location with two places in one bracket ("Hybrid (Toronto, CA; Boston, MA)") is read as the US. Needs a parsing fix.
@@ -74,3 +75,15 @@ Each has its condition. They are also listed at the end of [decisions-step-2.md]
 11. The last unticked box in `docs/plan.md`: waits for the first scheduled run.
 12. Files in the first machine's working folder that git ignores: the user's to remove.
 13. The first machine's global git identity: the repository's own setting overrides it, and a test guards it.
+
+## The re-check of the fix wave
+
+A second reviewer checked the fix wave (`7db9827..570a791`) and confirmed every finding addressed: the four Important ones, F1 to F11, the records, the items left for later not built, and the removal of the Science Careers link. It left five points, and the last change of step 2 dealt with each:
+
+1. A board's carried postings kept their quotes: when a board whose posts are not quoted failed, yesterday's items were carried whole. Nothing leaked on the published board, but it would have after `excerpts` was turned on and off again. *Done:* carried items of such a board lose their quotes, which are counted with the visa sentences left out (decision 24).
+2. The page note's "No line means none was found" was not true of pay on a board card. *Done:* the note says that posts from a job board are not quoted, so such a card gives only a count of visa sentences and never a pay line (decision 25).
+3. An unsourced clause about Science Careers' certificate check. *Done:* STATUS.md and the decisions file now say when and from where it was seen.
+4. Two link reasons said more than the records. *Done:* HigherEdJobs now reads "no feed asked for; terms not read", and the Society for Neuroscience board "its site gave the probe an empty answer; terms not read".
+5. After F2, a benefit word after an inline bullet no longer cancels a pay line. *Recorded, not changed:* it is listed above among the findings still open.
+
+Step 2 ends here.

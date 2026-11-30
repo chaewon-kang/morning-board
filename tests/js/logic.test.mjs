@@ -417,6 +417,8 @@ test("the page says once what a missing visa or pay line means", () => {
     + "No line means none was found, not that the employer said no. "
     + "A quote is an excerpt: “…” marks where the same line of the posting goes on, "
     + "and the text around a quote may add conditions. "
+    + "Posts that come from a job board (“via … · not verified”) are not quoted: "
+    + "such a card gives only a count of visa sentences and never a pay line, whatever the post says. "
     + "Nothing is hidden for what a posting says about visas or pay, so an unpaid role can appear here."));
 });
 
@@ -644,7 +646,7 @@ test("yesterday's board, with no source_name and no boards, reads exactly as bef
 
 test("boardLinks lists the boards the page does not read, keeping only safe addresses", () => {
   const links = [
-    { name: "HigherEdJobs", url: "https://www.higheredjobs.com/", reason: "no feed found; terms not read" },
+    { name: "HigherEdJobs", url: "https://www.higheredjobs.com/", reason: "no feed asked for; terms not read" },
     { name: "Evil", url: "javascript:alert(1)", reason: "x" },
     { name: "Relative", url: "/jobs", reason: "x" },
     { name: "", url: "https://example.org/", reason: "x" },
@@ -652,7 +654,7 @@ test("boardLinks lists the boards the page does not read, keeping only safe addr
     { name: "No reason", url: "http://example.org/" },
   ];
   assert.deepEqual(boardLinks(links), [
-    { name: "HigherEdJobs", url: "https://www.higheredjobs.com/", reason: "no feed found; terms not read" },
+    { name: "HigherEdJobs", url: "https://www.higheredjobs.com/", reason: "no feed asked for; terms not read" },
     { name: "No reason", url: "http://example.org/", reason: "" },
   ]);
   // An older meta.json has no board_links: the list is empty and nothing breaks.

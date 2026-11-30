@@ -49,6 +49,9 @@ The review and what was done about each of its findings are in [review-step-2.md
 
 23. **A push that changes only records does not rebuild the board.** The daily workflow's push trigger ignores `**/*.md` and `docs/**`; the schedule and the manual start are unchanged. *Why:* every push to `main` re-read all 56 sources, fifteen times on one day of record-keeping, against the bar's "a handful of requests a day". *Cost:* a push that changes only a Markdown file inside `public/` or `fields/` would not rebuild the board; there is none today. The Checks workflow also no longer runs on pushes to `probe/` branches, whose answers hold the addresses the stray-address test flags.
 
+24. **A board's carried postings lose their quotes too.** When a board whose posts may not be quoted fails and yesterday's postings are carried, their visa and pay quotes are dropped and the quotes they held are counted with the visa sentences left out. *Why:* entry 21 covered fresh postings only, so a board whose `excerpts` was turned on and later off would have shown its old quotes again while its feed was down. *Cost:* none known; a carried card from such a board reads like a fresh one.
+25. **The page note says that a board's posts are not quoted, instead of a new label for pay.** For a board card, "No line means none was found" was not true of pay: pay wording may be found and is deliberately not shown, and there is no count for it. The note now says that a card from a job board gives only a count of visa sentences and never a pay line, whatever the post says. *Why:* one sentence of static text, no new data key. *Cost:* the reader must connect the note to the card's "via … · not verified" badge; a board card does not say on itself that pay was left out.
+
 ## Small findings still open
 
 Each was found in a task's review or in the whole-project review and left open on purpose, with the condition under which it must be fixed. Checked against the code on 2026-11-30, after the review's fix wave; the findings that wave fixed are gone from this list and are in [review-step-2.md](review-step-2.md). Findings from step 1 are in [review-step-1.md](review-step-1.md).
@@ -67,7 +70,7 @@ Each was found in a task's review or in the whole-project review and left open o
 - The daily run deploys without waiting for the checks (`.github/workflows/daily.yml`): a step 1 design choice, kept.
 - A condition across a line break is not shown with its quote ("Visa sponsorship is available" then "only for senior roles." on the next line), and a table cell is quoted bare. The largest remaining way a card can mislead; an accepted limit in QUESTIONS.md Q28.
 
-- Science Careers and USAJOBS are not linked yet. Each needs its address confirmed by a probe from a GitHub runner: the first development network blocks the one (its certificate check fails there), and the records never held the other's jobs-site address (`config/boards.yaml`).
+- Science Careers and USAJOBS are not linked yet. Each needs its address confirmed by a probe from a GitHub runner: for Science Careers, on 2026-11-30 one plain request from the first development network to its address failed its certificate check (that network intercepts the host), so the address stayed unverified; and the records never held the other's jobs-site address (`config/boards.yaml`).
 
 **The probe (Task 1)**
 - Redirect hops are not paced; the two-second gap covers only the host asked for (`scripts/probe.py`).
@@ -87,5 +90,6 @@ Each was found in a task's review or in the whole-project review and left open o
 - The "Rejected" row for FuriosaAI and KRAFTON does not say whether any of their postings were in Korea (`SOURCES.md`).
 - Faculty's `fields` list, and the `why` lines of Coupang and Ai2, rest on claims not recorded as checked (`config/employers.yaml`; `why` is not shown on the page).
 - A pay line about something else can be quoted ("$2B valuation" under a pay heading); accepted in QUESTIONS.md Q28.
+- A benefit word after an inline bullet no longer cancels a pay line (the fix wave's F2), so `Salary: $3,000 • monthly housing allowance` is quoted whole, benefit words included, under the posting's own pay heading: an accepted true quotation beside the point. The sharper case: on a line over 240 characters the benefit word can fall outside the quote, which is then marked " …" where it is cut (`morning_board/classify.py`, `_pay_quote`).
 - The live-fields test passes with zero field files (`tests/test_config.py`, `test_live_field_files_are_well_formed`).
 - "A new field shows as a button" is tested as data only, not in the page (`tests/js/logic.test.mjs`).

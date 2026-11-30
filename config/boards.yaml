@@ -54,7 +54,7 @@
   kind: link
   url: https://www.higheredjobs.com/
   origin: board
-  reason: no feed found; terms not read
+  reason: no feed asked for; terms not read
 - id: nature-careers
   name: Nature Careers
   kind: link
@@ -66,7 +66,7 @@
   kind: link
   url: https://neurojobs.sfn.org/
   origin: board
-  reason: no feed found; terms not read
+  reason: its site gave the probe an empty answer; terms not read
 - id: saramin
   name: 사람인 (Saramin)
   kind: link
