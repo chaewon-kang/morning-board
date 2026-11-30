@@ -12,7 +12,6 @@ Work through these in order. Remove an item when it is done.
 
 1. **Confirm that a scheduled run succeeds** (21:00 UTC daily), through the public API `https://api.github.com/repos/<owner>/<repository>/actions/runs` (look for a run whose `event` is `schedule`). Then tick Task 13 Step 6 and the first acceptance item in `docs/plan.md`.
 2. **Build design step 2 (breadth).** The plan is [docs/plan-step-2.md](docs/plan-step-2.md); work through its tasks in order and tick them off there. Its first task is a small GitHub-run probe that reads robots rules and feeds from a hosted runner. The source research is in [docs/research/step-2-sources.md](docs/research/step-2-sources.md).
-3. **A second reviewer is checking the step 1 fix round** (commits `e972413` to `b7e0e19`, already published). If its findings were recorded after this line was written, they are in the journal; apply them before continuing step 2.
 
 ## Decisions
 

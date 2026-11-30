@@ -110,6 +110,9 @@ paid:
   - {text: "Annual salary of $70,000, plus a $2,000 learning budget.", expect: unknown}
   - {text: "The annual fee is $40 per month.", expect: unknown}
   - {text: "Hourly rate: $30", expect: "yes"}
+  # Found in the live run after the rule changes.
+  - {text: "Base salary for the role is commensurate with experience and can range between $150,000 - 185,000 + annual bonus opportunity.", expect: "yes"}
+  - {text: "Our estimated salary for this role is around $60,000 + bonus + equity + benefits.", expect: unknown}
 
 remote:
   - {location: "Boston, MA", text: "Our clinic is open 5 days a week.", expect: unknown}
@@ -137,6 +140,8 @@ remote:
   - {location: "Boston, MA", text: "We offer 100% remote support for clinicians.", expect: unknown}
   - {location: "Boston, MA", text: "Is this role remote? Yes, fully remote.", expect: unknown}
   - {location: "Boston, MA", text: "You'll be in person 5 days a week at our lab.", expect: onsite}
+  # Found in the live run after the rule changes.
+  - {location: "Mountain View, CA", text: "This role is onsite up to 3 days per week at our Mountain View office.", expect: unknown}
 
 region:
   - {location: "Delhi, IN", expect: [OTHER, [OTHER]]}

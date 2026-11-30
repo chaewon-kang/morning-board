@@ -34,3 +34,9 @@ A whole-project review of step 1 was made on 2026-11-30, on the code as publishe
 16. A quiet reshape is not detected: postings that all lose their description, or an employer that drops from many postings to none, show as "ok" or "empty". Left open.
 17. "Does X offer relocation and/or visa support? Yes" reads as `sponsorship: yes` (`config/visa.yaml`, `qa_questions`); the fix wave keeps this on purpose for the one real case. Left open.
 18. Greenhouse falls back to `updated_at` for the posting date (`sources/greenhouse.py`), so an edited posting would look new. Left open.
+
+## Second look at the fix round (2026-11-30)
+
+A second reviewer checked the fix round (commits `e972413` to `b7e0e19`). Most of it held. In the label rules it found one Critical and five Important problems of one kind: a rule added to keep true labels let through wording the posting does not support. The worst was an applicant's question read as an offer ("Does your current employer sponsor your visa? Yes" gave "sponsorship stated"). The others: option lists and limits on the next line not cancelling an offer; pay headings and the words "a year" or "an hour" joining benefits and prices to pay; "N days a week" and "fully remote" deciding the badge from sentences about clinics, customers or patient monitoring; a provider and a location that disagree; and "Delhi, IN", "London, CA" and "Remote - Toronto, CA" read as US places.
+
+Task 0 of `docs/plan-step-2.md` closed it: fewer and tighter ways to say yes, and a standing adversarial corpus, `tests/fixtures/classifiers/adversarial.yaml`, holding every sentence the reviewers used.

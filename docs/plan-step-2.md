@@ -48,6 +48,11 @@
 
 ---
 
+### Task 0: Label rules hardening
+
+- [x] A second review of step 1's fix round found the label rules still letting unsupported wording through (an applicant's "Does your current employer sponsor your visa? Yes" read as sponsorship stated). The ways to say yes were cut to a few tight shapes, a limit on the next sentence or line cancels an offer, and the provider and the location must agree on the remote badge.
+- [x] The standing adversarial corpus is `tests/fixtures/classifiers/adversarial.yaml`, run by `tests/test_adversarial.py`; every future change to a classifier keeps it green.
+
 ### Task 1: A probe that reads addresses from a GitHub runner
 
 **Files:**
@@ -162,8 +167,10 @@ def classify_item(item, employer, rules, *, prior: str | None = None) -> Item   
 **Files:**
 - Modify: `morning_board/classify.py`, `tests/test_classify.py`
 
-- [ ] **Step 1:** When the provider's workplace type and the location text name different arrangements (for example the location says "Remote US" and the provider says Hybrid), the remote value is `unknown`. Tests first: that case gives `unknown`; agreement between the two gives the agreed value; either one alone still decides.
-- [ ] **Step 2:** `npm test`. Commit.
+- [x] **Step 1:** When the provider's workplace type and the location text name different arrangements (for example the location says "Remote US" and the provider says Hybrid), the remote value is `unknown`. Tests first: that case gives `unknown`; agreement between the two gives the agreed value; either one alone still decides.
+- [x] **Step 2:** `npm test`. Commit.
+
+Done as part of Task 0 (label rules hardening).
 
 ### Task 9: Records and acceptance
 

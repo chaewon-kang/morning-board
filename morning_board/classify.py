@@ -364,6 +364,8 @@ def _arrangements(sentence: str) -> set[str]:
     days = _DAYS_A_WEEK.search(sentence)
     if days and _IN_OFFICE.search(sentence) and _WORK_WORD.search(sentence):
         found.add("onsite" if days.group(1) in ("5", "five") else "hybrid")
+    if days and days.group(1) not in ("5", "five"):
+        found.discard("onsite")  # "onsite up to 3 days per week" is not an on-site role
     if "remote" in found and _REMOTE_DENIED.search(sentence):
         found.discard("remote")
     return found
@@ -532,7 +534,9 @@ _BENEFIT = re.compile(
     r"|memberships?|donat\w*|offsites?|wellness|equity"
     r"|costs?|price|pricing|fees?|tuition|subscriptions?|customers?|revenue|raised|funding)\b"
 )
-_RANGE = re.compile(rf"(?:{_AMOUNT.pattern})[^\n]{{0,20}}?(?:-|–|—|to)\s*(?:{_AMOUNT.pattern})")
+# Two amounts joined by a dash or "to"; the second may drop the currency sign
+# ("$150,000 - 185,000").
+_RANGE = re.compile(rf"(?:{_AMOUNT.pattern})[^\n]{{0,20}}?(?:-|–|—|to)\s*(?:{_AMOUNT.pattern}|\d[\d,.]*\d)")
 # The one heading that is read with the line under it: a line that is only a
 # pay heading, over a line with a range or an amount with a period.
 _PAY_HEADING = re.compile(r"(?:(?:base )?salary|pay|compensation|hourly rate)(?: range)?:?|hiring range:?")
