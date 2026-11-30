@@ -29,7 +29,7 @@ MAX_BODY_BYTES = 5_000_000  # a research probe has no use for more than this of 
 MIN_INTERVAL = 2.0
 TIMEOUT = 20.0
 _OVERRIDE = re.compile(r"\s+\|\s+head=(\S*)\s*$")
-_RESULT_FILE = re.compile(r"\d\d\.json")
+_RESULT_FILE = re.compile(r"[0-9]{2}\.json")
 _CHARSET = re.compile(r"charset\s*=\s*[\"']?([\w.:-]+)", re.IGNORECASE)
 
 
@@ -62,7 +62,7 @@ def parse_target(line: str, default_head: int = HEAD_CHARS) -> tuple[str, int]:
         return line.strip(), default_head
     value = match.group(1)
     head = default_head
-    if value.isascii() and value.isdigit() and int(value) > 0:
+    if len(value) <= 7 and value.isascii() and value.isdigit() and int(value) > 0:
         head = min(int(value), MAX_HEAD_CHARS)
     return line[: match.start()].strip(), head
 

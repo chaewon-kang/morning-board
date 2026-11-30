@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from probe import MAX_TARGETS, make_client, read_targets, run_probe  # noqa: E402
+from probe import HEAD_CHARS, MAX_TARGETS, make_client, parse_target, read_targets, run_probe  # noqa: E402
 
 from morning_board.http import USER_AGENT  # noqa: E402
 
@@ -236,3 +236,23 @@ def test_json_is_utf8_lf_and_unescaped(tmp_path):
     _, out, _ = probe(tmp_path, ["https://a.example/"], text_reply("café", "text/plain; charset=utf-8"))
     raw = (out / "01.json").read_bytes()
     assert b"\r" not in raw and "café".encode() in raw
+
+
+def test_a_head_value_of_thousands_of_digits_is_ignored_and_never_raises():
+    assert parse_target("https://a.example/x | head=" + "9" * 5000) == ("https://a.example/x", HEAD_CHARS)
+    assert parse_target("https://a.example/x | head=12345678") == ("https://a.example/x", HEAD_CHARS)
+
+
+def test_a_run_with_a_huge_head_value_completes_and_records_the_address(tmp_path):
+    index, out, seen = probe(tmp_path, ["https://a.example/x | head=" + "9" * 5000, "https://b.example/y"], text_reply())
+    assert [row["status"] for row in index] == [200, 200]
+    assert index[0]["url"] == "https://a.example/x" and str(seen[0].url) == "https://a.example/x"
+
+
+def test_a_file_named_with_non_ascii_digits_survives_the_cleanup(tmp_path):
+    out = tmp_path / "out"
+    out.mkdir()
+    odd = out / "\u0660\u0667.json"
+    odd.write_text("keep", encoding="utf-8")
+    probe(tmp_path, ["https://a.example/1"], text_reply())
+    assert odd.read_text(encoding="utf-8") == "keep"
