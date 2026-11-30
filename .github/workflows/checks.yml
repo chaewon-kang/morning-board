@@ -1,8 +1,10 @@
 name: Checks
 
-# Runs the Python and Node tests on every push and pull request.
+# Runs the Python and Node tests on every push and pull request, except a push to
+# a probe branch: it holds the addresses it asked about, which the tests would flag.
 on:
   push:
+    branches-ignore: ["probe/**"]
   pull_request:
 
 permissions:

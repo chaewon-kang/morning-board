@@ -1,12 +1,14 @@
 name: Daily board
 
-# 21:00 UTC is 06:00 in Korea. A push to main also rebuilds the page.
+# 21:00 UTC is 06:00 in Korea. A push to main that changes code, config or a
+# field file also rebuilds the page; a push of records only (Markdown, docs/) does not.
 on:
   schedule:
     - cron: "0 21 * * *"
   workflow_dispatch:
   push:
     branches: [main]
+    paths-ignore: ["**/*.md", "docs/**"]
 
 permissions:
   contents: read

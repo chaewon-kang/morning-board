@@ -4,7 +4,7 @@ A new session or a new machine starts here, then reads [docs/HANDOVER.md](docs/H
 
 ## Current state
 
-Steps 1 and 2 of the design are built. The board is published by GitHub Actions at `https://<owner>.github.io/<repository>/`. It is rebuilt every day at 21:00 UTC (06:00 in Korea) and on every push to `main`.
+Steps 1 and 2 of the design are built. The board is published by GitHub Actions at `https://<owner>.github.io/<repository>/`. It is rebuilt every day at 21:00 UTC (06:00 in Korea) and on every push to `main` that changes code, config or a field file; a push that changes only records (Markdown files and `docs/`) does not rebuild it.
 
 - **Employers.** `config/employers.yaml` holds 90 employers. 55 are read directly from their own hiring pages: Greenhouse 28, Ashby 21, Lever 6. 35 are linked only: the page shows the link and nothing is fetched. Why each one is where it is: [SOURCES.md](SOURCES.md).
 - **Boards.** One board is read: NeuroStars, a forum's jobs feed (`config/boards.yaml`). Its cards read "via NeuroStars · not verified", and nothing of a post's text is quoted. Ten boards that are not read are listed on the page as links, in the footer under "Job boards this page does not read", each with the reason it is not read: Hacker News "Who is hiring?", jobs.ac.uk, BRIC BioJob, HigherEdJobs, Nature Careers, Science Careers, the Society for Neuroscience job board, 사람인, 잡코리아 and 하이브레인넷. They are `kind: link` entries in `config/boards.yaml`, and nothing is ever fetched from them. USAJOBS is not listed yet: the records hold no address for its jobs site (QUESTIONS.md Q29).
@@ -40,7 +40,7 @@ Everything here is optional. The board works without any of it.
 
 ## Decisions
 
-- `main` is the published branch. Every push to it runs the tests and rebuilds the board. (During the first build, work happened on a local branch named `step-1` and was pushed to `main`.)
+- `main` is the published branch. Every push to it runs the tests; a push that changes code, config or a field file also rebuilds the board, and a records-only push does not. (During the first build, work happened on a local branch named `step-1` and was pushed to `main`.)
 - The first upload came early, as the plan's "Order for the deadline" says, because the first development machine was temporary.
 - Rulings made while step 1 was built are in [docs/decisions-step-1.md](docs/decisions-step-1.md); those of step 2 are in [docs/decisions-step-2.md](docs/decisions-step-2.md).
 - Requests use the generic User-Agent `morning-board/0.1 (personal job board; polite)`, so no account name, address or repository link reaches any employer's server.

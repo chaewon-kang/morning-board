@@ -24,7 +24,7 @@ This file is for whoever picks the project up next: a new Claude session, on any
 - A Python pipeline (`fetch.py`, `morning_board/`, `sources/`) fetches job postings from employers' own hiring pages and from one job board, scores them against the user's fields, and writes two JSON files. It quotes a posting's own words about visas and pay; it does not judge them.
 - A plain page in `public/` reads those files.
 - GitHub Actions runs the pipeline every morning (`.github/workflows/daily.yml`) and publishes the page with GitHub Pages at `https://<owner>.github.io/<repository>/`.
-- `main` is the published branch. Every push to `main` runs the tests and rebuilds the board.
+- `main` is the published branch. Every push to `main` runs the tests. A push that changes code, config or a field file also rebuilds the board; a push that changes only records (`**/*.md` and `docs/**`) does not.
 
 ## Setting up a new machine
 
@@ -67,7 +67,7 @@ If this project uses the Superpowers plugin in your Claude Code installation, in
     `include` lists the words that make a posting match (a field with none matches nothing), `exclude` the title words that rule one out, and `require_any` is a list of word lists, of which each must have a word in the posting. A word starting with `re:` is a regular expression. Copy a file that is already there to see real ones.
   - To remove a field, delete its file. An employer in `config/employers.yaml` that still names it in its `fields:` list does no harm.
   - To reword a field, edit its lists.
-- A change saved to `main` rebuilds the board within minutes.
+- A change to a field file saved to `main` rebuilds the board within minutes.
 - A malformed file stops that day's run and the last good board stays up. The failed run names the file.
 - The tests use a frozen copy of the five first fields in `tests/fixtures/fields/`, so a correct edit to the live files never needs a test change and never turns a test red. Only one test reads the live folder, `test_live_field_files_are_well_formed` in `tests/test_config.py`: it names no field and checks only that every file loads, every pattern in it runs, and any employer a field carries is well-formed.
 

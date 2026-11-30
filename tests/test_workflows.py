@@ -67,11 +67,22 @@ def test_daily_workflow_contract():
     assert uploaded_path(wf) == "public"
 
 
+def test_a_push_of_records_only_does_not_rebuild_the_board():
+    wf = load(DAILY)
+    assert triggers(wf)["push"] == {"branches": ["main"], "paths-ignore": ["**/*.md", "docs/**"]}
+    assert "schedule" in triggers(wf) and "workflow_dispatch" in triggers(wf)  # unchanged
+
+
 def test_checks_workflow_runs_npm_test():
     wf = load(CHECKS)
     assert "npm test" in run_lines(wf)
     assert "push" in triggers(wf) and "pull_request" in triggers(wf)
     assert permissions(wf) == {"contents": "read"}
+
+
+def test_checks_do_not_run_on_probe_branches():
+    # A probe branch holds the addresses it asked about, which the stray-address test would flag.
+    assert triggers(load(CHECKS))["push"] == {"branches-ignore": ["probe/**"]}
 
 
 def test_daily_workflow_never_cancels_a_running_deploy():

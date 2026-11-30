@@ -16,8 +16,8 @@ The board is published at `https://<owner>.github.io/<repository>/`.
 
 ## How it runs
 
-- `Checks` runs the tests on every push and pull request.
-- `Daily board` fetches the postings every day at 21:00 UTC (06:00 in Korea), and on every push to `main`, then publishes `public/` to GitHub Pages. If the fetch or its validation fails, nothing is deployed and the previous page stays up.
+- `Checks` runs the tests on every push and pull request, except pushes to `probe/` branches.
+- `Daily board` fetches the postings every day at 21:00 UTC (06:00 in Korea), and on every push to `main` that changes more than records (Markdown files and `docs/`), then publishes `public/` to GitHub Pages. If the fetch or its validation fails, nothing is deployed and the previous page stays up.
 
 To run it by hand: open the Actions tab, choose "Daily board", then "Run workflow".
 The page appears at `https://<owner>.github.io/<repository>/`.
