@@ -59,4 +59,9 @@ Looked up on 2026-11-27 from each action's latest release; the workflows use the
 
 ## Known limits
 
-GitHub disables scheduled workflows in a public repository after 60 days with no repository activity; they can be enabled again from the Actions page. No keepalive is built; that decision is deferred. Source: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows
+GitHub disables scheduled workflows in a public repository after 60 days with no repository activity; they can be enabled again from the Actions page. Source: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows
+
+- A weekly workflow, `.github/workflows/keepalive.yml`, enables the daily workflow again through GitHub's API (`gh workflow enable daily.yml`, permission `actions: write` only). This is how keepalive workflows reset the 60-day pause; it has not yet been seen to work over a quiet stretch. If it does not, the page shows "This board was last updated <n> days ago. The daily run may have stopped." once the board is more than 36 hours old.
+- One daily run asks for at most 8 minutes, and stops asking a provider after 3 employers in a row fail because its host is struggling (timeout, 429 or 5xx). Employers not asked keep yesterday's postings, marked stale. The job's limit is 20 minutes.
+- A posting carried from an earlier run is dropped after 7 days, and its score decays like a fresh one's.
+- If the previous board cannot be downloaded for any reason other than a 404, the daily job stops and the published board stays as it is.

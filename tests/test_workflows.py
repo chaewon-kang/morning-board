@@ -7,6 +7,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DAILY = ".github/workflows/daily.yml"
 CHECKS = ".github/workflows/checks.yml"
+KEEPALIVE = ".github/workflows/keepalive.yml"
 
 ACTIONS = {
     "actions/checkout": "v7",
@@ -91,8 +92,33 @@ def test_daily_workflow_uploads_only_public():
     assert len(uploads) == 1 and uploaded_path(wf) == "public"
 
 
+def test_daily_job_has_room_for_a_slow_morning():
+    (job,) = load(DAILY)["jobs"].values()
+    assert job["timeout-minutes"] == 20
+
+
+def test_yesterdays_board_tells_404_from_a_failed_download():
+    (step,) = [s for s in steps(load(DAILY)) if s.get("name") == "Fetch yesterday's published board"]
+    script = step["run"]
+    assert "%{http_code}" in script and "--max-time" in script
+    assert "404)" in script and "200)" in script  # the two answers that let the run go on
+    assert "exit 1" in script  # anything else stops the job; the published board stays
+    assert "for attempt in 1 2 3" in script
+    assert "|| rm -f" not in script  # a failed download is no longer mistaken for "no board yet"
+
+
+def test_keepalive_only_reenables_the_daily_workflow():
+    wf = load(KEEPALIVE)
+    assert "schedule" in triggers(wf) and "workflow_dispatch" in triggers(wf)
+    assert permissions(wf) == {"actions": "write"}
+    assert not any("uses" in s for s in steps(wf))  # no third-party action
+    (step,) = steps(wf)
+    assert step["run"].strip() == "gh workflow enable daily.yml"
+    assert step["env"] == {"GH_TOKEN": "${{ github.token }}", "GH_REPO": "${{ github.repository }}"}
+
+
 def test_workflows_hold_no_secret_or_address():
-    for rel in (DAILY, CHECKS):
+    for rel in (DAILY, CHECKS, KEEPALIVE):
         text = (ROOT / rel).read_text(encoding="utf-8")
         assert "@" not in re.sub(r"uses: [\w./-]+@v\d+(?:\.\d+\.\d+)?", "", text), "an address or a literal secret"
         for m in re.finditer(r"SARAMIN_KEY\s*:\s*(.*)", text):

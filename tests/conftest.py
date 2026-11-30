@@ -142,3 +142,60 @@ def make_previous():
         }
 
     return factory
+
+
+class Clock:
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        return self.t
+
+
+class HostAdapter:
+    """Behaviour by the first word of the slug: down (timeout), busy (429),
+    broken (503), gone (404), otherwise one good posting. Each request costs
+    `cost` seconds on the clock."""
+
+    SYSTEM = "fake"
+    KIND = "job"
+    METHOD = "api"
+
+    def __init__(self, make_item, clock=None, cost=0.0):
+        self.make_item, self.clock, self.cost = make_item, clock, cost
+        self.requested = []
+
+    def fetch(self, employer, http):
+        from morning_board.http import HttpError
+
+        self.requested.append(employer.slug)
+        if self.clock:
+            self.clock.t += self.cost
+        url = f"https://example.org/{employer.slug}"
+        kind = employer.slug.split("-")[0]
+        if kind == "down":
+            raise HttpError(url, None, "transport error ConnectTimeout")
+        if kind in ("busy", "broken", "gone"):
+            status = {"busy": 429, "broken": 503, "gone": 404}[kind]
+            raise HttpError(url, status, f"HTTP {status}")
+        return [self.make_item(id=f"fake:{employer.slug}:1", title="Product Designer", url=url,
+                               source_id=f"fake:{employer.slug}")]
+
+
+def with_employers(board_root, *entries):
+    """entries: slug, or (slug, system)."""
+    text = ""
+    for entry in entries:
+        slug, system = entry if isinstance(entry, tuple) else (entry, "greenhouse")
+        text += (f"- {{name: {slug}, type: company, system: {system}, slug: {slug}, "
+                 f"careers_url: 'https://example.org/{slug}', region: US}}\n")
+    (board_root / "config" / "employers.yaml").write_text(text, encoding="utf-8")
+
+
+class MixedLinks(HostAdapter):
+    def fetch(self, employer, http):
+        good = super().fetch(employer, http)[0]
+        bad = [self.make_item(id=f"fake:{employer.slug}:{n}", title="Product Designer", url=url,
+                              source_id=f"fake:{employer.slug}")
+               for n, url in enumerate(["javascript:alert(1)", "//host/path", "mailto:x"], start=2)]
+        return [good, *bad]

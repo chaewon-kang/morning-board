@@ -1,6 +1,6 @@
 import json
 
-from conftest import previous_item
+from conftest import Clock, HostAdapter, MixedLinks, previous_item, with_employers
 from morning_board.pipeline import load_previous, run_daily
 
 
@@ -36,7 +36,7 @@ def test_failed_source_keeps_yesterday_marked_stale(board_root, systems, now, ma
     report = run(board_root, systems, now, make_previous(old))
     assert report.stale_ids == {"fake:bad:1"}
     assert status_of(report, "fake:bad") == "stale"
-    assert report.carried == (dict(old, stale=True),)
+    assert report.carried == (dict(old, stale=True, stale_since="2026-11-27"),)
     assert "fake:bad:1" not in {i.id for i in report.items}
 
 
@@ -141,3 +141,116 @@ def test_load_previous_never_raises(tmp_path, make_previous):
     write_pair(binary, "x", "y")
     (binary / "jobs.json").write_bytes(b"\xff\xfe\x00")
     assert load_previous(binary) is None
+
+
+# ------------------------------------------- a slow or failing host, a run budget
+
+def reasons(report):
+    return {h.source_id: (h.status, h.reason) for h in report.health}
+
+
+def test_breaker_trips_after_three_host_failures(board_root, make_item, now):
+    with_employers(board_root, "down-1", "broken-2", "busy-3", "down-4", "good-5")
+    adapter = HostAdapter(make_item)
+    report = run_daily(board_root, now, http=None, systems={"greenhouse": adapter})
+    assert adapter.requested == ["down-1", "broken-2", "busy-3"]
+    assert reasons(report)["fake:down-4"] == ("failed", "host unavailable")
+    assert reasons(report)["fake:good-5"] == ("failed", "host unavailable")
+
+
+def test_a_success_resets_the_breaker(board_root, make_item, now):
+    with_employers(board_root, "down-1", "down-2", "good-3", "down-4", "down-5")
+    adapter = HostAdapter(make_item)
+    run_daily(board_root, now, http=None, systems={"greenhouse": adapter})
+    assert adapter.requested == ["down-1", "down-2", "good-3", "down-4", "down-5"]
+
+
+def test_a_404_is_not_a_host_failure(board_root, make_item, now):
+    with_employers(board_root, "gone-1", "gone-2", "gone-3", "gone-4")
+    adapter = HostAdapter(make_item)
+    run_daily(board_root, now, http=None, systems={"greenhouse": adapter})
+    assert adapter.requested == ["gone-1", "gone-2", "gone-3", "gone-4"]
+
+
+def test_the_breaker_is_per_system(board_root, make_item, now):
+    with_employers(board_root, "down-1", "down-2", "down-3", "down-4", ("good-5", "lever"))
+    adapter = HostAdapter(make_item)
+    run_daily(board_root, now, http=None, systems={"greenhouse": adapter, "lever": adapter})
+    assert adapter.requested == ["down-1", "down-2", "down-3", "good-5"]
+
+
+def test_an_employer_skipped_by_the_breaker_keeps_yesterday(board_root, make_item, now, make_previous):
+    with_employers(board_root, "down-1", "down-2", "down-3", "down-4")
+    old = previous_item("fake:down-4:1", "fake:down-4")
+    report = run_daily(board_root, now, http=None, previous=make_previous(old),
+                       systems={"greenhouse": HostAdapter(make_item)})
+    assert reasons(report)["fake:down-4"] == ("stale", "host unavailable")
+    assert report.stale_ids == {"fake:down-4:1"}
+
+
+def test_the_run_budget_stops_requests_and_keeps_yesterday(board_root, make_item, now, make_previous):
+    with_employers(board_root, "good-1", "good-2", "good-3", "good-4")
+    clock = Clock()
+    adapter = HostAdapter(make_item, clock=clock, cost=100.0)
+    old = previous_item("fake:good-4:1", "fake:good-4")
+    report = run_daily(board_root, now, http=None, previous=make_previous(old),
+                       systems={"greenhouse": adapter}, budget_seconds=250, clock=clock)
+    assert adapter.requested == ["good-1", "good-2", "good-3"]
+    assert reasons(report)["fake:good-4"] == ("stale", "run budget used up")
+    assert report.stale_ids == {"fake:good-4:1"}
+
+
+def test_a_healthy_run_is_untouched_by_breaker_and_budget(board_root, make_item, now):
+    with_employers(board_root, "good-1", "good-2", "good-3", "good-4")
+    clock = Clock()
+    adapter = HostAdapter(make_item, clock=clock, cost=10.0)
+    report = run_daily(board_root, now, http=None, systems={"greenhouse": adapter}, clock=clock)
+    assert adapter.requested == ["good-1", "good-2", "good-3", "good-4"]
+    assert {s for s, _ in reasons(report).values()} == {"ok"}
+
+
+# --------------------------------------------------------------- bad links
+
+def test_a_posting_with_a_bad_link_is_dropped_and_counted(board_root, make_item, now):
+    with_employers(board_root, "good-1")
+    report = run_daily(board_root, now, http=None, systems={"greenhouse": MixedLinks(make_item)})
+    assert [i.id for i in report.items] == ["fake:good-1:1"]
+    assert report.dropped_bad_link == 3
+
+
+# ------------------------------------------------------ stale postings age out
+
+def test_a_carried_item_records_when_it_went_stale(board_root, systems, now, make_previous):
+    report = run(board_root, systems, now, make_previous(previous_item("fake:bad:1", "fake:bad")))
+    (item,) = report.carried
+    assert item["stale"] is True and item["stale_since"] == "2026-11-27"
+
+
+def test_stale_since_is_kept_on_later_days(board_root, systems, now, make_previous):
+    old = previous_item("fake:bad:1", "fake:bad", stale=True, stale_since="2026-11-22")
+    (item,) = run(board_root, systems, now, make_previous(old)).carried
+    assert item["stale_since"] == "2026-11-22"
+
+
+def test_a_carried_item_older_than_seven_days_is_dropped(board_root, systems, now, make_previous):
+    week = previous_item("fake:bad:1", "fake:bad", stale=True, stale_since="2026-11-20")
+    older = previous_item("fake:bad:2", "fake:bad", stale=True, stale_since="2026-11-19")
+    report = run(board_root, systems, now, make_previous(week, older))
+    assert report.stale_ids == {"fake:bad:1"}
+
+
+def test_only_expired_items_leave_the_employer_failed(board_root, systems, now, make_previous):
+    older = previous_item("fake:bad:2", "fake:bad", stale=True, stale_since="2026-11-01")
+    report = run(board_root, systems, now, make_previous(older))
+    assert status_of(report, "fake:bad") == "failed" and report.carried == ()
+
+
+def test_a_dated_carried_item_decays_like_a_fresh_one(board_root, systems, now, make_previous):
+    # The previous board is three days old: dated scores fall by 2 ** (-3 / 14).
+    dated = previous_item("fake:bad:1", "fake:bad", posted_at="2026-11-01T00:00:00+00:00")
+    undated = previous_item("fake:bad:2", "fake:bad")
+    prev = make_previous(dated, undated)
+    prev["jobs"]["generated_at"] = "2026-11-24T06:00:00+00:00"
+    report = run(board_root, systems, now, prev)
+    scores = {c["id"]: c["matches"][0]["score"] for c in report.carried}
+    assert scores == {"fake:bad:1": round(1.5 * 2 ** (-3 / 14), 3), "fake:bad:2": 1.5}

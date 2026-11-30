@@ -18,6 +18,7 @@ import {
   groupEmployers,
   employerSummary,
   sourceName,
+  staleNotice,
 } from "../../public/js/logic.js";
 
 const read = (name) =>
@@ -418,4 +419,21 @@ test("a timestamp with no offset is read as UTC", () => {
   assert.equal(kstStamp("2026-11-26T20:00", "2026-11-27T01:00:00Z"), "05:00");
   assert.equal(ageLabel("2026-11-26T20:00:00.5", "2026-11-27T01:00:00+00:00"), "today");
   assert.equal(ageLabel("2026-11-26T14:00:00", "2026-11-26T15:30:00"), "1d");
+});
+
+// ---------------------------------------------------------------- old board
+
+test("staleNotice says nothing until the board is more than 36 hours old", () => {
+  const made = "2026-11-27T06:00:00+00:00";
+  assert.equal(staleNotice(made, "2026-11-28T17:00:00+00:00"), ""); // 35 hours
+  assert.equal(staleNotice(made, "2026-11-28T19:00:00+00:00"),
+    "This board was last updated 1 day ago. The daily run may have stopped."); // 37 hours
+  assert.equal(staleNotice(made, "2026-12-02T06:00:00+00:00"),
+    "This board was last updated 5 days ago. The daily run may have stopped.");
+});
+
+test("staleNotice is silent when either time cannot be read", () => {
+  assert.equal(staleNotice(undefined, "2026-11-28T19:00:00+00:00"), "");
+  assert.equal(staleNotice("soon", "2026-11-28T19:00:00+00:00"), "");
+  assert.equal(staleNotice("2026-11-27T06:00:00+00:00", "nope"), "");
 });

@@ -6,16 +6,24 @@ The only state carried between runs is the previously published JSON.
 """
 
 import json
+import time
+from collections.abc import Callable
 from dataclasses import dataclass, replace
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 from morning_board.classify import classify_item, load_rules
 from morning_board.config import load_employers, load_fields
 from morning_board.http import PoliteHttp
-from morning_board.matching import match_all
+from morning_board.matching import HALF_LIFE_DAYS, match_all
 from morning_board.models import Item, Match, SourceHealth
+from morning_board.validate import is_web_url
 from sources.base import check
+
+BREAKER_FAILURES = 3  # employers of one system in a row whose host failed
+RUN_BUDGET_SECONDS = 8 * 60  # the job's limit is 20 minutes; this leaves room to publish
+STALE_DAYS = 7  # a carried posting stale for longer is dropped: the seven-day grace of QUESTIONS.md Q12
+SCORE_PLACES = 3  # decimal places of an exported score
 
 
 @dataclass(frozen=True)
@@ -27,6 +35,7 @@ class RunReport:
     first_seen: dict[str, str]
     stale_ids: frozenset[str]
     carried: tuple[dict, ...]  # yesterday's exported items of failed employers, stale: true
+    dropped_bad_link: int = 0  # postings whose link was not http(s), left out
 
 
 def _read_json(path: Path):
@@ -54,11 +63,35 @@ def load_previous(directory: Path) -> dict | None:
         return None
 
 
-def _carry(old: dict, slugs: set[str]) -> dict | None:
-    """Yesterday's exported item, stale, keeping only matches to fields that still exist."""
+def _carry(old: dict, slugs: set[str], today: date, decay: float) -> dict | None:
+    """Yesterday's exported item, stale since the day it was first carried,
+    keeping only matches to fields that still exist. A dated item's scores
+    decay as a fresh one's would; one stale for more than STALE_DAYS is dropped."""
+    since = old.get("stale_since") if old.get("stale") is True else None
+    try:
+        since_day = date.fromisoformat(since) if isinstance(since, str) else today
+    except ValueError:
+        since_day = today
+    if (today - since_day).days > STALE_DAYS:
+        return None
+    factor = decay if old.get("posted_at") else 1.0
     matches = old.get("matches")
-    kept = [m for m in matches if isinstance(m, dict) and m.get("field") in slugs] if isinstance(matches, list) else []
-    return dict(old, stale=True, matches=kept) if kept else None
+    kept = [
+        dict(m, score=round(m["score"] * factor, SCORE_PLACES)) if isinstance(m.get("score"), (int, float)) else m
+        for m in (matches if isinstance(matches, list) else [])
+        if isinstance(m, dict) and m.get("field") in slugs
+    ]
+    return dict(old, stale=True, stale_since=since_day.isoformat(), matches=kept) if kept else None
+
+
+def _decay_since(previous: dict | None, now: datetime) -> float:
+    """2 ** (-days / HALF_LIFE_DAYS) for the days since the previous board was made; 1 if unknown."""
+    try:
+        then = datetime.fromisoformat(previous["jobs"]["generated_at"])
+        days = max((now - then).total_seconds() / 86400, 0.0)
+    except (TypeError, KeyError, ValueError):
+        return 1.0
+    return 2 ** (-days / HALF_LIFE_DAYS)
 
 
 def run_daily(
@@ -68,15 +101,26 @@ def run_daily(
     previous: dict | None = None,
     systems: dict | None = None,
     only: str | None = None,
+    budget_seconds: float = RUN_BUDGET_SECONDS,
+    clock: Callable[[], float] = time.monotonic,
 ) -> RunReport:
     """`only` limits the run to one employer, given as its source id or `system:slug`.
-    A limited run is for probing; its report is never exported."""
+    A limited run is for probing; its report is never exported.
+
+    A slow host must not use up the job's time limit: after BREAKER_FAILURES
+    employers of one system in a row fail because the host is struggling, the
+    rest of that system is not asked today, and once `budget_seconds` of
+    `clock` have passed no further employer is asked. Each employer not asked
+    is failed and keeps yesterday's postings like any other failure."""
     if systems is None:
         from sources import SYSTEMS as systems
     root = Path(root)
     fields = load_fields(root)
     employers = load_employers(root, fields)
     rules = load_rules(root)
+    started = clock()
+    troubles: dict[str, int] = {}  # system -> employers in a row whose host failed
+    decay = _decay_since(previous, now)
 
     old_items = previous["jobs"]["items"] if previous else []
     old_by_source: dict[str, list[dict]] = {}
@@ -92,6 +136,7 @@ def run_daily(
     seen: set[str] = set()
     health: list[SourceHealth] = []
     carried: list[dict] = []
+    dropped_bad_link = 0
 
     for employer in employers:
         module = systems.get(employer.system)
@@ -100,7 +145,13 @@ def run_daily(
         source_id = f"{module.SYSTEM}:{employer.slug}"
         if only is not None and only not in (source_id, f"{employer.system}:{employer.slug}"):
             continue
-        fetched, status = check(module, employer, http, now)
+        if troubles.get(employer.system, 0) >= BREAKER_FAILURES:
+            fetched, status = [], SourceHealth(source_id, "failed", 0, now, "host unavailable")
+        elif clock() - started >= budget_seconds:
+            fetched, status = [], SourceHealth(source_id, "failed", 0, now, "run budget used up")
+        else:
+            fetched, status = check(module, employer, http, now)
+            troubles[employer.system] = troubles.get(employer.system, 0) + 1 if status.host_trouble else 0
         labelled: list[Item] = []
         if status.status != "failed":
             try:
@@ -109,13 +160,16 @@ def run_daily(
                 reason = f"unexpected {type(exc).__name__} in classification"
                 status = replace(status, status="failed", count=0, reason=reason)
         if status.status == "failed":
-            yesterday = [c for old in old_by_source.get(source_id, []) if (c := _carry(old, slugs))]
+            yesterday = [c for old in old_by_source.get(source_id, [])
+                         if (c := _carry(old, slugs, now.date(), decay))]
             if yesterday:
                 carried += yesterday
                 status = replace(status, status="stale", count=len(yesterday))
         health.append(status)
         for item in labelled:
-            if item.id not in seen:
+            if not is_web_url(item.url):  # one bad link must not block the whole board
+                dropped_bad_link += 1
+            elif item.id not in seen:
                 seen.add(item.id)
                 items.append(item)
 
@@ -127,4 +181,5 @@ def run_daily(
         first_seen={i.id: old_first_seen.get(i.id, today) for i in items},
         stale_ids=frozenset(c["id"] for c in carried),
         carried=tuple(carried),
+        dropped_bad_link=dropped_bad_link,
     )

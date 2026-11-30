@@ -2,7 +2,7 @@ import json
 import os
 
 import fetch
-from conftest import previous_item
+from conftest import MixedLinks, previous_item, with_employers
 from morning_board.config import load_employers, load_fields
 from morning_board.export import export_site
 from morning_board.pipeline import run_daily
@@ -75,7 +75,7 @@ def test_meta_file_shape(board_root, systems, now, tmp_path, make_previous):
     meta = read(tmp_path, "meta.json")
     assert meta["schema"] == 1 and meta["regions"] == ["KR", "US", "CA", "UK", "GLOBAL"]
     assert meta["fields"] == [{"slug": "design", "name": "Design"}]
-    assert meta["counts"] == {"fetched": 2, "matched": 3}
+    assert meta["counts"] == {"fetched": 2, "matched": 3, "dropped_bad_link": 0}
     employers = {e["name"]: e for e in meta["employers"]}
     assert {n: e["status"] for n, e in employers.items()} == {
         "Example Good Lab": "ok",
@@ -196,6 +196,20 @@ def test_validate_never_raises_on_odd_files(tmp_path):
     assert validate_export(d)
 
 
+def test_validate_checks_stale_since(tmp_path):
+    fresh = previous_item("x:y:1", "x:y")
+    stale = previous_item("x:y:2", "x:y", stale=True, stale_since="2026-11-25")
+    assert validate_export(write_export(tmp_path / "ok", items=[fresh, stale])) == []
+    cases = {
+        "missing": ([dict(stale, stale_since=None)], "stale_since"),
+        "absent": ([{k: v for k, v in stale.items() if k != "stale_since"}], "stale_since"),
+        "not-a-date": ([dict(stale, stale_since="last week")], "stale_since"),
+        "on-a-fresh-item": ([dict(fresh, stale_since="2026-11-25")], "stale_since"),
+    }
+    for name, (items, text) in cases.items():
+        assert text in problems_for(tmp_path, name, items), name
+
+
 def test_validate_accepts_every_known_region_code(tmp_path):
     items = [
         previous_item(f"x:y:{n}", "x:y", region=r)
@@ -261,6 +275,25 @@ def test_all_sources_failing_with_a_previous_export_is_an_all_stale_board(
     assert run_cli(board_root, systems, now, out) == 0
     assert [i["stale"] for i in read(out, "jobs.json")["items"]] == [True]
     assert read(out, "meta.json")["sources"][0]["status"] == "failed"
+
+
+def test_one_bad_link_does_not_block_the_board(board_root, make_item, now, tmp_path, capsys):
+    with_employers(board_root, "good-1")
+    out = tmp_path / "data"
+    assert fetch.main(["--out", str(out)], root=board_root, http=None, now=now,
+                      systems={"greenhouse": MixedLinks(make_item)}) == 0
+    assert validate_export(out) == []
+    assert [i["id"] for i in read(out, "jobs.json")["items"]] == ["fake:good-1:1"]
+    assert read(out, "meta.json")["counts"]["dropped_bad_link"] == 3
+    assert "dropped for a bad link: 3" in capsys.readouterr().out
+
+
+def test_a_carried_item_is_exported_with_its_stale_date(board_root, systems, now, tmp_path, make_previous):
+    exported(board_root, systems, now, tmp_path, make_previous(previous_item("fake:bad:1", "fake:bad")))
+    by_id = {i["id"]: i for i in read(tmp_path, "jobs.json")["items"]}
+    assert by_id["fake:bad:1"]["stale_since"] == "2026-11-27"
+    assert "stale_since" not in by_id["fake:good:1"]
+    assert validate_export(tmp_path) == []
 
 
 # ---------------------------------------------------------------- probe

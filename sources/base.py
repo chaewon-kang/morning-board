@@ -57,6 +57,13 @@ def parse_iso_utc(value) -> datetime | None:
     return moment.astimezone(timezone.utc)
 
 
+def _host_trouble(exc: HttpError) -> bool:
+    """A timeout or transport error, a 429 or a 5xx: the host is struggling, not the list."""
+    if exc.status is None:
+        return exc.reason.startswith("transport error")
+    return exc.status == 429 or exc.status >= 500
+
+
 def _short(text: str) -> str:
     return _URL.sub(lambda m: redact(m.group()), text)[:_REASON_LIMIT]
 
@@ -65,13 +72,13 @@ def check(module, employer: Employer, http: PoliteHttp, now: datetime) -> tuple[
     """Fetch one employer through one adapter; never raise, always say how it went."""
     source_id = f"{module.SYSTEM}:{employer.slug}"
 
-    def health(status: str, count: int, reason: str = "") -> SourceHealth:
-        return SourceHealth(source_id, status, count, now, reason)
+    def health(status: str, count: int, reason: str = "", host_trouble: bool = False) -> SourceHealth:
+        return SourceHealth(source_id, status, count, now, reason, host_trouble)
 
     try:
         items = module.fetch(employer, http)
     except HttpError as exc:
-        return [], health("failed", 0, _short(exc.reason))
+        return [], health("failed", 0, _short(exc.reason), host_trouble=_host_trouble(exc))
     except SourceParseError as exc:
         return [], health("failed", 0, _short(str(exc)))
     except Exception as exc:  # one broken adapter must not stop a daily run

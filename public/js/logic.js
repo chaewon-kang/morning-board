@@ -133,6 +133,16 @@ export function ageLabel(iso, nowIso) {
   return `${Math.floor(days / 7)}w`;
 }
 
+const OLD_BOARD_MS = 36 * 3600000;
+
+// One plain line when the board itself is old: the morning run has not published for a while.
+export function staleNotice(generatedIso, nowIso) {
+  const made = toMs(generatedIso), now = toMs(nowIso);
+  if (Number.isNaN(made) || Number.isNaN(now) || now - made <= OLD_BOARD_MS) return "";
+  const days = Math.max(1, Math.floor((now - made) / DAY_MS));
+  return `This board was last updated ${days} ${days === 1 ? "day" : "days"} ago. The daily run may have stopped.`;
+}
+
 // "15:04" in Seoul time; "26 Nov 15:04" when that is not today in Seoul.
 export function kstStamp(iso, nowIso) {
   const ms = toMs(iso);

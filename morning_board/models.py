@@ -96,3 +96,4 @@ class SourceHealth:
     count: int
     checked_at: datetime
     reason: str = ""
+    host_trouble: bool = False  # failed by timeout, transport error, 429 or 5xx: the host, not the posting list

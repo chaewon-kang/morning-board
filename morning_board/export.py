@@ -8,10 +8,9 @@ import json
 from pathlib import Path
 
 from morning_board.models import Employer, Field, Item
-from morning_board.pipeline import RunReport
+from morning_board.pipeline import SCORE_PLACES, RunReport
 
 EXPORT_REGIONS = ["KR", "US", "CA", "UK", "GLOBAL"]
-SCORE_PLACES = 3
 
 
 def _dump(path: Path, obj: dict) -> None:
@@ -130,5 +129,5 @@ def export_site(
         "regions": EXPORT_REGIONS,
         "sources": sources,
         "employers": employer_rows,
-        "counts": {"fetched": len(report.items), "matched": len(items)},
+        "counts": {"fetched": len(report.items), "matched": len(items), "dropped_bad_link": report.dropped_bad_link},
     })

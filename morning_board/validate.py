@@ -1,6 +1,7 @@
 """Check an exported board before it is allowed to replace the published one."""
 
 import json
+import re
 from pathlib import Path
 
 from morning_board.models import REGIONS
@@ -10,6 +11,12 @@ ITEM_KEYS = (
     "region", "eligible_regions", "remote", "sponsorship", "visa_mentions", "paid",
     "origin", "h1b_lottery_exempt", "source_id", "stale", "matches",
 )
+_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def is_web_url(url) -> bool:
+    """The only links the board publishes: http:// or https://."""
+    return isinstance(url, str) and url.startswith(("http://", "https://"))
 
 
 def _load(directory: Path, name: str, problems: list[str]):
@@ -40,9 +47,14 @@ def _check_item(item, slugs: set[str], where: str) -> list[str]:
     problems = [f"{where}: missing '{k}'" for k in ITEM_KEYS if k not in item]
     if not isinstance(item.get("id"), str):
         problems.append(f"{where}: id must be a string")
-    url = item.get("url")
-    if not (isinstance(url, str) and url.startswith(("http://", "https://"))):
+    if not is_web_url(item.get("url")):
         problems.append(f"{where}: url must start with http:// or https://")
+    since = item.get("stale_since")
+    if item.get("stale") is True:
+        if not (isinstance(since, str) and _DATE.fullmatch(since)):
+            problems.append(f"{where}: a stale item needs stale_since as YYYY-MM-DD")
+    elif "stale_since" in item:
+        problems.append(f"{where}: stale_since on an item that is not stale")
     if not isinstance(item.get("region"), str) or item["region"] not in REGIONS:
         problems.append(f"{where}: unknown region {item.get('region')!r}")
     eligible = item.get("eligible_regions", [])

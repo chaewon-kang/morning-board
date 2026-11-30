@@ -2,7 +2,7 @@
 // Every piece of fetched text goes in with textContent; links only through safeUrl.
 import {
   selectCards, rankCards, hiddenCount, ageLabel, safeUrl, loadPrefs, savePrefs,
-  badges, regionTag, kstStamp, sourceState, sourceName, groupEmployers, employerSummary,
+  badges, regionTag, kstStamp, sourceState, sourceName, groupEmployers, employerSummary, staleNotice,
 } from "./logic.js";
 
 const THEME_KEY = "morning-board:theme"; // also read by theme.js before first paint
@@ -281,6 +281,9 @@ async function start() {
 
   const stamp = kstStamp(meta.generated_at, state.now);
   $("updated").textContent = stamp ? `· updated ${stamp} KST` : "";
+  const old = staleNotice(meta.generated_at, state.now);
+  $("old-board").textContent = old;
+  $("old-board").hidden = !old;
 
   buildFieldChips();
   wireStaticControls();

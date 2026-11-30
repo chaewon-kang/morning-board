@@ -21,7 +21,9 @@ concurrency:
 jobs:
   board:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # fetch.py stops asking after 8 minutes and gives up on a host that keeps
+    # failing, so a slow morning still ends in a published, honest board.
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -33,13 +35,25 @@ jobs:
       - run: uv sync --frozen --no-dev
 
       - name: Fetch yesterday's published board
-        # Failure is tolerated: on the first run, or before Pages is on,
-        # there is no published board yet, and fetch.py starts from nothing.
+        # A 404 means there is no published board yet (the first run, or
+        # before Pages is on), and fetch.py starts from nothing. Any other
+        # answer, after three tries a few seconds apart, stops the job: the
+        # published board stays as it is, and no first-seen date or stale
+        # posting is lost to a passing network error.
         run: |
           mkdir -p prev
           site="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
           for f in jobs.json meta.json; do
-            curl -fsSL "$site/data/$f" -o "prev/$f" || rm -f "prev/$f"
+            for attempt in 1 2 3; do
+              code=$(curl -sSL --max-time 30 -o "prev/$f" -w "%{http_code}" "$site/data/$f") || code="000"
+              if [ "$code" = "200" ] || [ "$code" = "404" ]; then break; fi
+              sleep 5
+            done
+            case "$code" in
+              200) ;;
+              404) rm -f "prev/$f"; echo "No published $f yet: starting from nothing." ;;
+              *) echo "::error::Could not read the published $f (HTTP $code); the board is left as it is."; exit 1 ;;
+            esac
           done
 
       - name: Fetch today's board

@@ -34,7 +34,8 @@ def _resolve(root: Path, value: str) -> Path:
 def _summary(report, matched: int) -> str:
     statuses = Counter(h.status for h in report.health)
     parts = ", ".join(f"{n} {s}" for s, n in sorted(statuses.items())) or "none"
-    return f"employers: {parts}\nitems fetched: {len(report.items)}\nitems matched: {matched}"
+    return (f"employers: {parts}\nitems fetched: {len(report.items)}\nitems matched: {matched}\n"
+            f"dropped for a bad link: {report.dropped_bad_link}")
 
 
 def _probe(only: str, root: Path, http, now: datetime, systems: dict) -> int:

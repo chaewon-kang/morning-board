@@ -22,4 +22,4 @@ The board is published at `https://<owner>.github.io/<repository>/`.
 To run it by hand: open the Actions tab, choose "Daily board", then "Run workflow".
 The page appears at `https://<owner>.github.io/<repository>/`.
 
-GitHub switches scheduled workflows off in a public repository after 60 days with no repository activity. If the daily run stops, open the Actions tab and enable the workflow again. See https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows
+GitHub switches scheduled workflows off in a public repository after 60 days with no repository activity. `Keep the schedule awake` runs once a week and enables `Daily board` again through GitHub's API, which is meant to keep that from happening. If the daily run stops anyway, the page says how many days old the board is; open the Actions tab and enable the workflow again. See https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows

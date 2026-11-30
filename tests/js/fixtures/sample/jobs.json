@@ -217,6 +217,7 @@
    "source_id": "greenhouse:example-cell-atlas",
    "sponsorship": "unknown",
    "stale": true,
+   "stale_since": "2026-11-26",
    "title": "Computational Biologist",
    "url": "https://example.org/jobs/7",
    "visa_mentions": []
