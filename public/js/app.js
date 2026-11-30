@@ -2,7 +2,7 @@
 // Every piece of fetched text goes in with textContent; links only through safeUrl.
 import {
   selectCards, rankCards, hiddenCount, descriptionOnlyCount, ageLabel, safeUrl, loadPrefs, savePrefs,
-  badges, regionTag, kstStamp, sourceState, sourceName, groupEmployers, employerSummary, staleNotice,
+  badges, regionTag, kstStamp, sourceState, sourceName, boardRows, employerLabel, groupEmployers, employerSummary, staleNotice,
 } from "./logic.js";
 
 const THEME_KEY = "morning-board:theme"; // also read by theme.js before first paint
@@ -143,7 +143,7 @@ function cardNode(card) {
   const title = el("h3", { className: "card-title" }, link(text(card.title), card.url));
 
   const where = el("p", { className: "card-where" },
-    text(card.org) ? el("span", { className: "card-org" }, text(card.org)) : null,
+    el("span", { className: text(card.org) ? "card-org" : "card-org card-org-missing" }, employerLabel(card)),
     text(card.location_raw) ? el("span", { className: "card-place" }, text(card.location_raw)) : null,
     el("span", { className: "region-tag" }, regionTag(card)),
   );
@@ -230,6 +230,16 @@ function renderSources(meta) {
   }
 }
 
+function renderBoards(meta) {
+  for (const row of boardRows(meta.boards)) {
+    $("sources").append(el("li", { className: "source" },
+      el("span", { className: `marker marker-${row.level}`, "aria-hidden": "true" }, row.level === "off" ? "○" : "●"),
+      el("span", { className: "source-name" }, row.name),
+      el("span", { className: `source-state state-${row.level}` }, row.text),
+    ));
+  }
+}
+
 function renderEmployers(meta) {
   const groups = groupEmployers(meta.employers);
   const entry = (e) => el("li", {},
@@ -294,6 +304,7 @@ async function start() {
   wireStaticControls();
   render();
   renderSources(meta);
+  renderBoards(meta);
   renderEmployers(meta);
 }
 

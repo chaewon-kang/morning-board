@@ -182,6 +182,7 @@ button {
 .card-where { font-size: 0.95rem; }
 .card-place { color: var(--muted); }
 .card-where > * + *::before { content: "·"; margin: 0 0.45em; color: var(--muted); }
+.card-org-missing { color: var(--muted); font-style: italic; }
 
 .region-tag {
   color: var(--muted);

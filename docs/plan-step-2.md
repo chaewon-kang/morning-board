@@ -99,8 +99,8 @@ def classify_item(item, employer, rules, *, prior: str | None = None) -> Item   
 - Exported items gain `source_name` (empty for employer postings). `meta.json` gains `boards: [{id, name, kind, origin, status, count, reason}]`.
 - The page: a board item's origin badge reads `via <source_name> · not verified`; an item whose `org` is empty shows `employer not stated`; the Sources footer lists each board after the hiring systems.
 
-- [ ] **Step 1:** Write failing tests: a valid `boards.yaml` loads; `origin: direct` without `org`, or `origin: board` with a `region`, raises `ConfigError`; an item from a board with no location and no employer is `UNKNOWN` (no prior is borrowed from a board whose `region` is `None`); export carries `source_name` and the `boards` rows; `validate_export` accepts a board from before this change. JavaScript: the badge text for a board item; `employer not stated`; yesterday's board without `source_name` still renders.
-- [ ] **Step 2:** Run. Expected: FAIL. Implement. `config/boards.yaml` starts as an empty list. Run. Expected: PASS. `npm test`. Commit.
+- [x] **Step 1:** Write failing tests: a valid `boards.yaml` loads; `origin: direct` without `org`, or `origin: board` with a `region`, raises `ConfigError`; an item from a board with no location and no employer is `UNKNOWN` (no prior is borrowed from a board whose `region` is `None`); export carries `source_name` and the `boards` rows; `validate_export` accepts a board from before this change. JavaScript: the badge text for a board item; `employer not stated`; yesterday's board without `source_name` still renders.
+- [x] **Step 2:** Run. Expected: FAIL. Implement. `config/boards.yaml` starts as an empty list. Run. Expected: PASS. `npm test`. Commit.
 
 ### Task 3: A feed adapter, first real board: NeuroStars
 

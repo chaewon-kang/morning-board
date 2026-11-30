@@ -20,12 +20,19 @@ import {
   sourceName,
   staleNotice,
   descriptionOnlyCount,
+  originBadge,
+  employerLabel,
+  boardRows,
 } from "../../public/js/logic.js";
 
 const read = (name) =>
   JSON.parse(readFileSync(new URL(`./fixtures/sample/${name}`, import.meta.url), "utf8"));
 const meta = read("meta.json");
-const items = read("jobs.json").items;
+const allItems = read("jobs.json").items;
+// The board posting lives in the sample too, but the older tests count the employer postings only.
+const BOARD_ID = "feed:example-board:1";
+const items = allItems.filter((i) => i.id !== BOARD_ID);
+const boardItem = allItems.find((i) => i.id === BOARD_ID);
 const ALL_FIELDS = meta.fields.map((f) => f.slug);
 
 const prefs = (over = {}) => ({ ...DEFAULT_PREFS, fields: ALL_FIELDS, ...over });
@@ -492,4 +499,68 @@ test("titleOnly is remembered, and defaults to on", () => {
   assert.equal(loadPrefs(storage, meta).titleOnly, true);
   savePrefs(storage, prefs({ titleOnly: false }));
   assert.equal(loadPrefs(storage, meta).titleOnly, false);
+});
+
+// ---------------------------------------------------------------- boards
+
+test("the origin badge never lets a board posting read as direct, or the reverse", () => {
+  assert.equal(originBadge({ origin: "direct", source_name: "" }), "direct from employer");
+  assert.equal(originBadge({ origin: "board", source_name: "NeuroStars" }), "via NeuroStars · not verified");
+  assert.equal(originBadge({ origin: "board", source_name: "" }), "via job board · not verified");
+  assert.equal(originBadge({ origin: "board" }), "via job board · not verified");
+  // A board's name on a direct item changes nothing; an unknown origin gets no badge at all.
+  assert.equal(originBadge({ origin: "direct", source_name: "NeuroStars" }), "direct from employer");
+  assert.equal(originBadge({ origin: "elsewhere", source_name: "X" }), "");
+  assert.equal(originBadge({ origin: "board", source_name: 7 }), "via job board · not verified");
+});
+
+test("a board item's badges start with 'via <board> · not verified'", () => {
+  assert.equal(boardItem.origin, "board");
+  assert.deepEqual(badges(boardItem).map((b) => b.text), [
+    "via Example Jobs Board · not verified", "pay not stated", "visa not stated",
+  ]);
+});
+
+test("a posting with no employer says so, and is still a card", () => {
+  assert.equal(employerLabel(boardItem), "employer not stated");
+  assert.equal(employerLabel({ org: "" }), "employer not stated");
+  assert.equal(employerLabel({}), "employer not stated");
+  assert.equal(employerLabel({ org: "Example Lab" }), "Example Lab");
+  const cards = selectCards(allItems, prefs());
+  const found = cards.find((c) => c.id === BOARD_ID);
+  assert.ok(found, "an empty org must not make an item malformed");
+  assert.equal(regionTag(found), "place unclear");
+});
+
+test("yesterday's board, with no source_name and no boards, reads exactly as before", () => {
+  const old = { ...byId("greenhouse:example-09:9") };
+  delete old.source_name;
+  assert.deepEqual(badges(old).map((b) => b.text), [
+    "via job board · not verified", "on-site", "paid", "visa not stated",
+  ]);
+  const direct = { ...byId("greenhouse:example-01:1") };
+  delete direct.source_name;
+  assert.equal(badges(direct)[0].text, "direct from employer");
+  assert.ok(ids(selectCards([old, direct], prefs())).includes(old.id));
+  assert.deepEqual(boardRows(undefined), []);
+  assert.deepEqual(boardRows(null), []);
+  assert.deepEqual(boardRows([]), []);
+});
+
+test("boardRows gives each board the same marker and words as a hiring system", () => {
+  assert.deepEqual(boardRows(meta.boards), [
+    { name: "Example Jobs Board", level: "green", text: "ok", id: "example-board" },
+  ]);
+  const rows = boardRows([
+    { id: "a", name: "A", status: "failed" },
+    { id: "b", name: "B", status: "partial", failed: 1 },
+    { id: "c", name: "C" },
+    null,
+    { id: "d" },
+    { id: "e", name: "E", status: "disabled", reason: "no key" },
+  ]);
+  assert.deepEqual(rows.map((r) => [r.name, r.level, r.text]), [
+    ["A", "red", "failed"], ["B", "amber", "partial: 1 failed"], ["C", "amber", "unknown"],
+    ["E", "off", "disabled: no key"],
+  ]);
 });

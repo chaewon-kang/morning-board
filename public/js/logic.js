@@ -213,11 +213,26 @@ export function savePrefs(storage, prefs) {
 
 const REMOTE_WORDS = { remote: "remote", remote_global: "remote · global", hybrid: "hybrid", onsite: "on-site" };
 
+// Where a posting came from. A board posting is never "direct"; the board's name is
+// shown when the data has one, else the generic words.
+export function originBadge(item) {
+  if (item.origin === "direct") return "direct from employer";
+  if (item.origin === "board") {
+    return `via ${isStr(item.source_name) && item.source_name !== "" ? item.source_name : "job board"} · not verified`;
+  }
+  return "";
+}
+
+// The employer's name, or the plain words when the posting does not give one.
+export function employerLabel(item) {
+  return isStr(item.org) && item.org !== "" ? item.org : "employer not stated";
+}
+
 // The small text badges of a card, in order. Only "no sponsorship" carries a tone.
 export function badges(item) {
   const out = [];
-  if (item.origin === "direct") out.push({ text: "direct from employer" });
-  else if (item.origin === "board") out.push({ text: "via job board · not verified" });
+  const origin = originBadge(item);
+  if (origin) out.push({ text: origin });
   const remote = lookup(REMOTE_WORDS, item.remote);
   if (remote) out.push({ text: remote });
   if (item.paid === "yes") out.push({ text: "paid" });
@@ -253,6 +268,16 @@ export function sourceState(source) {
     case "disabled": return { level: "off", text: `disabled: ${isStr(source.reason) && source.reason ? source.reason : "off"}` };
     default: return { level: "amber", text: "unknown" };
   }
+}
+
+// One footer row per board of meta.boards, in order, with the marker and words of a hiring system.
+export function boardRows(boards) {
+  const out = [];
+  for (const b of Array.isArray(boards) ? boards : []) {
+    if (!isObj(b) || !isStr(b.name) || b.name === "") continue;
+    out.push({ id: isStr(b.id) ? b.id : "", name: b.name, ...sourceState(b) });
+  }
+  return out;
 }
 
 const SOURCE_NAMES = { greenhouse: "Greenhouse", lever: "Lever", ashby: "Ashby", saramin: "사람인" };
