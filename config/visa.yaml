@@ -52,6 +52,22 @@ negative:
   - \b(?:u\.?s\.?|us) citizens? (?:or|and) (?:u\.?s\.? )?(?:lawful )?permanent residents? only
   - \bmust be an? (?:u\.?s\.? )?citizen\b
 
+# Question-and-answer lists ("Visa sponsorship? Yes"). The question must itself
+# be about visa sponsorship or visa support, put from the employer's side, and
+# the answer must directly follow it. Run on one question line, casefolded.
+qa_questions:
+  - \bvisa (?:sponsorship|support)\b
+  - \bsponsor\w*\s+(?:[\w-]+\s+){0,2}visas?\b
+  - \bsupport\w*\s+(?:[\w-]+\s+){0,2}visas?\b
+
+# Questions the applicant would answer about themselves are not the employer's
+# statement: "Do you need visa sponsorship? Yes" says nothing about the offer.
+qa_excluded:
+  - \b(?:require|requires|required|need|needs|needed)\b
+  - \b(?:will|would|can|could|are|have|did) you\b
+  - \bauthori[sz]ed\b
+  - \beligible\b
+
 # Visa types. Names are what the board shows. Patterns run on the original
 # text; set case_sensitive for words that are also ordinary words or a
 # state abbreviation. TN counts only with visa wording, OPT only in capitals.

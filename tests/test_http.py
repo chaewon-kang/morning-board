@@ -69,6 +69,18 @@ def test_cache_dir_is_created_and_failures_are_not_cached(tmp_path):
     assert list(b.cache_dir.iterdir()) == []
 
 
+def test_failed_cache_write_still_returns_the_body_and_the_next_call_fetches_again(tmp_path, monkeypatch):
+    def refuse(src, dst):
+        raise OSError("disk full")
+
+    b = Bench(ok, tmp_path)
+    monkeypatch.setattr("morning_board.http.os.replace", refuse)
+    assert b.http.get("https://a.test/x") == b"ok"
+    assert b.http.get("https://a.test/x") == b"ok"
+    assert len(b.requests) == 2
+    assert list(b.cache_dir.iterdir()) == []
+
+
 def test_cache_filename_has_no_query(tmp_path):
     b = Bench(ok, tmp_path)
     b.http.get("https://a.test/x?access-key=SECRET")

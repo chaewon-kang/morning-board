@@ -175,6 +175,38 @@ def test_paid_more(title, text, expected):
     assert classify_paid(title, text) == expected
 
 
+@pytest.mark.parametrize("title,text,expected", [
+    ("Barista", "Pays $20/hr.", "yes"),
+    ("Analyst", "$65,000/year", "yes"),
+    ("Cook", "$30/hour", "yes"),
+    ("Coordinator", "Relocation bonus of $5,000.", "unknown"),
+    ("Coordinator", "A $50 registration fee applies.", "unknown"),
+])
+def test_paid_pays_and_slash_forms(title, text, expected):
+    assert classify_paid(title, text) == expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Do you offer visa support? Yes.", "yes"),
+    ("Visa sponsorship? Yes", "yes"),
+    ("Do you sponsor visas? No.", "no"),
+    ("Is the role remote? Yes.", "unknown"),
+    ("Do you sponsor the annual conference? Yes.", "unknown"),
+    ("Visa sponsorship", "unknown"),
+    ("Benefits:\n- Health cover\n- Visa sponsorship\n- Paid leave", "unknown"),
+    ("Do you need visa sponsorship? Yes.", "unknown"),
+    ("Will you require visa sponsorship? No.", "unknown"),
+    ("Visa sponsorship? Yes, for senior roles only.", "unknown"),
+    ("Visa sponsorship? Yes/No", "unknown"),
+    ("Visa sponsorship? Maybe. Yes, we like tea.", "unknown"),
+    ("Do you not sponsor visas? Yes.", "unknown"),
+    ("Visa support?\nYes", "yes"),
+    ("Do you offer visa support? Yes. We are unable to sponsor visas.", "unknown"),
+])
+def test_sponsorship_question_and_answer(rules, text, expected):
+    assert classify_sponsorship(text, rules)[0] == expected
+
+
 DENIAL = "We are unable to sponsor visas for this role."
 
 

@@ -31,6 +31,8 @@ class Rules:
     negators: tuple
     negative: tuple
     visa_types: tuple  # (name, compiled pattern)
+    qa_questions: tuple  # employer-side questions about visa sponsorship or support
+    qa_excluded: tuple  # wording that makes a question the applicant's own
 
 
 # ---------------------------------------------------------------- loading
@@ -134,6 +136,7 @@ def _load_visa(path: Path):
         _patterns(data, "positive", where), _patterns(data, "positive_context", where),
         _patterns(data, "negators", where),
         _patterns(data, "negative", where), tuple(visa_types),
+        _patterns(data, "qa_questions", where), _patterns(data, "qa_excluded", where),
     )
 
 
@@ -251,10 +254,33 @@ def _visa_mentions(text: str, rules: Rules) -> tuple[str, ...]:
     return tuple(name for name, pattern in rules.visa_types if pattern.search(text))
 
 
+# A question line and the one-word answer that directly follows it, in a
+# question-and-answer list. The question stays on one line; the answer is
+# "yes" or "no" and nothing else before the sentence ends ("Yes, but ..." and
+# "Yes/No" do not count).
+_QA = re.compile(r"([^.?!\n]{1,120})\?[ \t]*\n?[ \t]*[-–:]?[ \t]*(yes|no)[ \t]*(?:[.!;)]|$)", re.MULTILINE)
+
+
+def _answered_questions(text: str, rules: Rules) -> set[str]:
+    """The answers ("yes" / "no") given to explicit employer-side questions about
+    visa sponsorship or support. A question the applicant would answer about
+    themselves ("Do you need sponsorship?"), or one with a negator, is skipped."""
+    body = unicodedata.normalize("NFC", text).casefold().replace("’", "'")
+    answers = set()
+    for m in _QA.finditer(body):
+        question = m.group(1)
+        if (any(p.search(question) for p in rules.qa_questions)
+                and not any(p.search(question) for p in rules.qa_excluded)
+                and not any(p.search(question) for p in rules.negators)):
+            answers.add(m.group(2))
+    return answers
+
+
 def classify_sponsorship(text: str, rules: Rules) -> tuple[str, tuple[str, ...]]:
     """(yes|no|unknown, visa_mentions). "yes" needs an explicit statement in a
-    sentence with no negating word; an explicit denial gives "no"; both, or
-    neither, give "unknown"."""
+    sentence with no negating word, or an explicit question about visa
+    sponsorship answered Yes; an explicit denial (or such a question answered
+    No) gives "no"; both, or neither, give "unknown"."""
     mentions = _visa_mentions(text, rules)
     body = norm(text).replace("\u2019", "'")
     denied = any(p.search(body) for p in rules.negative)
@@ -264,6 +290,9 @@ def classify_sponsorship(text: str, rules: Rules) -> tuple[str, tuple[str, ...]]
         and not any(n.search(sentence) for n in rules.negators)
         for sentence in _SENTENCE.split(body)
     )
+    answers = _answered_questions(text, rules)
+    offered = offered or "yes" in answers
+    denied = denied or "no" in answers
     if offered and not denied:
         return "yes", mentions
     if denied and not offered:
@@ -295,6 +324,7 @@ _AMOUNT = re.compile(
 _PAY_WORD = re.compile(
     r"\bsalary\b|\bpay\b|\bwages?\b|\bcompensation\b|\bstipend\b|\bhourly\b|\bper hour\b"
     r"|\bper year\b|\bper annum\b|\bannual(?:ly)?\b|연봉|급여|시급|월급"
+    r"|\bpays\b|/\s?(?:hr|hour|yr|year|annum)\b"
 )
 
 

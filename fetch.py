@@ -73,7 +73,7 @@ def main(argv, *, root: Path, http, now: datetime, systems: dict) -> int:
     previous = load_previous(_resolve(root, args.previous) if args.previous else out)
 
     try:
-        report = run_daily(root, now, http, previous=previous, systems=systems, only=args.only)
+        report = run_daily(root, now, http, previous=previous, systems=systems)
         fields = load_fields(root)
         employers = load_employers(root, fields)
     except ConfigError as exc:

@@ -243,6 +243,7 @@ button {
    A finger needs about 36px; the chip keeps its look and only grows taller. */
 @media (max-width: 30rem), (pointer: coarse) {
   .chip { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0.25rem 0.8rem; }
+  .textbutton { display: inline-flex; align-items: center; min-height: 2.25rem; }
   .chips { gap: 0.45rem; }
   .chips-fields { min-height: 2.25rem; }
 }

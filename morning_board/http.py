@@ -106,7 +106,10 @@ class PoliteHttp:
             else:
                 status = response.status_code
                 if 200 <= status < 300:
-                    self._write_cache(url, response.content)
+                    try:
+                        self._write_cache(url, response.content)
+                    except OSError:
+                        pass  # the cache is a convenience; the body was fetched
                     return response.content
                 failure = HttpError(url, status, f"HTTP {status}")
                 if status == 429:
