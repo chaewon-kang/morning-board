@@ -2,7 +2,7 @@
 // Every piece of fetched text goes in with textContent; links only through safeUrl.
 import {
   selectCards, rankCards, hiddenCount, descriptionOnlyCount, ageLabel, safeUrl, loadPrefs, savePrefs,
-  badges, regionTag, kstStamp, sourceState, sourceName, boardRows, employerLabel, groupEmployers, employerSummary, staleNotice,
+  badges, payLine, visaLines, regionTag, kstStamp, sourceState, sourceName, boardRows, employerLabel, groupEmployers, employerSummary, staleNotice,
 } from "./logic.js";
 
 const THEME_KEY = "morning-board:theme"; // also read by theme.js before first paint
@@ -149,9 +149,14 @@ function cardNode(card) {
   );
 
   const badgeLine = el("p", { className: "badges" });
-  for (const b of badges(card)) {
-    badgeLine.append(el("span", { className: b.tone === "warn" ? "badge badge-warn" : "badge" }, b.text));
-  }
+  for (const b of badges(card)) badgeLine.append(el("span", { className: "badge" }, b.text));
+
+  // The posting's own words about pay and visas, set as text and never judged.
+  const pay = payLine(card);
+  const said = [
+    pay ? el("p", { className: "said said-quote" }, pay) : null,
+    ...visaLines(card).map((line) => el("p", { className: line.quoted ? "said said-quote" : "said" }, line.text)),
+  ];
 
   const matched = el("p", { className: "matched" });
   if (card.why.length) matched.append(el("span", { className: "why" }, `matched: ${card.why.join(", ")}`));
@@ -162,7 +167,7 @@ function cardNode(card) {
   if (age) matched.append(el("span", { className: "age" }, age));
   matched.append(el("span", { className: "score", title: "score" }, String(card.score)));
 
-  return el("li", { className: "card" }, title, where, badgeLine, matched);
+  return el("li", { className: "card" }, title, where, badgeLine, ...said, matched);
 }
 
 function render() {

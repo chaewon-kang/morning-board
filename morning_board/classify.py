@@ -307,8 +307,9 @@ def classify_remote(location_raw: str, text: str) -> str:
 # -------------------------------------------------------------- quotations
 
 # A question is not cut from what follows it on its line, so an answer written
-# after it ("Do you offer visa sponsorship? No") is quoted with it.
-_SENTENCE_END = re.compile(r"(?<=[.!])\s+")
+# after it ("Do you offer visa sponsorship? No") is quoted with it; nor is
+# "e.g." or "i.e." an end.
+_SENTENCE_END = re.compile(r"(?<=[.!])(?<!\be\.g\.)(?<!\bi\.e\.)\s+", re.IGNORECASE)
 _BREAKS = re.compile(r"\n|[•◦▪●■‣∙]")  # a line (block, list item) or a bullet starts a new line
 _LEAD = re.compile(r"^[\s\-–—*•◦▪●■‣∙]+")
 

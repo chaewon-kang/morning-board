@@ -10,7 +10,7 @@ export const DEFAULT_PREFS = Object.freeze({
   fields: null, // null means every field
   regions: PLACES,
   directOnly: false,
-  hideNoSponsor: false,
+  visaOnly: false, // only cards that quote or name something about visas
   remoteOnly: false,
   showOther: false,
   titleOnly: true, // only cards with a keyword in the title
@@ -55,9 +55,13 @@ function placeVerdict(item, prefs) {
   return allOn || prefs.showOther ? "shown" : "unknown";
 }
 
+// The posting's own sentences about visas: at most two non-empty strings, none on an old board.
+const visaQuotes = (item) => (strList(item.visa_quotes) ? item.visa_quotes.filter((q) => q !== "").slice(0, 2) : []);
+const visaMentions = (item) => (strList(item.visa_mentions) ? item.visa_mentions : []);
+
 function passesJobFilters(item, prefs) {
   if (prefs.directOnly && item.origin !== "direct") return false;
-  if (prefs.hideNoSponsor && item.sponsorship === "no" && item.region !== "KR") return false;
+  if (prefs.visaOnly && !visaQuotes(item).length && !visaMentions(item).length) return false;
   if (prefs.remoteOnly && item.remote !== "remote" && item.remote !== "remote_global") return false;
   return true;
 }
@@ -196,7 +200,7 @@ export function loadPrefs(storage, meta) {
     fields: keep(stored.fields, allFields),
     regions: keep(stored.regions, PLACES),
     directOnly: flag("directOnly"),
-    hideNoSponsor: flag("hideNoSponsor"),
+    visaOnly: flag("visaOnly"),
     remoteOnly: flag("remoteOnly"),
     showOther: flag("showOther"),
     titleOnly: flag("titleOnly"),
@@ -228,25 +232,35 @@ export function employerLabel(item) {
   return isStr(item.org) && item.org !== "" ? item.org : "employer not stated";
 }
 
-// The small text badges of a card, in order. Only "no sponsorship" carries a tone.
+// The small text badges of a card, in order. None carries a tone, and none
+// judges what the posting says: visas and pay have lines of their own.
 export function badges(item) {
   const out = [];
   const origin = originBadge(item);
   if (origin) out.push({ text: origin });
   const remote = lookup(REMOTE_WORDS, item.remote);
   if (remote) out.push({ text: remote });
-  if (item.paid === "yes") out.push({ text: "paid" });
-  else if (item.paid === "unknown") out.push({ text: "pay not stated" });
-  if (item.region !== "KR") {
-    if (item.sponsorship === "yes") out.push({ text: "sponsorship stated" });
-    else if (item.sponsorship === "no") out.push({ text: "no sponsorship", tone: "warn" });
-    else if (item.sponsorship === "unknown") out.push({ text: "visa not stated" });
-    const mentions = strList(item.visa_mentions) ? item.visa_mentions : [];
-    if (mentions.length) out.push({ text: `mentions ${mentions.join(", ")}` });
-  }
   if (item.h1b_lottery_exempt === true) out.push({ text: "no H-1B lottery" });
   if (item.stale === true) out.push({ text: "from an earlier run" });
   return out;
+}
+
+const quoted = (text) => `“${text}”`;
+
+// "pay: “<the stated pay>”", or "" when the posting states none (or the board predates quotes).
+export function payLine(item) {
+  return isStr(item.pay_quote) && item.pay_quote !== "" ? `pay: ${quoted(item.pay_quote)}` : "";
+}
+
+// The visa lines of a card: each quote on its own line; else the visa types the
+// posting names; else "not mentioned". None for a Korean posting, where no visa is needed.
+export function visaLines(item) {
+  if (item.region === "KR") return [];
+  const quotes = visaQuotes(item);
+  if (quotes.length) return quotes.map((q) => ({ text: `visa: ${quoted(q)}`, quoted: true }));
+  const mentions = visaMentions(item);
+  if (mentions.length) return [{ text: `visa: mentions ${mentions.join(", ")}`, quoted: false }];
+  return [{ text: "visa: not mentioned", quoted: false }];
 }
 
 const TAG_WORDS = { KR: "Korea", US: "US", CA: "CA", UK: "UK", GLOBAL: "remote · global" };

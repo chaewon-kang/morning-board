@@ -13,7 +13,6 @@
   --chip-on: #ebe6d9;
   --chip-on-edge: #8c8579;
   --focus: #2f5d9a;
-  --warn: #a3392a;
   --green: #2f7d4a;
   --amber: #a76f0c;
   --red: #b3261e;
@@ -33,7 +32,6 @@
     --chip-on: #2c2a26;
     --chip-on-edge: #8a8478;
     --focus: #8fb4e8;
-    --warn: #eb8f78;
     --green: #6cc08a;
     --amber: #dcaa4a;
     --red: #f08273;
@@ -49,7 +47,6 @@
   --chip-on: #2c2a26;
   --chip-on-edge: #8a8478;
   --focus: #8fb4e8;
-  --warn: #eb8f78;
   --green: #6cc08a;
   --amber: #dcaa4a;
   --red: #f08273;
@@ -191,10 +188,13 @@ button {
   text-transform: uppercase;
 }
 
-.badges, .matched { font-size: 0.8rem; color: var(--muted); }
+.badges, .matched, .said { font-size: 0.8rem; color: var(--muted); }
 .badge + .badge::before, .matched > * + *::before { content: "·"; margin: 0 0.4em; }
-.badge-warn { color: var(--warn); }
-.badge-warn::before { color: var(--muted); }
+
+/* What the posting says about pay and visas: the same small muted text, a
+   quotation set in italic and indented a little, so it reads as quoted. */
+.card .said { margin-top: 0.15rem; }
+.said-quote { font-style: italic; padding-left: 0.75em; text-indent: -0.75em; }
 
 .score { font-variant-numeric: tabular-nums; }
 

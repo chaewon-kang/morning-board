@@ -168,6 +168,14 @@ def test_a_quote_is_one_sentence_and_nothing_is_joined(rules):
         "Visa sponsorship is available",)
 
 
+def test_e_g_and_i_e_do_not_end_a_sentence(rules):
+    # Found in the live run of 2026-11-30: a quote was cut at "(e.g.".
+    text = ("Please note that all applicants must be authorized to work in the United States for any employer "
+            "as we are unable to sponsor work visas or permits (e.g. F-1 OPT, H1-B) at this time.")
+    assert classify_visa(text, rules)[0] == (text,)
+    assert classify_visa("We sponsor visas, i.e. H-1B ones. Next.", rules)[0] == ("We sponsor visas, i.e. H-1B ones.",)
+
+
 def test_at_most_two_quotes_sponsor_first_then_visa_then_the_rest(rules):
     text = ("Applicants must be authorized to work in the US. Visa questions are welcome. "
             "We sponsor H-1B visas. We sponsor H-1B visas. Our visa team is small.")

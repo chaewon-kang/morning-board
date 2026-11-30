@@ -23,6 +23,8 @@ import {
   originBadge,
   employerLabel,
   boardRows,
+  payLine,
+  visaLines,
 } from "../../public/js/logic.js";
 
 const read = (name) =>
@@ -146,20 +148,18 @@ test("an item stated as unpaid is never shown or counted", () => {
   assert.equal(hiddenCount(all, prefs()), 1);
 });
 
-test("job filters: direct only, hide no sponsorship, remote only", () => {
+test("job filters: direct only, mentions visas only, remote only", () => {
   const direct = ids(selectCards(items, prefs({ directOnly: true })));
   assert.ok(!direct.includes("greenhouse:example-09:9"));
-  const noSponsor = ids(selectCards(items, prefs({ hideNoSponsor: true })));
-  assert.ok(!noSponsor.includes("greenhouse:example-08:8"));
+  // A quote or a named visa type keeps a card; a board from before quotes has neither.
+  assert.deepEqual(ids(selectCards(items, prefs({ visaOnly: true }))).sort(), [
+    "greenhouse:example-01:1", "greenhouse:example-02:2", "greenhouse:example-03:3",
+    "greenhouse:example-08:8", "greenhouse:example-11:11",
+  ]);
   const remote = selectCards(items, prefs({ remoteOnly: true }));
   assert.deepEqual(ids(remote).sort(), [
     "greenhouse:example-02:2", "greenhouse:example-03:3", "greenhouse:example-06:6",
   ]);
-});
-
-test("hide no sponsorship leaves Korean items alone", () => {
-  const kr = { ...byId("greenhouse:example-12:12"), sponsorship: "no" };
-  assert.equal(selectCards([kr], prefs({ hideNoSponsor: true })).length, 1);
 });
 
 test("a malformed item is skipped and the rest still come through", () => {
@@ -245,7 +245,8 @@ test("DEFAULT_PREFS: all fields, five places, every filter off but title matches
   assert.equal(DEFAULT_PREFS.fields, null);
   assert.deepEqual(DEFAULT_PREFS.regions, ["KR", "US", "CA", "UK", "GLOBAL"]);
   assert.equal(DEFAULT_PREFS.directOnly, false);
-  assert.equal(DEFAULT_PREFS.hideNoSponsor, false);
+  assert.equal(DEFAULT_PREFS.visaOnly, false);
+  assert.ok(!("hideNoSponsor" in DEFAULT_PREFS));
   assert.equal(DEFAULT_PREFS.remoteOnly, false);
   assert.equal(DEFAULT_PREFS.showOther, false);
   assert.equal(DEFAULT_PREFS.titleOnly, true);
@@ -270,6 +271,18 @@ test("loadPrefs falls back per value when stored values are the wrong shape", ()
   assert.deepEqual(back.regions, DEFAULT_PREFS.regions);
   assert.equal(back.directOnly, false);
   assert.equal(back.showOther, true);
+});
+
+test("visaOnly is remembered, and the old sponsorship filter is dropped without error", () => {
+  const storage = memoryStorage({
+    "morning-board:prefs": JSON.stringify({ hideNoSponsor: true, remoteOnly: true }),
+  });
+  const back = loadPrefs(storage, meta);
+  assert.ok(!("hideNoSponsor" in back));
+  assert.equal(back.visaOnly, false);
+  assert.equal(back.remoteOnly, true);
+  savePrefs(storage, { ...back, visaOnly: true });
+  assert.equal(loadPrefs(storage, meta).visaOnly, true);
 });
 
 test("savePrefs never throws", () => {
@@ -308,43 +321,73 @@ test("ageLabel counts calendar days in Seoul", () => {
 
 test("badges say only what the data says, in a fixed order", () => {
   const texts = (item) => badges(item).map((b) => b.text);
-  assert.deepEqual(texts(byId("greenhouse:example-01:1")), [
-    "direct from employer", "on-site", "pay not stated", "visa not stated",
-  ]);
-  assert.deepEqual(texts(byId("greenhouse:example-09:9")), [
-    "via job board · not verified", "on-site", "paid", "visa not stated",
-  ]);
-  assert.deepEqual(texts(byId("greenhouse:example-11:11")), [
-    "direct from employer", "on-site", "pay not stated", "sponsorship stated",
-    "mentions visa sponsorship available", "no H-1B lottery",
-  ]);
-  assert.deepEqual(texts(byId("greenhouse:example-07:7")), [
-    "direct from employer", "on-site", "pay not stated", "visa not stated", "from an earlier run",
-  ]);
-  assert.deepEqual(texts({ ...byId("greenhouse:example-02:2"), visa_mentions: ["H-1B", "J-1"] }), [
-    "direct from employer", "remote", "pay not stated", "visa not stated", "mentions H-1B, J-1",
-  ]);
-  assert.deepEqual(texts(byId("greenhouse:example-06:6")).slice(0, 2), ["direct from employer", "remote · global"]);
+  assert.deepEqual(texts(byId("greenhouse:example-01:1")), ["direct from employer", "on-site"]);
+  assert.deepEqual(texts(byId("greenhouse:example-09:9")), ["via job board · not verified", "on-site"]);
+  assert.deepEqual(texts(byId("greenhouse:example-11:11")), ["direct from employer", "on-site", "no H-1B lottery"]);
+  assert.deepEqual(texts(byId("greenhouse:example-07:7")), ["direct from employer", "on-site", "from an earlier run"]);
+  assert.deepEqual(texts(byId("greenhouse:example-06:6")), ["direct from employer", "remote · global"]);
   assert.deepEqual(texts({ ...byId("greenhouse:example-06:6"), remote: "hybrid" })[1], "hybrid");
-  assert.deepEqual(texts({ ...byId("greenhouse:example-06:6"), remote: "unknown" })[1], "pay not stated");
+  assert.deepEqual(texts({ ...byId("greenhouse:example-06:6"), remote: "unknown" }), ["direct from employer"]);
 });
 
-test("only the no-sponsorship badge carries a tone", () => {
-  const no = badges(byId("greenhouse:example-08:8"));
-  assert.deepEqual(no.filter((b) => b.tone).map((b) => b.text), ["no sponsorship"]);
-  for (const item of items) {
+test("no badge carries a tone, and none says paid, sponsorship, safe or verified", () => {
+  for (const item of allItems) {
     for (const b of badges(item)) {
-      if (b.text !== "no sponsorship") assert.equal(b.tone, undefined);
+      assert.deepEqual(Object.keys(b), ["text"]);
+      assert.ok(!/\bpaid\b|pay not stated|sponsor|visa/i.test(b.text), b.text);
       assert.ok(!/\bsafe\b|\btrusted\b/i.test(b.text));
       assert.ok(!/verified/i.test(b.text.replace("not verified", "")));
     }
   }
+  // Yesterday's verdicts on an old board are not shown either.
+  const old = { ...byId("greenhouse:example-01:1"), sponsorship: "yes", paid: "yes" };
+  assert.deepEqual(badges(old).map((b) => b.text), ["direct from employer", "on-site"]);
 });
 
-test("a Korean posting carries no visa badge", () => {
-  const kr = { ...byId("greenhouse:example-12:12"), sponsorship: "no", visa_mentions: ["E-7"] };
-  const texts = badges(kr).map((b) => b.text);
-  assert.deepEqual(texts, ["direct from employer", "on-site", "pay not stated"]);
+// ---------------------------------------------------------------- quotes
+
+const visaTexts = (item) => visaLines(item).map((l) => l.text);
+
+test("the visa line quotes the posting, one line per quote, in typographic quotes", () => {
+  assert.deepEqual(visaLines(byId("greenhouse:example-01:1")), [
+    { text: "visa: “Applicants must be authorized to work in the United States.”", quoted: true },
+  ]);
+  assert.deepEqual(visaTexts(byId("greenhouse:example-03:3")), [
+    "visa: “We sponsor H-1B visas for this role.”",
+    "visa: “Visa questions are welcome during the first call.”",
+  ]);
+});
+
+test("with no quote the visa line names the visa types mentioned, else says not mentioned", () => {
+  assert.deepEqual(visaLines(byId("greenhouse:example-02:2")), [{ text: "visa: mentions H-1B, J-1", quoted: false }]);
+  assert.deepEqual(visaLines(byId("greenhouse:example-13:13")), [{ text: "visa: not mentioned", quoted: false }]);
+  assert.deepEqual(visaTexts(boardItem), ["visa: not mentioned"]);
+});
+
+test("a Korean posting carries no visa line", () => {
+  const kr = { ...byId("greenhouse:example-12:12"), visa_quotes: ["비자 지원 가능"], visa_mentions: ["E-7"] };
+  assert.deepEqual(visaLines(kr), []);
+});
+
+test("odd quote data never breaks the visa line", () => {
+  const base = byId("greenhouse:example-13:13");
+  assert.deepEqual(visaTexts({ ...base, visa_quotes: "We sponsor visas." }), ["visa: not mentioned"]);
+  assert.deepEqual(visaTexts({ ...base, visa_quotes: [3] }), ["visa: not mentioned"]);
+  assert.deepEqual(visaTexts({ ...base, visa_quotes: ["", "a", "b", "c"] }), ["visa: “a”", "visa: “b”"]);
+});
+
+test("the pay line quotes the stated pay, and is absent when nothing is stated", () => {
+  assert.equal(payLine(byId("greenhouse:example-06:6")), "pay: “$120,000 - $150,000 per year”");
+  assert.equal(payLine(byId("greenhouse:example-01:1")), "");
+  assert.equal(payLine({ ...byId("greenhouse:example-01:1"), pay_quote: 5 }), "");
+});
+
+test("a board from before quotes renders: no pay line, visa not mentioned", () => {
+  const old = byId("greenhouse:example-09:9");
+  assert.ok(!("visa_quotes" in old) && !("pay_quote" in old));
+  assert.equal(payLine(old), "");
+  assert.deepEqual(visaTexts(old), ["visa: not mentioned"]);
+  assert.deepEqual(visaTexts({ ...old, visa_mentions: ["J-1"] }), ["visa: mentions J-1"]);
 });
 
 test("regionTag names the known places, never a bare UNKNOWN", () => {
@@ -419,7 +462,7 @@ test("lookups keyed by data never reach the object prototype", () => {
   assert.equal(sourceName("greenhouse"), "Greenhouse");
   assert.equal(sourceName("saramin"), "사람인");
   const item = { ...byId("greenhouse:example-01:1"), remote: "constructor" };
-  assert.deepEqual(badges(item).map((b) => b.text), ["direct from employer", "pay not stated", "visa not stated"]);
+  assert.deepEqual(badges(item).map((b) => b.text), ["direct from employer"]);
 });
 
 test("a timestamp with no offset is read as UTC", () => {
@@ -516,9 +559,7 @@ test("the origin badge never lets a board posting read as direct, or the reverse
 
 test("a board item's badges start with 'via <board> · not verified'", () => {
   assert.equal(boardItem.origin, "board");
-  assert.deepEqual(badges(boardItem).map((b) => b.text), [
-    "via Example Jobs Board · not verified", "pay not stated", "visa not stated",
-  ]);
+  assert.deepEqual(badges(boardItem).map((b) => b.text), ["via Example Jobs Board · not verified"]);
 });
 
 test("a posting with no employer says so, and is still a card", () => {
@@ -535,9 +576,7 @@ test("a posting with no employer says so, and is still a card", () => {
 test("yesterday's board, with no source_name and no boards, reads exactly as before", () => {
   const old = { ...byId("greenhouse:example-09:9") };
   delete old.source_name;
-  assert.deepEqual(badges(old).map((b) => b.text), [
-    "via job board · not verified", "on-site", "paid", "visa not stated",
-  ]);
+  assert.deepEqual(badges(old).map((b) => b.text), ["via job board · not verified", "on-site"]);
   const direct = { ...byId("greenhouse:example-01:1") };
   delete direct.source_name;
   assert.equal(badges(direct)[0].text, "direct from employer");

@@ -21,6 +21,7 @@
    "org": "",
    "origin": "board",
    "paid": "unknown",
+   "pay_quote": "",
    "posted_at": "2026-11-26T00:00:00+00:00",
    "region": "UNKNOWN",
    "remote": "unknown",
@@ -30,7 +31,8 @@
    "stale": false,
    "title": "Research Assistant, Neuroscience",
    "url": "https://example.org/board/1",
-   "visa_mentions": []
+   "visa_mentions": [],
+   "visa_quotes": []
   },
   {
    "eligible_regions": [
@@ -63,6 +65,7 @@
    "org": "Example Sleep Lab",
    "origin": "direct",
    "paid": "unknown",
+   "pay_quote": "",
    "posted_at": "2026-11-26T00:00:00+00:00",
    "region": "US",
    "remote": "onsite",
@@ -72,7 +75,10 @@
    "stale": false,
    "title": "Machine Learning Engineer, Clinical Imaging",
    "url": "https://example.org/jobs/1",
-   "visa_mentions": []
+   "visa_mentions": [],
+   "visa_quotes": [
+    "Applicants must be authorized to work in the United States."
+   ]
   },
   {
    "eligible_regions": [
@@ -96,6 +102,7 @@
    "org": "Example Imaging Institute",
    "origin": "direct",
    "paid": "unknown",
+   "pay_quote": "",
    "posted_at": "2026-11-25T00:00:00+00:00",
    "region": "US",
    "remote": "remote",
@@ -105,7 +112,11 @@
    "stale": false,
    "title": "Applied Scientist, Radiology AI",
    "url": "https://example.org/jobs/2",
-   "visa_mentions": []
+   "visa_mentions": [
+    "H-1B",
+    "J-1"
+   ],
+   "visa_quotes": []
   },
   {
    "eligible_regions": [
@@ -130,6 +141,7 @@
    "org": "Example Diagnostics Co",
    "origin": "direct",
    "paid": "unknown",
+   "pay_quote": "",
    "posted_at": "2026-11-24T00:00:00+00:00",
    "region": "UNKNOWN",
    "remote": "remote",
@@ -139,7 +151,11 @@
    "stale": false,
    "title": "Data Scientist, Diagnostics",
    "url": "https://example.org/jobs/3",
-   "visa_mentions": []
+   "visa_mentions": [],
+   "visa_quotes": [
+    "We sponsor H-1B visas for this role.",
+    "Visa questions are welcome during the first call."
+   ]
   },
   {
    "eligible_regions": [],
@@ -161,6 +177,7 @@
    "org": "Example Health Models",
    "origin": "direct",
    "paid": "unknown",
+   "pay_quote": "",
    "posted_at": "2026-11-23T00:00:00+00:00",
    "region": "OTHER",
    "remote": "onsite",
@@ -170,7 +187,8 @@
    "stale": false,
    "title": "Research Engineer, Health Models",
    "url": "https://example.org/jobs/4",
-   "visa_mentions": []
+   "visa_mentions": [],
+   "visa_quotes": []
   },
   {
    "eligible_regions": [],
@@ -192,6 +210,7 @@
    "org": "Example Pathology Group",
    "origin": "direct",
    "paid": "unknown",
+   "pay_quote": "",
    "posted_at": "2026-11-22T00:00:00+00:00",
    "region": "UNKNOWN",
    "remote": "onsite",
@@ -201,7 +220,8 @@
    "stale": false,
    "title": "Clinical AI Researcher",
    "url": "https://example.org/jobs/5",
-   "visa_mentions": []
+   "visa_mentions": [],
+   "visa_quotes": []
   },
   {
    "eligible_regions": [],
@@ -223,6 +243,7 @@
    "org": "Example Genomics Works",
    "origin": "direct",
    "paid": "unknown",
+   "pay_quote": "$120,000 - $150,000 per year",
    "posted_at": "2026-11-21T00:00:00+00:00",
    "region": "GLOBAL",
    "remote": "remote_global",
@@ -232,7 +253,8 @@
    "stale": false,
    "title": "ML Engineer, Genomics",
    "url": "https://example.org/jobs/6",
-   "visa_mentions": []
+   "visa_mentions": [],
+   "visa_quotes": []
   },
   {
    "eligible_regions": [
@@ -256,6 +278,7 @@
    "org": "Example Cell Atlas",
    "origin": "direct",
    "paid": "unknown",
+   "pay_quote": "",
    "posted_at": "2026-11-20T00:00:00+00:00",
    "region": "US",
    "remote": "onsite",
@@ -266,7 +289,8 @@
    "stale_since": "2026-11-26",
    "title": "Computational Biologist",
    "url": "https://example.org/jobs/7",
-   "visa_mentions": []
+   "visa_mentions": [],
+   "visa_quotes": []
   },
   {
    "eligible_regions": [
@@ -290,17 +314,19 @@
    "org": "Example Records Lab",
    "origin": "direct",
    "paid": "unknown",
+   "pay_quote": "",
    "posted_at": "2026-11-19T00:00:00+00:00",
    "region": "US",
    "remote": "onsite",
    "source_id": "greenhouse:example-records-lab",
    "source_name": "",
-   "sponsorship": "no",
+   "sponsorship": "unknown",
    "stale": false,
    "title": "Biomedical Data Engineer",
    "url": "https://example.org/jobs/8",
-   "visa_mentions": [
-    "must be authorized to work in the US"
+   "visa_mentions": [],
+   "visa_quotes": [
+    "We are unable to sponsor visas for this role."
    ]
   },
   {
@@ -357,7 +383,8 @@
    ],
    "org": "Example Imaging Institute",
    "origin": "direct",
-   "paid": "yes",
+   "paid": "unknown",
+   "pay_quote": "$28 - $32 per hour",
    "posted_at": "2026-11-17T00:00:00+00:00",
    "region": "CA",
    "remote": "onsite",
@@ -367,7 +394,8 @@
    "stale": false,
    "title": "Machine Learning Intern, Radiology",
    "url": "https://example.org/jobs/10",
-   "visa_mentions": []
+   "visa_mentions": [],
+   "visa_quotes": []
   },
   {
    "eligible_regions": [
@@ -391,17 +419,19 @@
    "org": "Example University Hospital Lab",
    "origin": "direct",
    "paid": "unknown",
+   "pay_quote": "",
    "posted_at": "2026-11-16T00:00:00+00:00",
    "region": "US",
    "remote": "onsite",
    "source_id": "greenhouse:example-university-hospital-lab",
    "source_name": "",
-   "sponsorship": "yes",
+   "sponsorship": "unknown",
    "stale": false,
    "title": "Postdoctoral Fellow, Clinical Machine Learning",
    "url": "https://example.org/jobs/11",
-   "visa_mentions": [
-    "visa sponsorship available"
+   "visa_mentions": [],
+   "visa_quotes": [
+    "Visa sponsorship is available for postdoctoral fellows through the university."
    ]
   },
   {
@@ -426,6 +456,7 @@
    "org": "Example Records Lab",
    "origin": "direct",
    "paid": "unknown",
+   "pay_quote": "",
    "posted_at": "2026-11-15T00:00:00+00:00",
    "region": "KR",
    "remote": "onsite",
@@ -435,7 +466,8 @@
    "stale": false,
    "title": "Software Engineer, Health Records",
    "url": "https://example.org/jobs/12",
-   "visa_mentions": []
+   "visa_mentions": [],
+   "visa_quotes": []
   },
   {
    "eligible_regions": [
@@ -459,6 +491,7 @@
    "org": "Example Sleep Lab",
    "origin": "direct",
    "paid": "unknown",
+   "pay_quote": "",
    "posted_at": "2026-11-14T00:00:00+00:00",
    "region": "US",
    "remote": "onsite",
@@ -468,7 +501,8 @@
    "stale": false,
    "title": "Product Designer, Clinician Tools",
    "url": "https://example.org/jobs/13",
-   "visa_mentions": []
+   "visa_mentions": [],
+   "visa_quotes": []
   },
   {
    "eligible_regions": [
@@ -492,6 +526,7 @@
    "org": "Example Design Studio",
    "origin": "direct",
    "paid": "unknown",
+   "pay_quote": "",
    "posted_at": "2026-11-13T00:00:00+00:00",
    "region": "UK",
    "remote": "onsite",
@@ -501,7 +536,8 @@
    "stale": false,
    "title": "UX Researcher, Patient Apps",
    "url": "https://example.org/jobs/14",
-   "visa_mentions": []
+   "visa_mentions": [],
+   "visa_quotes": []
   }
  ],
  "schema": 1
