@@ -3,7 +3,7 @@
 import importlib
 from types import ModuleType
 
-ADAPTER_NAMES = ("greenhouse", "lever", "ashby", "workday", "saramin")
+ADAPTER_NAMES = ("greenhouse", "lever", "ashby", "workday", "saramin", "feed")
 
 
 def load_systems(names=ADAPTER_NAMES) -> dict[str, ModuleType]:

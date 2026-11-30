@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:discourse="http://www.discourse.org/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Neurostars - Topics tagged jobs</title>
+    <link>https://neurostars.org/tag/jobs/116</link>
+    <description>Topics tagged jobs</description>
+    
+      <lastBuildDate>Fri, 06 Nov 2026 11:11:02 +0000</lastBuildDate>
+      <atom:link href="https://neurostars.org/tag/jobs/116.rss" rel="self" type="application/rss+xml" />
+        <item>
+          <title>Post-doc vacancy in the SPM team</title>
+          <dc:creator><![CDATA[pzeidman]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p>Hi NeuroStars Community,</p>
+<p>I am recruiting a post-doctoral researcher, to develop multivariate analysis methods for functional and structural neuroimaging data.</p>
+<p>The vacancy is in my team (the Neurovascular Modelling Group), which forms part of the Methods Group, who develop the open-source SPM software package. The position will be full time in-person in London, England, at the Functional Imaging Laboratory (the FIL), UCL Department of Imaging Neuroscience, Queen Square.</p>
+<p>The role would suit someone interested in developing statistical analysis tools for detecting multivariate patterns of activity in fMRI, M/EEG and OPM-MEG data. There will be a particular focus on the analysis of “naturalistic neuroimaging” experiments, which strive for ecological validity. The applicant should have a strong skills in mathematics and programming, in particular Bayesian statistical methods, as well as strong communication skills in order to work closely with experimenters.</p>
+<p>The position is funded by a grant called the Wellcome Discovery Research Platform for Naturalistic Neuroimaging, for two years in the first instance. Closing date <strong>2<sup>nd</sup> Dec-2026</strong>. For full details, please see:</p>
+<p><a href="https://tinyurl.com/filstatsjob" rel="noopener nofollow ugc">https://tinyurl.com/filstatsjob</a></p>
+<p>Best,<br>
+Peter</p>
+<p>Professor Peter Zeidman<br>
+Group Leader, Neurovascular Modelling Group<br>
+Chair, Methods Group<br>
+Functional Imaging Laboratory (FIL)<br>
+Department of Imaging Neuroscience<br>
+UCL Queen Square Institute of Neurology<br>
+12 Queen Square, London, UK. WC1N 3AR</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://neurostars.org/t/post-doc-vacancy-in-the-spm-team/39086">Read full topic</a></p>
+          ]]></description>
+          <link>https://neurostars.org/t/post-doc-vacancy-in-the-spm-team/39086</link>
+          <pubDate>Fri, 06 Nov 2026 11:11:02 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">neurostars.org-topic-39086</guid>
+          <source url="https://neurostars.org/t/post-doc-vacancy-in-the-spm-team/39086.rss">Post-doc vacancy in the SPM team</source>
+        </item>
+        <item>
+          <title>We’re hiring a Data Manager and Data Concierge to help make cutting-edge cerebellar research data organized, accessible, and useful across the scientific community</title>
+          <dc:creator><![CDATA[RaynorCerebellum]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p><a href="https://www.raynorcerebellumproject.org/" rel="noopener nofollow ugc">Raynor Cerebellum Project</a> is hiring the following 2 roles:</p>
+<p><em><strong><span class="bbcode-u">Research Data Support Specialist — aka Data Concierge</span></strong></em></p>
+<p>The Raynor Cerebellum Project (RCP) is hiring one or more Research Data Support Specialists to join our Data team.  This is the conventional title.  But the RCP is anything but conventional and internally some of us are calling this role a “Data Concierge.”  As you read more, you will understand why.</p>
+<p>RCP is a philanthropy with the goal of improving the lives of patients with disorders of a part of the brain called the “cerebellum” and doing so soon. We fund multiple clinical teams that are recording extensive data from the brains of human patients who are in the hospital for their health care. We are aggregating the data in a central repository (this is where we need help) and performing machine learning and artificial intelligence analyses to create a foundation model of brain activity.</p>
+<p><strong>About the role:</strong></p>
+<p>As a Data Concierge you will support the entire data pipeline for one or more of our funded research teams, from data acquisition and meta-data monitoring to final deposition of harmonized data in the RCP data repository. In this role, you’ll take ownership of data management work, contribute to technical direction, and partner closely with our data collection teams, RCP scientists, and data stakeholders to deliver impactful solutions.</p>
+<p>This is a role for scientists who can operate independently, manage ambiguity, and apply knowledge of data management, coding, and neuroscience with minimal oversight. It offers opportunity for growth and a potential path to a data analysis role.</p>
+<p>Why is this so important?  Because data is the lifeblood of RCP and our research partners need to feel like the sharing of their data is seamless and even enjoyable.</p>
+<p>You will report to a leader on the RCP Data team. Final team and/or location placement will be determined during the interview process.</p>
+<p><strong>Compensation:</strong> Compensation will be competitive with market standards for the role.  If you are joining us from another similar role, we target 10% higher than your current compensation.   Compensation is not a limiting factor here.  If you are right for the team, we will make the numbers work.</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li>
+<p>2+ years of experience in the techniques of data science as applied to time series data, either through education, employment in a relevant industry, or both.</p>
+</li>
+<li>
+<p>2+ years of experience using Python and/or R to query, analyze, transform, and manipulate data.</p>
+</li>
+<li>
+<p>Experience building data models, using advanced analytics methods, statistical modeling, and/or data processing.</p>
+</li>
+<li>
+<p>Knowledge of or previous work experience in neuroscience.</p>
+</li>
+</ul>
+<p><em><strong><span class="bbcode-u">Data Manager</span></strong></em></p>
+<p>The Raynor Cerebellum Project (RCP) is hiring a Data Manager to oversee a team of Research Data Support Specialists who will facilitate data management at our funded research sites. The RCP is anything but conventional and internally some of us are calling the roles you would manage “Data Concierges.”  As you read more, you will understand why.</p>
+<p>RCP is a philanthropy with the goal of improving the lives of patients with disorders of a part of the brain called the “cerebellum” and doing so soon. We fund multiple clinical teams that are recording extensive data from the brains of human patients who are in the hospital for their health care. We are aggregating the data in a central repository and performing machine learning and artificial intelligence analyses to create a foundation model of brain activity.</p>
+<p><strong>About the role:</strong></p>
+<p>As Data Manager you will oversee multiple employees and the entire data pipeline for all of our teams, from data acquisition and meta-data monitoring to final deposition of harmonized data in the RCP data repository. In this role, you’ll take ownership of data management work, contribute to technical direction, and partner closely with our data collection teams, RCP scientists, and data stakeholders to deliver impactful solutions.</p>
+<p>This is an upper-level management role for a data scientist who has knowledge of data management, has experience managing big data in healthcare industries, can operate independently to manage ambiguity and apply knowledge of data management, coding, and neuroscience.</p>
+<p>Why is this so important?  Because data is the lifeblood of RCP and our research partners need to feel like the sharing of their data is seamless and even enjoyable. We are hiring “Data Concierges” to help our local sites and your job will be to oversee their work and manage them.</p>
+<p>You will report to the Governing Board of the Raynor Cerebellum Project. Final location placement will be determined during the interview process.</p>
+<p><strong>Compensation:</strong> Compensation will be competitive with market standards for the role and will depend on the experience and skillset of the successful candidate.</p>
+<p><strong>Requirements:</strong></p>
+<ul>
+<li>
+<p>5+ years of experience in management of healthcare data science through employment in a relevant industry.</p>
+</li>
+<li>
+<p>5+ years of experience using modern computational tools to manage data.</p>
+</li>
+<li>
+<p>Experience as a manager of a small to medium-sized team.</p>
+</li>
+</ul>
+<p>Please reach out to <a href="mailto:info@raynorcerebellumproject.org">info@raynorcerebellumproject.org</a> or visit our website <a href="https://www.raynorcerebellumproject.org/team#Job" rel="noopener nofollow ugc">Team | RCP</a></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://neurostars.org/t/we-re-hiring-a-data-manager-and-data-concierge-to-help-make-cutting-edge-cerebellar-research-data-organized-accessible-and-useful-across-the-scientific-community/36476">Read full topic</a></p>
+          ]]></description>
+          <link>https://neurostars.org/t/we-re-hiring-a-data-manager-and-data-concierge-to-help-make-cutting-edge-cerebellar-research-data-organized-accessible-and-useful-across-the-scientific-community/36476</link>
+          <pubDate>Wed, 21 Oct 2026 20:44:57 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">neurostars.org-topic-36476</guid>
+          <source url="https://neurostars.org/t/we-re-hiring-a-data-manager-and-data-concierge-to-help-make-cutting-edge-cerebellar-research-data-organized-accessible-and-useful-across-the-scientific-community/36476.rss">We’re hiring a Data Manager and Data Concierge to help make cutting-edge cerebellar research data organized, accessible, and useful across the scientific community</source>
+        </item>
+        <item>
+          <title>Research Internship @Sigma Nova, Paris, France : Foundation Models for fMRI</title>
+          <dc:creator><![CDATA[man-shu]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p>Hello!</p>
+<p><a href="https://www.linkedin.com/company/sigma-nova/" rel="noopener nofollow ugc">Sigma Nova</a> is looking for research interns (in Europe/France) to work on foundation models for brain data (EEG, fMRI, intracranial recordings). In my team with <a class="mention" href="https://neurostars.org/u/victoris93">@victoris93</a>, we are specifically interested in people who have previously worked at intersection of deep learning and fMRI. There is a possibility to publish in top ML conferences. You can directly apply here: <a href="https://www.welcometothejungle.com/fr/companies/sigma-nova/jobs/research-internship-foundation-models-for-brain-data_paris_SN_qJJMgzV" class="inline-onebox" rel="noopener nofollow ugc">Research Internship : Foundation Models for Brain Data - Sigma Nova - Stage à Paris</a></p>
+<p>See you!</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://neurostars.org/t/research-internship-sigma-nova-paris-france-foundation-models-for-fmri/36469">Read full topic</a></p>
+          ]]></description>
+          <link>https://neurostars.org/t/research-internship-sigma-nova-paris-france-foundation-models-for-fmri/36469</link>
+          <pubDate>Tue, 20 Oct 2026 11:48:23 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">neurostars.org-topic-36469</guid>
+          <source url="https://neurostars.org/t/research-internship-sigma-nova-paris-france-foundation-models-for-fmri/36469.rss">Research Internship @Sigma Nova, Paris, France : Foundation Models for fMRI</source>
+        </item>
+        <item>
+          <title>Funded PhD Position in Neuroscience – Neuromodulation, Brain Resilience &amp; Neurovascular Coupling – UAEU</title>
+          <dc:creator><![CDATA[Milos_Ljubisavljevic]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <h2><a name="p-96934-phd-position-in-neuroscience-spring-2027-1" class="anchor" href="https://neurostars.org#p-96934-phd-position-in-neuroscience-spring-2027-1" aria-label="Heading link"></a>PhD Position in Neuroscience – Spring 2027</h2>
+<p><strong>Neuromodulation, Brain Resilience and Neurovascular Coupling</strong><br>
+<strong>College of Medicine and Health Sciences, United Arab Emirates University (UAEU), Al Ain, UAE</strong></p>
+<p>Applications are invited for a <strong>funded PhD position in Biomedical Sciences/Neuroscience</strong> at the College of Medicine and Health Sciences, UAE University, for <strong>Spring 2027 admission</strong>.</p>
+<p>The successful candidate will join our neuroscience research group and contribute to an ongoing research program investigating <strong>brain resilience, neuromodulation and neurovascular coupling</strong>. The project will examine mechanisms underlying individual differences in brain function and resilience and how these may be modified or characterized using multimodal neurophysiological and neuroimaging approaches.</p>
+<p>The work may involve combinations of <strong>non-invasive brain stimulation (TMS/tDCS), EEG/TMS-EEG, MRI/fMRI, behavioral and cognitive testing, and measures of neurovascular function</strong>, depending on the candidate’s background and the final project direction.</p>
+<h3><a name="p-96934-candidate-profile-2" class="anchor" href="https://neurostars.org#p-96934-candidate-profile-2" aria-label="Heading link"></a>Candidate profile</h3>
+<p>We are looking for a motivated candidate with:</p>
+<ul>
+<li>
+<p>A Master’s degree in <strong>neuroscience, biomedical sciences, physiology, psychology, biomedical engineering, medicine, or a closely related discipline</strong>.</p>
+</li>
+<li>
+<p>A strong academic record and eligibility for admission to the UAEU PhD program.</p>
+</li>
+<li>
+<p>Appropriate English-language proficiency in accordance with UAEU admission requirements.</p>
+</li>
+<li>
+<p>Previous research experience, preferably involving neuroscience, neurophysiology, neuroimaging, brain stimulation, EEG, MRI/fMRI, cognitive neuroscience, or related methodologies.</p>
+</li>
+<li>
+<p>Strong quantitative, analytical and scientific-writing skills.</p>
+</li>
+<li>
+<p>Ability to work independently as well as within a multidisciplinary research team.</p>
+</li>
+</ul>
+<p>Experience with <strong>MRI/fMRI analysis, EEG, TMS/tDCS, physiological signal processing, MATLAB/Python/R, or statistics</strong> would be advantageous but is not essential. Previous peer-reviewed publications would also be considered an asset.</p>
+<h3><a name="p-96934-research-environment-3" class="anchor" href="https://neurostars.org#p-96934-research-environment-3" aria-label="Heading link"></a>Research environment</h3>
+<p>The candidate will work within an active translational neuroscience environment at UAEU CMHS with access to <strong>3T MRI, non-invasive brain stimulation, EEG and related neurophysiological facilities</strong>, and opportunities for collaboration across neuroscience, clinical medicine and biomedical engineering.</p>
+<h3><a name="p-96934-application-4" class="anchor" href="https://neurostars.org#p-96934-application-4" aria-label="Heading link"></a>Application</h3>
+<p>Candidates must satisfy the formal <strong>UAEU PhD admission requirements</strong>. For the <strong>Spring 2027 rolling admission cycle</strong>, applications are being considered between <strong>9 September and 12 October 2026</strong>.</p>
+<p>Interested candidates should initially send:</p>
+<ul>
+<li>
+<p>CV;</p>
+</li>
+<li>
+<p>Bachelor’s and Master’s degree transcripts;</p>
+</li>
+<li>
+<p>brief statement of research interests and relevant experience;</p>
+</li>
+<li>
+<p>English-language test result, where available;</p>
+</li>
+<li>
+<p>publications, if applicable; and</p>
+</li>
+<li>
+<p>contact details for two academic referees.</p>
+</li>
+</ul>
+<p>Informal enquiries and expressions of interest may be sent to:</p>
+<p><strong>Prof. Milos Ljubisavljevic, MD, PhD</strong><br>
+Department of Physiology<br>
+College of Medicine and Health Sciences<br>
+United Arab Emirates University<br>
+Al Ain, UAE<br>
+<strong>Email:</strong> <a href="mailto:milos@uaeu.ac.ae">milos@uaeu.ac.ae</a></p>
+<p><strong>Application deadline for the current rolling admission cycle: 12 October 2026.</strong></p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://neurostars.org/t/funded-phd-position-in-neuroscience-neuromodulation-brain-resilience-neurovascular-coupling-uaeu/36419">Read full topic</a></p>
+          ]]></description>
+          <link>https://neurostars.org/t/funded-phd-position-in-neuroscience-neuromodulation-brain-resilience-neurovascular-coupling-uaeu/36419</link>
+          <pubDate>Wed, 23 Sep 2026 18:30:12 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">neurostars.org-topic-36419</guid>
+          <source url="https://neurostars.org/t/funded-phd-position-in-neuroscience-neuromodulation-brain-resilience-neurovascular-coupling-uaeu/36419.rss">Funded PhD Position in Neuroscience – Neuromodulation, Brain Resilience &amp; Neurovascular Coupling – UAEU</source>
+        </item>
+        <item>
+          <title>Postdoctoral Fellowship in Computational Neuroimaging and Substance Use Research at Yale</title>
+          <dc:creator><![CDATA[helenpush]]></dc:creator>
+          <category>Announcements</category>
+          <description><![CDATA[
+            <p>We are recruiting a postdoctoral fellow at Yale University to be jointly advised by <strong>Dr. Helen Pushkarskaya and Dr. Smita Krishnaswamy</strong>. The fellow will develop and apply computational methods for studying dynamic neuroimaging biomarkers in psychiatric populations, with a substantive focus on substance use disorders. The work may involve resting-state fMRI, time-varying brain dynamics, machine learning, multimodal data, and large clinical and population datasets.</p>
+<p>The position is supported by a NIDA-funded T32 training program. Applicants must be <strong>U.S. citizens, U.S. non-citizen nationals, or lawful permanent residents</strong> at the time of appointment. Candidates should have a PhD, MD, or equivalent doctoral degree and a strong quantitative or computational background.</p>
+<p>Contact: helen.pushkarskaya@yale.edu.</p>
+            <p><small>1 post - 1 participant</small></p>
+            <p><a href="https://neurostars.org/t/postdoctoral-fellowship-in-computational-neuroimaging-and-substance-use-research-at-yale/36408">Read full topic</a></p>
+          ]]></description>
+          <link>https://neurostars.org/t/postdoctoral-fellowship-in-computational-neuroimaging-and-substance-use-research-at-yale/36408</link>
+          <pubDate>Fri, 18 Sep 2026 16:23:49 +0000</pubDate>
+          <discourse:topicPinned>No</discourse:topicPinned>
+          <discourse:topicClosed>No</discourse:topicClosed>
+          <discourse:topicArchived>No</discourse:topicArchived>
+          <guid isPermaLink="false">neurostars.org-topic-36408</guid>
+          <source url="https://neurostars.org/t/postdoctoral-fellowship-in-computational-neuroimaging-and-substance-use-research-at-yale/36408.rss">Postdoctoral Fellowship in Computational Neuroimaging and Substance Use Research at Yale</source>
+        </item>
+  </channel>
+</rss>
