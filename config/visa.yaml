@@ -6,8 +6,8 @@
 # A sentence with one of these is quoted, whatever it says.
 quote_terms:
   - \bvisas?\b
-  - \bh[- ]?1-?b\b
-  - \bj-?1\b
+  - \bh[-‐-– ]?1[-‐-–]?b\b
+  - \bj[-‐-–]?1\b
   - (?-i:\bOPT\b)(?![- ]?(?i:out|in)\b)
   - \bcurricular practical training\b  # not the bare "CPT", which on a health board is mostly the billing code
   - (?-i:\bTN-?1\b)|(?-i:\bTN)[ -](?:visas?|status|nonimmigrant|professional|classification)\b
@@ -29,8 +29,9 @@ quote_context:
   - \bwork\b
   - \brelocation\b
 
-# Equal-opportunity and E-Verify boilerplate is never quoted, even when it
-# names immigration status or work authorization.
+# Equal-opportunity and E-Verify boilerplate is not quoted when it names only
+# immigration status or work authorization. A sentence that names a visa, a
+# sponsor or a visa type is quoted whatever else it says.
 quote_skip:
   - \bregardless of\b
   - \bwithout regard to\b
@@ -44,13 +45,13 @@ quote_skip:
 # Visa types named anywhere in the text, shown when no sentence is quoted.
 # Patterns run on the original text; set case_sensitive for words that are
 # also ordinary words or a state abbreviation. TN counts only with visa
-# wording, OPT only in capitals.
+# wording, OPT only in capitals. A hyphen may be "-" or any of U+2010 to U+2013.
 visa_types:
   - name: H-1B
-    pattern: \bh[- ]?1-?b\b
+    pattern: \bh[-‐-– ]?1[-‐-–]?b\b
     case_sensitive: false
   - name: J-1
-    pattern: \bj-?1\b
+    pattern: \bj[-‐-–]?1\b
     case_sensitive: false
   - name: TN
     pattern: \bTN-?1\b|\bTN[ -](?i:visas?|status|nonimmigrant|professional|classification)\b

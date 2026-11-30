@@ -155,8 +155,8 @@ def test_the_provider_setting_counts_only_as_the_first_line():
     ("비자 지원 가능", True, ()),
 ])
 def test_visa_quotes(rules, text, quoted, mentions):
-    quotes, found = classify_visa(text, rules)
-    assert (bool(quotes), found) == (quoted, mentions)
+    quotes, found, more = classify_visa(text, rules)
+    assert (bool(quotes), found, more) == (quoted, mentions, 0)
     if quoted:
         assert quotes == (text,)
 
@@ -176,31 +176,84 @@ def test_e_g_and_i_e_do_not_end_a_sentence(rules):
     assert classify_visa("We sponsor visas, i.e. H-1B ones. Next.", rules)[0] == ("We sponsor visas, i.e. H-1B ones.",)
 
 
-def test_at_most_two_quotes_sponsor_first_then_visa_then_the_rest(rules):
+# The splitter may only err toward a longer quote: a boundary needs ". " or "! "
+# before an uppercase letter, after an ordinary word.
+@pytest.mark.parametrize("text", [
+    "Must be authorized to work in the U.S. without sponsorship.",
+    "We will sponsor visas for candidates in the U.S. Only senior roles.",
+    "We sponsor visas for Ph.D. Students only.",
+    "Visa sponsorship is available approx. Two months after start.",
+    "Candidates with St. Louis work authorization only.",
+    "Visa sponsorship is available from Dr. Smith's lab and Acme Inc. Teams.",
+    "We sponsor H-1B visas for Section A. Other sections are not covered.",
+    "Visa sponsorship is offered from 2027. New hires qualify.",
+    "Visa sponsorship is available! except for contractors.",
+    "비자 지원이 가능합니다. 단, 정규직만 해당됩니다.",
+])
+def test_a_doubtful_boundary_stays_joined(rules, text):
+    assert classify_visa(text, rules)[0] == (text,)
+
+
+@pytest.mark.parametrize("text,first", [
+    ("Visa sponsorship is available. Contract roles are excluded.", "Visa sponsorship is available."),
+    ("Visa sponsorship is available! Except for contract roles.", "Visa sponsorship is available!"),
+    ('We sponsor visas. "Others" may apply.', "We sponsor visas."),
+    ("We sponsor visas. (Contractors excluded.)", "We sponsor visas."),
+])
+def test_a_certain_boundary_ends_a_quote(rules, text, first):
+    assert classify_visa(text, rules)[0][0] == first
+
+
+def test_quotes_order_and_what_is_left_out_is_counted(rules):
     text = ("Applicants must be authorized to work in the US. Visa questions are welcome. "
             "We sponsor H-1B visas. We sponsor H-1B visas. Our visa team is small.")
-    assert classify_visa(text, rules)[0] == ("We sponsor H-1B visas.", "Visa questions are welcome.")
-    assert classify_visa("Applicants must be authorized to work. A work permit is needed.", rules)[0] == (
-        "Applicants must be authorized to work.", "A work permit is needed.")
+    # sponsor with a visa term, then visa, then other terms; the duplicate is dropped before counting.
+    assert classify_visa(text, rules)[0::2] == (("We sponsor H-1B visas.", "Visa questions are welcome."), 2)
+    assert classify_visa("Applicants must be authorized to work. A work permit is needed.", rules)[0::2] == (
+        ("Applicants must be authorized to work.", "A work permit is needed."), 0)
 
 
-def test_a_quote_is_collapsed_unbulleted_and_cut(rules):
+def test_sponsor_with_only_a_context_word_comes_last(rules):
+    text = "We sponsor relocation for office work. A work permit is needed. We sponsor the work retreat."
+    assert classify_visa(text, rules)[0::2] == (
+        ("A work permit is needed.", "We sponsor relocation for office work."), 1)
+
+
+def test_a_quote_is_collapsed_unbulleted_and_cut_at_whitespace(rules):
     assert classify_visa("Benefits\n  •   Visa   sponsorship\tavailable  \n", rules)[0] == (
         "Visa sponsorship available",)
     long = "Visa sponsorship is available " + "and so on " * 40
     (quote,) = classify_visa(long, rules)[0]
-    assert len(quote) == 241 and quote.endswith("…") and long.startswith(quote[:-1])
+    assert len(quote) <= 241 and quote.endswith(" on…") and long.startswith(quote[:-1])
+    digits = "Visa sponsorship applies to codes " + "1234567890" * 30
+    (quote,) = classify_visa(digits, rules)[0]
+    assert quote == "Visa sponsorship applies to codes…"  # never inside a number
 
 
 @pytest.mark.parametrize("text", [
     "We are an equal opportunity employer and consider applicants regardless of immigration status.",
-    "Employment decisions are made without regard to visa status.",
     "We use E-Verify to confirm work authorization.",
     "We do not discriminate on the basis of citizenship or immigration status.",
     "Immigration status is a protected characteristic under local law.",
 ])
 def test_boilerplate_is_not_quoted(rules, text):
     assert classify_visa(text, rules)[0] == ()
+
+
+@pytest.mark.parametrize("text", [
+    "Employment decisions are made without regard to visa status.",
+    "We sponsor work visas regardless of nationality.",
+    "We participate in E-Verify and cannot sponsor visas.",
+    "Visa sponsorship is not available, regardless of circumstances.",
+])
+def test_boilerplate_words_never_hide_a_visa_sentence(rules, text):
+    assert classify_visa(text, rules)[0] == (text,)
+
+
+@pytest.mark.parametrize("hyphen", ["-", "‐", "‑", "‒", "–"])
+def test_a_visa_type_reads_through_any_hyphen(rules, hyphen):
+    text = f"We offer H{hyphen}1B and J{hyphen}1 sponsorship."
+    assert classify_visa(text, rules)[:2] == ((text,), ("H-1B", "J-1"))
 
 
 # ------------------------------------------------------------------- pay
@@ -270,15 +323,18 @@ def test_item_us_job_quotes_the_denial(rules, make_item):
     item = make_item(location_raw="Boston, MA", description_text=DENIAL)
     out = classify_item(item, _employer(), rules)
     assert (out.region, out.eligible_regions) == ("US", ("US",))
-    assert (out.visa_quotes, out.visa_mentions) == ((DENIAL,), ())
+    assert (out.visa_quotes, out.visa_mentions, out.visa_more) == ((DENIAL,), (), 0)
     assert item.visa_quotes == ()  # the original is untouched
+    more = classify_item(make_item(location_raw="Boston, MA", description_text=f"{DENIAL} {DENIAL[:-1]} now. "
+                                   "We sponsor no visas."), _employer(), rules)
+    assert more.visa_more == 1
 
 
 def test_item_kr_job_gets_no_visa_quote(rules, make_item):
     item = make_item(location_raw="Seoul, South Korea", description_text=DENIAL)
     out = classify_item(item, _employer(region="KR"), rules)
     assert out.region == "KR"
-    assert out.visa_quotes == ()
+    assert (out.visa_quotes, out.visa_more) == ((), 0)
 
 
 def test_item_non_job_gets_no_visa_quote(rules, make_item):

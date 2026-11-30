@@ -113,7 +113,8 @@ visa:
   - {text: "Do you sponsor visas? No. Applicants must already be authorized to work.", quoted: true}
   # Boilerplate is not quoted, even when it names immigration or work authorization.
   - {text: "We are an equal opportunity employer and do not discriminate on the basis of national origin or immigration status.", quoted: false}
-  - {text: "Applicants are considered without regard to citizenship or visa status.", quoted: false}
+  # Since fix round 1 the skip list never removes a sentence naming a visa, a sponsor or a visa type.
+  - {text: "Applicants are considered without regard to citizenship or visa status.", quoted: true}
   - {text: "We participate in E-Verify to confirm the work authorization of every new hire.", quoted: false}
   # Other wording on the quote list, and its edges.
   - {text: "Candidates must have the right to work in the UK.", quoted: true}
@@ -125,14 +126,31 @@ visa:
   - {text: "Based in Nashville, TN. Join a great team.", quoted: false}
   - {text: "취업비자 스폰서 가능합니다.", quoted: true}
   - {text: "We sponsor employment-based green cards after one year.", quoted: true}
-  - {text: "We sponsor the annual work retreat.", quoted: true}
+  - {text: "We sponsor the annual work retreat.", quoted: true}  # "work" is enough context: a stray quote costs a line, never a false label
   # The live run of 2026-11-30: CPT as the medical billing code is not about visas.
   - {text: "Familiarity with clinical terminologies and coding systems (e.g., ICD-10, CPT, LOINC, RxNorm) and standard health data structures.", quoted: false}
   - {text: "Healthcare data standards: ICD-10, CPT, NDC, LOINC, NPI", quoted: false}
   - {text: "Working fluency in CPT/ICD-10 coding logic, claims adjudication, and payer-specific billing rules across commercial and government payers.", quoted: false}
   # Student work permission is still quoted: through OPT, or spelled out.
   - {text: "Students on F-1 OPT/CPT are welcome to apply.", quoted: true}
-  - {text: "Interns may work under Curricular Practical Training.", quoted: true}  # "work" is enough context: a stray quote costs a line, never a false label
+  - {text: "Interns may work under Curricular Practical Training.", quoted: true}
+  # The task 10 review (fix round 1): an abbreviation never ends a quote early.
+  - {text: "Must be authorized to work in the U.S. without sponsorship.", quoted: true, quotes: ["Must be authorized to work in the U.S. without sponsorship."]}
+  - {text: "We will sponsor visas for candidates in the U.S. only.", quoted: true, quotes: ["We will sponsor visas for candidates in the U.S. only."]}
+  - {text: "We sponsor visas for Ph.D. students only.", quoted: true, quotes: ["We sponsor visas for Ph.D. students only."]}
+  - {text: "Visa sponsorship is available approx. 2 months after start, subject to approval.", quoted: true, quotes: ["Visa sponsorship is available approx. 2 months after start, subject to approval."]}
+  - {text: "Visa sponsorship: available v. 2.0 of the policy applies.", quoted: true, quotes: ["Visa sponsorship: available v. 2.0 of the policy applies."]}
+  - {text: "Candidates with St. Louis work authorization only.", quoted: true, quotes: ["Candidates with St. Louis work authorization only."]}
+  # Boilerplate words never hide a sentence that names a visa, a sponsor or a visa type.
+  - {text: "We sponsor work visas regardless of nationality.", quoted: true}
+  - {text: "Visa sponsorship is not available, regardless of circumstances.", quoted: true}
+  - {text: "We participate in E-Verify and cannot sponsor visas.", quoted: true}
+  - {text: "We cannot sponsor visas; we do not discriminate by nationality otherwise.", quoted: true}
+  - {text: "We sponsor H-1B visas regardless of nationality.", quoted: true, mentions: [H-1B]}
+  - {text: "We offer H‑1B sponsorship.", quoted: true, mentions: [H-1B]}
+  # Noise never pushes the real sentence out, and what is left out is counted.
+  - {text: "Our executive sponsors work closely with you. We sponsor relocation for office work. Visa sponsorship is not available for this role.", quoted: true, quotes: ["Visa sponsorship is not available for this role.", "Our executive sponsors work closely with you."], more: 1}
+  - {text: "We sponsor visas for engineers. We sponsor visas via partner firms. Visa sponsorship does not apply to this position.", quoted: true, quotes: ["We sponsor visas for engineers.", "We sponsor visas via partner firms."], more: 1}
 
 pay:
   - {text: "- Salary\n- $50 gift card for referrals", pay_quote: "", paid: unknown}

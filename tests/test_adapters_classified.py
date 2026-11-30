@@ -104,4 +104,4 @@ def test_every_quote_is_the_posting_s_own_words(arc, eko, cognito):
         for item in postings.values():
             body = re.sub(r"\s+", " ", item.description_text).strip()
             for q in (*item.visa_quotes, *([item.pay_quote] if item.pay_quote else [])):
-                assert (q[:-1] if q.endswith("…") and len(q) == 241 else q) in body, (item.id, q)
+                assert (q[:-1] if q.endswith("…") else q) in body, (item.id, q)

@@ -306,12 +306,22 @@ def classify_remote(location_raw: str, text: str) -> str:
 
 # -------------------------------------------------------------- quotations
 
-# A question is not cut from what follows it on its line, so an answer written
-# after it ("Do you offer visa sponsorship? No") is quoted with it; nor is
-# "e.g." or "i.e." an end.
-_SENTENCE_END = re.compile(r"(?<=[.!])(?<!\be\.g\.)(?<!\bi\.e\.)\s+", re.IGNORECASE)
 _BREAKS = re.compile(r"\n|[•◦▪●■‣∙]")  # a line (block, list item) or a bullet starts a new line
 _LEAD = re.compile(r"^[\s\-–—*•◦▪●■‣∙]+")
+# A sentence ends only where that is certain: "." or "!", whitespace, then an
+# uppercase letter (an opening quote or bracket may come first), after an
+# ordinary word. A question keeps the answer written after it on its line.
+_BOUNDARY = re.compile(r"[.!]\s+(?=[\"'“‘(\[]?[A-Z])")
+_ABBREVIATIONS = frozenset(
+    "st dr mr ms mrs prof inc ltd co corp no vs etc approx est dept jr sr fig".split())
+
+
+def _ordinary(word: str) -> bool:
+    """A word that can end a sentence: not an initialism (U.S, Ph.D, e.g), a
+    single letter, a number or a listed abbreviation."""
+    word = word.lstrip("\"'“‘([")
+    return (len(word) > 1 and "." not in word and not any(c.isdigit() for c in word)
+            and word.casefold() not in _ABBREVIATIONS)
 
 
 def _lines(text: str) -> list[str]:
@@ -321,12 +331,27 @@ def _lines(text: str) -> list[str]:
     return [line for line in lines if line]
 
 
+def _split(line: str) -> list[str]:
+    out, start = [], 0
+    for m in _BOUNDARY.finditer(line):
+        if _ordinary(line[start:m.start()].rsplit(" ", 1)[-1]):
+            out.append(line[start:m.start() + 1])
+            start = m.end()
+    out.append(line[start:])
+    return [s for s in (_LEAD.sub("", p) for p in out) if s]
+
+
 def _sentences(text: str) -> list[str]:
-    return [s for line in _lines(text) for s in (_LEAD.sub("", p) for p in _SENTENCE_END.split(line)) if s]
+    return [s for line in _lines(text) for s in _split(line)]
 
 
 def _cut(text: str, limit: int) -> str:
-    return text if len(text) <= limit else text[:limit] + "…"
+    """The text, or its head up to the last whitespace within `limit` and "…":
+    a cut never falls inside a word or a number."""
+    if len(text) <= limit:
+        return text
+    head = text[:limit + 1].rsplit(" ", 1)[0] if " " in text[:limit + 1] else text[:limit]
+    return head.rstrip() + "…"
 
 
 # ------------------------------------------------------------------- visa
@@ -336,26 +361,37 @@ _SPONSOR = re.compile(r"\bsponsor|스폰서", re.IGNORECASE)
 _VISA = re.compile(r"\bvisas?\b|비자", re.IGNORECASE)
 
 
-def _about_visas(sentence: str, rules: Rules) -> bool:
+def _rank(sentence: str, rules: Rules) -> int | None:
+    """Where a sentence stands among the quotes, or None when it is not about
+    visas: (0) a sponsor with a visa term, (1) a visa or a named visa type,
+    (2) another visa term, (3) a sponsor with only a context word. Boilerplate
+    words skip a sentence only when it names no visa, no sponsor and no visa type."""
     sentence = unicodedata.normalize("NFC", sentence)
-    if any(p.search(sentence) for p in rules.quote_skip):
-        return False
+    sponsor = bool(_SPONSOR.search(sentence))
+    visa = bool(_VISA.search(sentence)) or any(p.search(sentence) for _, p in rules.visa_types)
+    if not (sponsor or visa) and any(p.search(sentence) for p in rules.quote_skip):
+        return None
     if any(p.search(sentence) for p in rules.quote_terms):
-        return True
-    return bool(_SPONSOR.search(sentence)) and any(p.search(sentence) for p in rules.quote_context)
+        return 0 if sponsor else 1 if visa else 2
+    if visa:
+        return 1
+    if sponsor and any(p.search(sentence) for p in rules.quote_context):
+        return 3
+    return None
 
 
-def classify_visa(text: str, rules: Rules) -> tuple[tuple[str, ...], tuple[str, ...]]:
-    """(quotes, visa_mentions). At most two sentences about visas, as written:
-    those naming a sponsor first, then those naming a visa, then the rest, each
-    group in the posting's order. Nothing is concluded from them."""
-    found: list[str] = []
+def classify_visa(text: str, rules: Rules) -> tuple[tuple[str, ...], tuple[str, ...], int]:
+    """(quotes, visa_mentions, more). At most two sentences about visas, as
+    written, best ranked first and in the posting's order within a rank, and
+    how many more there were. Nothing is concluded from them."""
+    found: list[tuple[int, str]] = []
     for s in _sentences(text):
-        if s not in found and _about_visas(s, rules):
-            found.append(s)
-    found.sort(key=lambda s: 0 if _SPONSOR.search(s) else 1 if _VISA.search(s) else 2)
+        rank = _rank(s, rules)
+        if rank is not None and s not in (f for _, f in found):
+            found.append((rank, s))
+    found.sort(key=lambda pair: pair[0])
     mentions = tuple(name for name, p in rules.visa_types if p.search(unicodedata.normalize("NFC", text)))
-    return tuple(_cut(s, QUOTE_LIMIT) for s in found[:2]), mentions
+    return tuple(_cut(s, QUOTE_LIMIT) for _, s in found[:2]), mentions, max(len(found) - 2, 0)
 
 
 # -------------------------------------------------------------------- pay
@@ -449,7 +485,8 @@ def classify_item(item: Item, employer: Employer | None, rules: Rules, *, prior:
     if employer:
         changes["h1b_lottery_exempt"] = employer.h1b_lottery_exempt
     if item.kind == "job":
-        quotes, mentions = classify_visa(item.description_text, rules)
+        quotes, mentions, more = classify_visa(item.description_text, rules)
         changes["visa_mentions"] = mentions
-        changes["visa_quotes"] = () if region == "KR" else quotes
+        if region != "KR":
+            changes.update(visa_quotes=quotes, visa_more=more)
     return replace(item, **changes)

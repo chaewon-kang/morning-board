@@ -38,6 +38,7 @@ class Item:
     remote: str = "unknown"
     visa_mentions: tuple[str, ...] = ()
     visa_quotes: tuple[str, ...] = ()  # the posting's own sentences about visas, at most two
+    visa_more: int = 0  # further sentences about visas in the posting, not quoted
     paid: str = "unknown"
     pay_quote: str = ""  # stated pay, quoted from the employer's pay field or a pay line
     h1b_lottery_exempt: bool = False

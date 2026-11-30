@@ -30,7 +30,7 @@ def collapsed(text: str) -> str:
 def assert_quotes_are_the_posting_s_words(quotes, text):
     for q in quotes:
         assert isinstance(q, str) and q, quotes
-        body = q[:-1] if q.endswith("…") and len(q) == 241 else q
+        body = q[:-1] if q.endswith("…") else q
         assert body in collapsed(text), f"{q!r} is not in {text!r}"
 
 
@@ -42,14 +42,19 @@ def test_the_corpus_has_its_four_lists():
 @pytest.mark.parametrize("entry", entries("visa"))
 def test_visa(entry, rules):
     result = classify_visa(entry["text"], rules)
-    # No verdict of any kind: two tuples of strings, the quotes and the visa types named.
-    assert isinstance(result, tuple) and len(result) == 2
-    quotes, mentions = result
-    assert isinstance(quotes, tuple) and isinstance(mentions, tuple)
+    # No verdict of any kind: the quotes, the visa types named, and how many sentences were left out.
+    assert isinstance(result, tuple) and len(result) == 3
+    quotes, mentions, more = result
+    assert isinstance(quotes, tuple) and isinstance(mentions, tuple) and isinstance(more, int) and more >= 0
     assert not {"yes", "no", "unknown"} & set(quotes + mentions)
     assert len(quotes) <= 2
     assert_quotes_are_the_posting_s_words(quotes, entry["text"])
     assert bool(quotes) == entry["quoted"], f"text {entry['text']!r}: quotes {quotes}"
+    if "quotes" in entry:
+        assert list(quotes) == entry["quotes"]
+    if "mentions" in entry:
+        assert list(mentions) == entry["mentions"]
+    assert more == entry.get("more", 0), f"text {entry['text']!r}: more {more}"
 
 
 @pytest.mark.parametrize("entry", entries("pay"))
