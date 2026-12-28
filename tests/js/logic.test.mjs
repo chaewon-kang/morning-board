@@ -241,8 +241,6 @@ test("DEFAULT_PREFS: all fields, five places, every filter off but title matches
   assert.equal(DEFAULT_PREFS.fields, null);
   assert.deepEqual(DEFAULT_PREFS.regions, ["KR", "US", "CA", "UK", "GLOBAL"]);
   assert.equal(DEFAULT_PREFS.directOnly, false);
-  assert.equal(DEFAULT_PREFS.hideCitizenship, false);
-  assert.equal(DEFAULT_PREFS.hideNoSponsorship, false);
   assert.ok(!("visaOnly" in DEFAULT_PREFS));
   assert.ok(!("hideNoSponsor" in DEFAULT_PREFS));
   assert.equal(DEFAULT_PREFS.remoteOnly, false);
@@ -271,20 +269,16 @@ test("loadPrefs falls back per value when stored values are the wrong shape", ()
   assert.equal(back.showOther, true);
 });
 
-test("old visa preferences are ignored and each new exclusion is remembered", () => {
+test("obsolete visa filters never hide jobs, even after a previous visit", () => {
   const storage = memoryStorage({
-    "morning-board:prefs": JSON.stringify({ visaOnly: true, hideNoSponsor: true, remoteOnly: true }),
+    "morning-board:prefs": JSON.stringify({
+      visaOnly: true, hideNoSponsor: true, hideCitizenship: true, hideNoSponsorship: true, remoteOnly: true,
+    }),
   });
   const back = loadPrefs(storage, meta);
-  assert.ok(!("hideNoSponsor" in back) && !("visaOnly" in back));
-  assert.equal(back.hideCitizenship, false);
-  assert.equal(back.hideNoSponsorship, false);
-  assert.equal(back.remoteOnly, true);
-  for (const key of ["hideCitizenship", "hideNoSponsorship"]) {
-    const chosen = { ...back, [key]: true };
-    savePrefs(storage, chosen);
-    assert.deepEqual(loadPrefs(storage, meta), chosen);
-  }
+  assert.deepEqual(back, prefs({ remoteOnly: true }));
+  const html = readFileSync(new URL("../../public/index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /data-pref="(?:visaOnly|hideCitizenship|hideNoSponsorship)"/);
 });
 
 test("savePrefs never throws", () => {
@@ -387,24 +381,6 @@ test("visa sentences found but not quoted are counted on the card, before any vi
   }
 });
 
-test("Hide filters work separately and together, regardless of visa quotes", () => {
-  const base = byId("greenhouse:example-13:13");
-  const sample = [
-    { ...base, id: "a", citizenship_required: true },
-    { ...base, id: "b", no_visa_sponsorship: true },
-    { ...base, id: "c", citizenship_required: true, no_visa_sponsorship: true },
-    { ...base, id: "d", visa_quotes: ["Visa sponsorship available"] },
-    { ...base, id: "e", visa_quotes: ["Do you require sponsorship?"] },
-    { ...base, id: "f", visa_quotes: [], sponsorship: "no" },
-    { ...base, id: "g", visa_quotes: ["Work authorization required"], no_visa_sponsorship: "false" },
-  ];
-  const shown = (options) => ids(selectCards(sample, prefs(options))).sort().join("");
-  assert.equal(shown({}), "abcdefg");
-  assert.equal(shown({ hideCitizenship: true }), "bdefg");
-  assert.equal(shown({ hideNoSponsorship: true }), "adefg");
-  assert.equal(shown({ hideCitizenship: true, hideNoSponsorship: true }), "defg");
-});
-
 test("with no quote the visa line names the visa types mentioned, and otherwise there is no line", () => {
   assert.deepEqual(visaLines(byId("greenhouse:example-02:2")), [{ text: "visa: mentions H-1B, J-1", quoted: false }]);
   // Never "not mentioned": no line means the board found no such wording, not that the employer said no.
@@ -423,9 +399,7 @@ test("the page says once what a missing visa or pay line means", () => {
     + "and the text around a quote may add conditions. "
     + "Posts that come from a job board (“via … · not verified”) are not quoted: "
     + "such a card gives only a count of visa sentences and never a pay line, whatever the post says. "
-    + "The Hide filters look for explicit restrictions. A job that stays visible may still have restrictions. Unpaid roles can appear here."));
-  assert.ok(!html.includes("visaOnly"));
-  assert.ok(html.includes('data-pref="hideCitizenship"') && html.includes('data-pref="hideNoSponsorship"'));
+    + "Nothing is hidden for what a posting says about visas or pay, so an unpaid role can appear here."));
 });
 
 test("a Korean posting carries no visa line", () => {

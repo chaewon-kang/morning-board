@@ -409,21 +409,3 @@ def test_publish_replaces_jobs_before_meta(board_root, systems, now, tmp_path, m
     monkeypatch.setattr(os, "replace", lambda src, dst: (replaced.append(os.path.basename(dst)), real(src, dst)))
     assert run_cli(board_root, systems, now, tmp_path / "data") == 0
     assert replaced == ["jobs.json", "meta.json"]
-
-
-def test_hide_flags_use_full_posting_and_survive_a_failed_fetch(board_root, make_item, now, tmp_path, make_previous):
-    class RestrictedAdapter(FakeAdapter):
-        def fetch(self, employer, http):
-            return [replace(item, title="Product Designer (US citizens only)",
-                            description_text="Visa details. More visa information. We cannot provide visa sponsorship.")
-                    for item in super().fetch(employer, http)]
-
-    previous = previous_item("fake:bad:1", "fake:bad", citizenship_required=False, no_visa_sponsorship=True)
-    exported(board_root, {"greenhouse": RestrictedAdapter(make_item)}, now, tmp_path, make_previous(previous))
-    carried, *fresh = read(tmp_path, "jobs.json")["items"]
-    assert carried["stale"] and not carried["citizenship_required"] and carried["no_visa_sponsorship"]
-    assert len(fresh) == 2
-    for item in fresh:
-        assert item["citizenship_required"] and item["no_visa_sponsorship"]
-        assert "description_text" not in item
-    assert validate_export(tmp_path) == []
