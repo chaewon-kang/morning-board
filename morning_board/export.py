@@ -9,6 +9,7 @@ from pathlib import Path
 
 from morning_board.models import Board, Employer, Field, Item
 from morning_board.pipeline import SCORE_PLACES, RunReport
+from morning_board.restrictions import job_restrictions
 from morning_board.text import clean
 
 EXPORT_REGIONS = ["KR", "US", "CA", "UK", "GLOBAL"]
@@ -22,6 +23,7 @@ def _dump(path: Path, obj: dict) -> None:
 
 
 def _item_dict(item: Item, report: RunReport) -> dict:
+    citizenship, no_sponsorship = job_restrictions(item.title, item.description_text)
     return {
         "id": item.id,
         "kind": item.kind,
@@ -35,6 +37,8 @@ def _item_dict(item: Item, report: RunReport) -> dict:
         "eligible_regions": list(item.eligible_regions),
         "remote": item.remote,
         "sponsorship": "unknown",  # constant, for a cached copy of the page from before quotes
+        "citizenship_required": citizenship,
+        "no_visa_sponsorship": no_sponsorship,
         "visa_mentions": list(item.visa_mentions),
         "visa_quotes": list(item.visa_quotes),
         "visa_more": item.visa_more,

@@ -184,7 +184,7 @@ function render() {
   const status = $("status");
   if (!cards.length) {
     status.textContent = prefs.fields.length
-      ? "Nothing on the board for these fields and places today. Try adding a field or a place."
+      ? "No jobs match your current filters. Try turning off a filter or adding a field or place."
       : "No field is chosen. Pick one or more fields above.";
     status.hidden = false;
   } else {

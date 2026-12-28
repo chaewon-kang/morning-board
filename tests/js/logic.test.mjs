@@ -149,14 +149,9 @@ test("nothing hides a card as unpaid, not even a paid value from an older board"
   assert.equal(hiddenCount(all, prefs()), 2); // the OTHER one is hidden by place, as any OTHER card is
 });
 
-test("job filters: direct only, mentions visas only, remote only", () => {
+test("job filters: direct only, remote only", () => {
   const direct = ids(selectCards(items, prefs({ directOnly: true })));
   assert.ok(!direct.includes("greenhouse:example-09:9"));
-  // A quote or a named visa type keeps a card; a board from before quotes has neither.
-  assert.deepEqual(ids(selectCards(items, prefs({ visaOnly: true }))).sort(), [
-    "greenhouse:example-01:1", "greenhouse:example-02:2", "greenhouse:example-03:3",
-    "greenhouse:example-08:8", "greenhouse:example-11:11",
-  ]);
   const remote = selectCards(items, prefs({ remoteOnly: true }));
   assert.deepEqual(ids(remote).sort(), [
     "greenhouse:example-02:2", "greenhouse:example-03:3", "greenhouse:example-06:6",
@@ -246,7 +241,9 @@ test("DEFAULT_PREFS: all fields, five places, every filter off but title matches
   assert.equal(DEFAULT_PREFS.fields, null);
   assert.deepEqual(DEFAULT_PREFS.regions, ["KR", "US", "CA", "UK", "GLOBAL"]);
   assert.equal(DEFAULT_PREFS.directOnly, false);
-  assert.equal(DEFAULT_PREFS.visaOnly, false);
+  assert.equal(DEFAULT_PREFS.hideCitizenship, false);
+  assert.equal(DEFAULT_PREFS.hideNoSponsorship, false);
+  assert.ok(!("visaOnly" in DEFAULT_PREFS));
   assert.ok(!("hideNoSponsor" in DEFAULT_PREFS));
   assert.equal(DEFAULT_PREFS.remoteOnly, false);
   assert.equal(DEFAULT_PREFS.showOther, false);
@@ -274,16 +271,20 @@ test("loadPrefs falls back per value when stored values are the wrong shape", ()
   assert.equal(back.showOther, true);
 });
 
-test("visaOnly is remembered, and the old sponsorship filter is dropped without error", () => {
+test("old visa preferences are ignored and each new exclusion is remembered", () => {
   const storage = memoryStorage({
-    "morning-board:prefs": JSON.stringify({ hideNoSponsor: true, remoteOnly: true }),
+    "morning-board:prefs": JSON.stringify({ visaOnly: true, hideNoSponsor: true, remoteOnly: true }),
   });
   const back = loadPrefs(storage, meta);
-  assert.ok(!("hideNoSponsor" in back));
-  assert.equal(back.visaOnly, false);
+  assert.ok(!("hideNoSponsor" in back) && !("visaOnly" in back));
+  assert.equal(back.hideCitizenship, false);
+  assert.equal(back.hideNoSponsorship, false);
   assert.equal(back.remoteOnly, true);
-  savePrefs(storage, { ...back, visaOnly: true });
-  assert.equal(loadPrefs(storage, meta).visaOnly, true);
+  for (const key of ["hideCitizenship", "hideNoSponsorship"]) {
+    const chosen = { ...back, [key]: true };
+    savePrefs(storage, chosen);
+    assert.deepEqual(loadPrefs(storage, meta), chosen);
+  }
 });
 
 test("savePrefs never throws", () => {
@@ -386,19 +387,22 @@ test("visa sentences found but not quoted are counted on the card, before any vi
   }
 });
 
-test("'mentions visas only' keeps exactly the cards that show a visa line", () => {
+test("Hide filters work separately and together, regardless of visa quotes", () => {
   const base = byId("greenhouse:example-13:13");
-  const odd = [
-    { ...base, id: "x:count", visa_quotes: [], visa_mentions: [], visa_more: 1 },
-    { ...base, id: "x:kr", region: "KR", eligible_regions: ["KR"], visa_quotes: ["비자 지원"], visa_mentions: ["E-7"], visa_more: 1 },
-    { ...base, id: "x:none", visa_quotes: [], visa_mentions: [], visa_more: 0 },
+  const sample = [
+    { ...base, id: "a", citizenship_required: true },
+    { ...base, id: "b", no_visa_sponsorship: true },
+    { ...base, id: "c", citizenship_required: true, no_visa_sponsorship: true },
+    { ...base, id: "d", visa_quotes: ["Visa sponsorship available"] },
+    { ...base, id: "e", visa_quotes: ["Do you require sponsorship?"] },
+    { ...base, id: "f", visa_quotes: [], sponsorship: "no" },
+    { ...base, id: "g", visa_quotes: ["Work authorization required"], no_visa_sponsorship: "false" },
   ];
-  const everything = [...allItems, ...odd];
-  const shown = new Set(ids(selectCards(everything, prefs({ visaOnly: true, showOther: true }))));
-  for (const card of selectCards(everything, prefs({ showOther: true }))) {
-    assert.equal(shown.has(card.id), visaLines(card).length > 0, card.id);
-  }
-  assert.ok(shown.has("x:count") && !shown.has("x:kr") && !shown.has("x:none"));
+  const shown = (options) => ids(selectCards(sample, prefs(options))).sort().join("");
+  assert.equal(shown({}), "abcdefg");
+  assert.equal(shown({ hideCitizenship: true }), "bdefg");
+  assert.equal(shown({ hideNoSponsorship: true }), "adefg");
+  assert.equal(shown({ hideCitizenship: true, hideNoSponsorship: true }), "defg");
 });
 
 test("with no quote the visa line names the visa types mentioned, and otherwise there is no line", () => {
@@ -419,7 +423,9 @@ test("the page says once what a missing visa or pay line means", () => {
     + "and the text around a quote may add conditions. "
     + "Posts that come from a job board (“via … · not verified”) are not quoted: "
     + "such a card gives only a count of visa sentences and never a pay line, whatever the post says. "
-    + "Nothing is hidden for what a posting says about visas or pay, so an unpaid role can appear here."));
+    + "The Hide filters look for explicit restrictions. A job that stays visible may still have restrictions. Unpaid roles can appear here."));
+  assert.ok(!html.includes("visaOnly"));
+  assert.ok(html.includes('data-pref="hideCitizenship"') && html.includes('data-pref="hideNoSponsorship"'));
 });
 
 test("a Korean posting carries no visa line", () => {

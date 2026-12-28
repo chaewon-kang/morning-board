@@ -10,7 +10,8 @@ export const DEFAULT_PREFS = Object.freeze({
   fields: null, // null means every field
   regions: PLACES,
   directOnly: false,
-  visaOnly: false, // only cards that show a visa line
+  hideCitizenship: false,
+  hideNoSponsorship: false,
   remoteOnly: false,
   showOther: false,
   titleOnly: true, // only cards with a keyword in the title
@@ -61,7 +62,9 @@ const visaMentions = (item) => (strList(item.visa_mentions) ? item.visa_mentions
 
 function passesJobFilters(item, prefs) {
   if (prefs.directOnly && item.origin !== "direct") return false;
-  if (prefs.visaOnly && !visaLines(item).length) return false; // exactly the cards that show a visa line
+  // Older boards lack these flags. Never infer a restriction from a missing quote.
+  if (prefs.hideCitizenship && item.citizenship_required === true) return false;
+  if (prefs.hideNoSponsorship && item.no_visa_sponsorship === true) return false;
   if (prefs.remoteOnly && item.remote !== "remote" && item.remote !== "remote_global") return false;
   return true;
 }
@@ -200,7 +203,8 @@ export function loadPrefs(storage, meta) {
     fields: keep(stored.fields, allFields),
     regions: keep(stored.regions, PLACES),
     directOnly: flag("directOnly"),
-    visaOnly: flag("visaOnly"),
+    hideCitizenship: flag("hideCitizenship"),
+    hideNoSponsorship: flag("hideNoSponsorship"),
     remoteOnly: flag("remoteOnly"),
     showOther: flag("showOther"),
     titleOnly: flag("titleOnly"),

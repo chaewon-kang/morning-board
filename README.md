@@ -4,6 +4,8 @@ A personal job board. A Python pipeline reads public job listings from employers
 It runs once a day on GitHub Actions and publishes to GitHub Pages.
 What a posting says about visas and pay is shown as a quotation of its own words, never as a verdict; where nothing was found, the card says nothing, and "unknown" is an honest answer for place and remote work.
 
+Under **Hide**, select **citizenship required** or **no visa sponsorship** to exclude listings that explicitly state that restriction. Both filters start off and are saved in your browser. The rules match common phrases, so check the original listing before applying.
+
 ## Where it is
 
 The board is published at `https://<owner>.github.io/<repository>/`.

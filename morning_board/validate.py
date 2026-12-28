@@ -65,6 +65,9 @@ def _check_item(item, slugs: set[str], where: str) -> list[str]:
         problems.append(f"{where}: org must be a string (empty when the employer is not stated)")
     if "source_name" in item and not isinstance(item["source_name"], str):
         problems.append(f"{where}: source_name must be a string")
+    for key in ("citizenship_required", "no_visa_sponsorship"):
+        if key in item and not isinstance(item[key], bool):
+            problems.append(f"{where}: {key} must be a boolean")
     # The quotes are optional: a board published before 2026-11-30 has neither.
     quotes = item.get("visa_quotes", [])
     if not isinstance(quotes, list) or any(not isinstance(q, str) or len(q) > QUOTE_MAX for q in quotes):

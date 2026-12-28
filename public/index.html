@@ -25,7 +25,7 @@
 <p id="old-board" class="old-board" role="status" hidden></p>
 
 <main>
-  <section class="controls" aria-label="What to show">
+  <section id="filters" class="controls" aria-label="What to show">
     <div class="row">
       <span class="row-label" id="fields-label">Fields</span>
       <div class="chips chips-fields" id="fields" role="group" aria-labelledby="fields-label"></div>
@@ -42,11 +42,17 @@
     </div>
     <div class="row">
       <span class="row-label" id="filters-label">Jobs</span>
-      <div class="chips" id="filters" role="group" aria-labelledby="filters-label">
+      <div class="chips" role="group" aria-labelledby="filters-label">
         <button type="button" class="chip" data-pref="directOnly" aria-pressed="false">direct only</button>
-        <button type="button" class="chip" data-pref="visaOnly" aria-pressed="false">mentions visas only</button>
         <button type="button" class="chip" data-pref="remoteOnly" aria-pressed="false">remote only</button>
         <button type="button" class="chip" data-pref="titleOnly" aria-pressed="true">title matches only</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="row-label" id="hide-label">Hide</span>
+      <div class="chips" role="group" aria-labelledby="hide-label">
+        <button type="button" class="chip" data-pref="hideCitizenship" aria-pressed="false" aria-label="Hide jobs that require citizenship">citizenship required</button>
+        <button type="button" class="chip" data-pref="hideNoSponsorship" aria-pressed="false" aria-label="Hide jobs that explicitly rule out visa sponsorship">no visa sponsorship</button>
       </div>
     </div>
   </section>
@@ -70,7 +76,7 @@
 </main>
 
 <footer class="footer">
-  <p class="reading-note">A visa or pay line is shown only when the board found such wording in the posting. No line means none was found, not that the employer said no. A quote is an excerpt: “…” marks where the same line of the posting goes on, and the text around a quote may add conditions. Posts that come from a job board (“via … · not verified”) are not quoted: such a card gives only a count of visa sentences and never a pay line, whatever the post says. Nothing is hidden for what a posting says about visas or pay, so an unpaid role can appear here.</p>
+  <p class="reading-note">A visa or pay line is shown only when the board found such wording in the posting. No line means none was found, not that the employer said no. A quote is an excerpt: “…” marks where the same line of the posting goes on, and the text around a quote may add conditions. Posts that come from a job board (“via … · not verified”) are not quoted: such a card gives only a count of visa sentences and never a pay line, whatever the post says. The Hide filters look for explicit restrictions. A job that stays visible may still have restrictions. Unpaid roles can appear here.</p>
   <section aria-labelledby="sources-heading">
     <h2 id="sources-heading" class="footer-head">Sources</h2>
     <ul id="sources" class="sources"></ul>
